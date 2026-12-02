@@ -1,0 +1,91 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L2-09",
+  "title": "The Doppler Effect & Astronomical Velocities",
+  "level": 2,
+  "module": "2.2",
+  "estimatedMinutes": 45,
+  "practiceHours": 1.5,
+  "prerequisites": [
+    "L2-08",
+    "L1-30"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Compute radial velocity from non-relativistic Doppler wavelength shifts ($\\Delta\\lambda/\\lambda = v/c$)."
+    },
+    {
+      "id": "o2",
+      "text": "Identify the regime where relativistic Doppler shifts become necessary."
+    },
+    {
+      "id": "o3",
+      "text": "Explain how Doppler broadening reveals gas temperature and stellar rotation."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "doppler",
+      "heading": "The Doppler Effect & Astronomical Velocities",
+      "paragraphs": [
+        "Motion along the line of sight shifts spectral lines: $\\Delta\\lambda/\\lambda_0 \\approx v_r/c$ (for $|v_r| \\ll c$), where positive $v_r$ (recession) gives a **redshift** and negative $v_r$ gives a **blueshift**.",
+        "Thermal motions and stellar rotation broaden spectral lines (**Doppler broadening**), revealing gas temperature and $v\\sin i$."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "dop-eq",
+      "tex": "\\frac{\\lambda_{\\text{obs}} - \\lambda_0}{\\lambda_0} = \\frac{\\Delta\\lambda}{\\lambda_0} \\approx \\frac{v_r}{c}",
+      "display": true,
+      "alt": "Doppler wavelength shift equals radial velocity divided by speed of light.",
+      "caption": "Non-relativistic Doppler shift."
+    },
+    {
+      "type": "simulation",
+      "id": "spectra",
+      "kind": "simulation",
+      "src": "sims/spectra/index.html",
+      "title": "Doppler Line Shifter",
+      "description": "Drag the Radial Velocity slider to watch stellar absorption lines redshift and blueshift.",
+      "aspectRatio": 1.8
+    },
+    {
+      "type": "quiz",
+      "id": "q-2-09",
+      "title": "Doppler Shift Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-vr",
+          "prompt": "Hα ($\\lambda_0 = 656.3\\text{ nm}$) is observed at $656.956\\text{ nm}$ ($\\Delta\\lambda = +0.656\\text{ nm}$). What is the star's radial velocity in km/s? (Use $c = 3\\times 10^5\\text{ km/s}$)",
+          "answer": 300,
+          "tolerance": 5,
+          "toleranceMode": "absolute",
+          "unit": "km/s",
+          "explanation": "$v_r = c\\,\\Delta\\lambda/\\lambda_0 = 3\\times 10^5 \\times (0.656/656.3) \\approx 300\\text{ km/s}$.",
+          "outcomes": [
+            "o1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc-2-09",
+      "cards": [
+        {
+          "id": "red-blue",
+          "front": "Does a receding star show a redshift or blueshift?",
+          "back": "Redshift ($\\lambda_{\\text{obs}} > \\lambda_0$)."
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Line shifts measure radial velocity $v_r \\approx c\\,\\Delta\\lambda/\\lambda_0$.",
+    "Line widths probe thermal speed and stellar rotation."
+  ]
+}

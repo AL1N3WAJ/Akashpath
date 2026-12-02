@@ -1,0 +1,92 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L2-02",
+  "title": "Newton's Law of Gravitation & Generalized Kepler's Law",
+  "level": 2,
+  "module": "2.1",
+  "estimatedMinutes": 50,
+  "practiceHours": 1.5,
+  "prerequisites": [
+    "L2-01",
+    "L1-25",
+    "L1-27"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Formulate and apply circular orbital velocity and escape velocity using Newtonian energy and force balance."
+    },
+    {
+      "id": "o2",
+      "text": "Apply Newton's form of Kepler's third law to weigh stars and planets."
+    },
+    {
+      "id": "o3",
+      "text": "Compute the center of mass (barycenter) of a two-body system."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "grav",
+      "heading": "Newton's Law of Gravitation & Circular Velocity",
+      "paragraphs": [
+        "Equating gravitational attraction $F = GMm/r^2$ to centripetal force $mv^2/r$ yields **circular orbital speed** $v_{\\text{circ}} = \\sqrt{GM/r}$. Setting total mechanical energy $E = \\frac{1}{2}mv^2 - GMm/r = 0$ gives **escape velocity** $v_{\\text{esc}} = \\sqrt{2GM/r} = \\sqrt{2}\\,v_{\\text{circ}}$.",
+        "In a two-body system of masses $m_1, m_2$, both bodies orbit their common **barycenter** ($m_1 r_1 = m_2 r_2$), generalizing Kepler's Third Law."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "newton-k3",
+      "tex": "P^2 = \\frac{4\\pi^2}{G(m_1 + m_2)} a^3, \\qquad v_{\\text{esc}} = \\sqrt{\\frac{2GM}{r}}",
+      "display": true,
+      "alt": "Newton's form of Kepler's Third Law and escape velocity.",
+      "caption": "Weighing stars and planets from orbital period and separation."
+    },
+    {
+      "type": "callout",
+      "id": "ex-2-02",
+      "variant": "example",
+      "title": "Worked Example: Earth Escape Speed",
+      "paragraphs": [
+        "For Earth ($M_\\oplus = 5.972\\times 10^{24}\\text{ kg}$, $R_\\oplus = 6.371\\times 10^6\\text{ m}$), $v_{\\text{esc}} = \\sqrt{2GM_\\oplus/R_\\oplus} \\approx 11.19\\text{ km/s}$."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "q-2-02",
+      "title": "Gravity Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-vesc",
+          "prompt": "If a planet has circular orbital speed $v_{\\text{circ}} = 30\\text{ km/s}$ at 1 AU, what is the Sun's escape speed at 1 AU in km/s?",
+          "answer": 42.4,
+          "tolerance": 0.6,
+          "toleranceMode": "absolute",
+          "unit": "km/s",
+          "explanation": "$v_{\\text{esc}} = \\sqrt{2}\\,v_{\\text{circ}} = 1.414 \\times 30 \\approx 42.4\\text{ km/s}$.",
+          "outcomes": [
+            "o1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc-2-02",
+      "cards": [
+        {
+          "id": "vesc-ratio",
+          "front": "Ratio of escape velocity to circular orbital velocity at radius $r$?",
+          "back": "$\\sqrt{2} \\approx 1.414$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Newton's form of Kepler's Third Law measures total system mass $m_1 + m_2$.",
+    "Escape speed is $\\sqrt{2}$ times circular orbital speed."
+  ]
+}

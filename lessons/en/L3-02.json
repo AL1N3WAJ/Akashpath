@@ -1,0 +1,80 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-02",
+  "title": "The Equation of Radiative Transfer & Optical Depth",
+  "level": 3,
+  "module": "3.1",
+  "estimatedMinutes": 75,
+  "practiceHours": 4.0,
+  "prerequisites": [
+    "L3-01b",
+    "L4-06"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Set up the 1D radiative transfer differential equation with emission ($j_\\nu$) and absorption ($\\alpha_\\nu$) coefficients."
+    },
+    {
+      "id": "o2",
+      "text": "Define optical depth ($\\tau_\\nu$) and the source function ($S_\\nu = j_\\nu/\\alpha_\\nu$)."
+    },
+    {
+      "id": "o3",
+      "text": "Solve the constant-source-function transfer equation in optically thin ($\\tau \\ll 1$) and optically thick ($\\tau \\gg 1$) limits."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Equation of Radiative Transfer & Optical Depth",
+      "paragraphs": [
+        "Along path $ds$, emission $j_\\nu$ adds intensity while absorption $\\alpha_\\nu$ removes it: $dI_\\nu/ds = -\\alpha_\\nu I_\\nu + j_\\nu$. Defining **optical depth** $d\\tau_\\nu = \\alpha_\\nu\\,ds$ and **source function** $S_\\nu = j_\\nu/\\alpha_\\nu$ gives $dI_\\nu/d\\tau_\\nu = -I_\\nu + S_\\nu$."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "I_\\nu(\\tau_\\nu) = I_\\nu(0)e^{-\\tau_\\nu} + S_\\nu(1 - e^{-\\tau_\\nu})",
+      "display": true,
+      "alt": "Equation of Radiative Transfer & Optical Depth",
+      "caption": "Equation of Radiative Transfer & Optical Depth"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-1",
+          "prompt": "If a cold cloud ($S_\\nu = 0$) has optical depth $\\tau = 2$, what fraction $e^{-2}$ of background light escapes?",
+          "answer": 0.135,
+          "tolerance": 0.01,
+          "toleranceMode": "absolute",
+          "unit": "",
+          "explanation": "Applying the relation gives 0.135 .",
+          "outcomes": [
+            "o3"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Equation of Radiative Transfer & Optical Depth",
+          "back": "Key relation: $I_\\nu(\\tau_\\nu) = I_\\nu(0)e^{-\\tau_\\nu} + S_\\nu(1 - e^{-\\tau_\\nu})$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for Equation of Radiative Transfer & Optical Depth: $I_\\nu(\\tau_\\nu) = I_\\nu(0)e^{-\\tau_\\nu} + S_\\nu(1 - e^{-\\tau_\\nu})$."
+  ]
+}

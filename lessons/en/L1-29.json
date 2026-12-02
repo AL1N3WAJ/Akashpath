@@ -1,0 +1,86 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L1-29",
+  "title": "Galactic & Ecliptic Coordinates, Frame Rotations & Time Systems",
+  "level": 1,
+  "module": "1.6",
+  "estimatedMinutes": 50,
+  "practiceHours": 2.5,
+  "prerequisites": [
+    "L1-03",
+    "L1-24",
+    "L1-26"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Define Galactic longitude/latitude and ecliptic longitude/latitude and locate the Galactic centre and poles in RA/Dec."
+    },
+    {
+      "id": "o2",
+      "text": "Convert between coordinate systems using rotation matrices or library routines."
+    },
+    {
+      "id": "o3",
+      "text": "Distinguish UTC, Julian Date, and barycentric time (BJD) and explain why light-travel-time corrections matter for timing."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "frames",
+      "heading": "Galactic & Ecliptic Coordinates & Time Systems",
+      "paragraphs": [
+        "Besides Equatorial (RA/Dec), astronomers use **Ecliptic coordinates** $(\\lambda, \\beta)$ aligned with Earth's orbit, and **Galactic coordinates** $(l, b)$ aligned with the Milky Way disk ($l=0^\\circ, b=0^\\circ$ points toward Sagittarius A* at the Galactic Center).",
+        "Precision timing (pulsars, exoplanet transits) uses **Julian Date (JD)** and **Barycentric Julian Date (BJD)** to remove Earth's ~500-second light-travel-time wobble around the Sun."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "quiz-1-29",
+      "title": "Frames & Time Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-bjd",
+          "prompt": "Why do exoplanet transit papers report mid-transit times in BJD rather than UTC?",
+          "options": [
+            {
+              "id": "a",
+              "text": "BJD corrects for Earth's orbital light-travel time delay (~±8.3 minutes) relative to the Solar System barycenter."
+            },
+            {
+              "id": "b",
+              "text": "UTC does not include leap years."
+            },
+            {
+              "id": "c",
+              "text": "BJD only works in the southern hemisphere."
+            }
+          ],
+          "correct": "a",
+          "explanation": "As Earth orbits the Sun, signals arrive up to ~500 s early or late compared to the Solar System barycenter.",
+          "outcomes": [
+            "o3"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc-1-29",
+      "cards": [
+        {
+          "id": "gal-center",
+          "front": "Galactic coordinates $(l, b)$ of the Galactic Center?",
+          "back": "$l = 0^\\circ, b = 0^\\circ$."
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Galactic $(l,b)$ and Ecliptic $(\\lambda,\\beta)$ frames match the Milky Way and Solar System planes.",
+    "BJD removes Earth's orbital light-travel delay for precision timing."
+  ]
+}

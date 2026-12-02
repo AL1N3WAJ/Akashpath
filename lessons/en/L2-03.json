@@ -1,0 +1,101 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L2-03",
+  "title": "Orbital Energy, Conic Sections & Vis-Viva Equation",
+  "level": 2,
+  "module": "2.1",
+  "estimatedMinutes": 50,
+  "practiceHours": 1.5,
+  "prerequisites": [
+    "L2-02"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Classify bound (elliptical/circular), parabolic, and hyperbolic trajectories by specific energy."
+    },
+    {
+      "id": "o2",
+      "text": "Use the vis-viva equation to compute speed anywhere along an orbit."
+    },
+    {
+      "id": "o3",
+      "text": "Design a Hohmann transfer orbit between two circular planetary orbits."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "visviva",
+      "heading": "Orbital Energy & the Vis-Viva Equation",
+      "paragraphs": [
+        "Specific orbital energy $\\epsilon = \\frac{1}{2}v^2 - \\frac{\\mu}{r} = -\\frac{\\mu}{2a}$ (with $\\mu = GM$) classifies trajectories: $\\epsilon < 0$ is **bound elliptical**, $\\epsilon = 0$ is **parabolic**, and $\\epsilon > 0$ is **hyperbolic**.",
+        "Rearranging $\\epsilon$ gives the **vis-viva equation**, linking speed $v$ at any radius $r$ to semi-major axis $a$—essential for computing **Hohmann transfer** $\\Delta v$ burns."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "vv-eq",
+      "tex": "v^2 = GM\\left(\\frac{2}{r} - \\frac{1}{a}\\right)",
+      "display": true,
+      "alt": "v squared equals GM times (2/r minus 1/a).",
+      "caption": "The vis-viva equation."
+    },
+    {
+      "type": "simulation",
+      "id": "orbit-sim",
+      "kind": "simulation",
+      "src": "sims/orbits/index.html",
+      "title": "Two-Body Sandbox & Transfer Orbits",
+      "description": "Test elliptical orbits, circularization, and transfer burns with live energy and eccentricity readouts.",
+      "aspectRatio": 1.35
+    },
+    {
+      "type": "quiz",
+      "id": "q-2-03",
+      "title": "Vis-Viva Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-energy-sign",
+          "prompt": "What is the sign of total specific orbital energy $\\epsilon$ for a bound elliptical orbit?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Negative ($\\epsilon < 0$)"
+            },
+            {
+              "id": "b",
+              "text": "Zero ($\\epsilon = 0$)"
+            },
+            {
+              "id": "c",
+              "text": "Positive ($\\epsilon > 0$)"
+            }
+          ],
+          "correct": "a",
+          "explanation": "In bound orbits, gravitational potential energy outweighs kinetic energy so $\\epsilon = -GM/(2a) < 0$.",
+          "outcomes": [
+            "o1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc-2-03",
+      "cards": [
+        {
+          "id": "hoh-a",
+          "front": "Semi-major axis of a Hohmann transfer between $r_1$ and $r_2$?",
+          "back": "$a_{\\text{trans}} = (r_1 + r_2)/2$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Specific energy $\\epsilon = -GM/(2a)$ determines conic-section type.",
+    "The vis-viva equation gives orbital speed at any radius."
+  ]
+}

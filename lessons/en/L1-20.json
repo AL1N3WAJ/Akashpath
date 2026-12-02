@@ -1,0 +1,86 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L1-20",
+  "title": "Lives & Deaths of Stars: From Nebulae to Remnants",
+  "level": 1,
+  "module": "1.5",
+  "estimatedMinutes": 40,
+  "practiceHours": 0.5,
+  "prerequisites": [
+    "L1-18",
+    "L1-19"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Contrast the evolutionary endpoints of low-mass (<8 M☉) and high-mass (>8 M☉) stars."
+    },
+    {
+      "id": "o2",
+      "text": "Describe red giants, planetary nebulae, white dwarfs, supernovae, neutron stars, and black holes."
+    },
+    {
+      "id": "o3",
+      "text": "Explain why massive stars live far shorter lives than low-mass stars."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "stellar-lives",
+      "heading": "Lives & Deaths of Stars",
+      "paragraphs": [
+        "A star's **mass** sets its destiny. Low- and intermediate-mass stars ($< 8\\,M_\\odot$) live billions of years, swell into **red giants**, shed a **planetary nebula**, and leave behind a dense Earth-sized **white dwarf**.",
+        "Massive stars ($> 8\\,M_\\odot$) burn through fuel rapidly in millions of years, fuse elements up to iron, and explode as **core-collapse supernovae**, leaving a **neutron star** or **black hole**."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "quiz-1-20",
+      "title": "Stellar Evolution Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-sun-fate",
+          "prompt": "What final remnant will the Sun leave behind?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A white dwarf"
+            },
+            {
+              "id": "b",
+              "text": "A black hole"
+            },
+            {
+              "id": "c",
+              "text": "A neutron star"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Stars below ~8 solar masses cannot undergo core-collapse and end as white dwarfs.",
+          "outcomes": [
+            "o1",
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc-1-20",
+      "cards": [
+        {
+          "id": "mass-life",
+          "front": "Do massive stars live longer or shorter than low-mass stars?",
+          "back": "Much shorter—their much higher luminosity burns through fuel far faster."
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Initial stellar mass dictates both lifetime and final remnant.",
+    "$<8\\,M_\\odot$ ends as a white dwarf; $>8\\,M_\\odot$ ends in a supernova leaving a neutron star or black hole."
+  ]
+}

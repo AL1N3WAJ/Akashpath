@@ -1,0 +1,85 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L1-16",
+  "title": "Seeing, Light Pollution & Space Observatories",
+  "level": 1,
+  "module": "1.4",
+  "estimatedMinutes": 30,
+  "practiceHours": 0.5,
+  "prerequisites": [
+    "L1-14",
+    "L1-15"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Explain how atmospheric turbulence causes twinkling (seeing) and limits resolution."
+    },
+    {
+      "id": "o2",
+      "text": "Use the Bortle scale to evaluate dark-sky observing conditions."
+    },
+    {
+      "id": "o3",
+      "text": "Justify why infrared, UV, and X-ray observatories must operate from space."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "seeing",
+      "heading": "Seeing, Light Pollution & Space Observatories",
+      "paragraphs": [
+        "Stars twinkle (**astronomical seeing**) because turbulent pockets of air bend starlight rapidly, blurring ground-based images to ~0.5–2 arcseconds unless corrected by **adaptive optics**.",
+        "Urban skyglow (rated on the **Bortle scale**, 1 = pristine dark sky, 9 = inner city) washes out faint nebulae and galaxies, while space telescopes escape both seeing and atmospheric absorption."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "quiz-1-16",
+      "title": "Observing Sites Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-bortle",
+          "prompt": "Which Bortle class represents the darkest natural night sky?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Class 1"
+            },
+            {
+              "id": "b",
+              "text": "Class 5"
+            },
+            {
+              "id": "c",
+              "text": "Class 9"
+            }
+          ],
+          "correct": "a",
+          "explanation": "The Bortle scale runs from Class 1 (excellent dark sky) to Class 9 (inner-city sky).",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc-1-16",
+      "cards": [
+        {
+          "id": "seeing-def",
+          "front": "What causes stars to twinkle?",
+          "back": "Turbulent cells in Earth's atmosphere refracting starlight (seeing)."
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Atmospheric turbulence limits ground-based angular resolution unless adaptive optics is used.",
+    "Dark high-altitude sites minimize both light pollution and water vapor."
+  ]
+}

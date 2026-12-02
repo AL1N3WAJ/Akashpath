@@ -1,0 +1,82 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L2-08",
+  "title": "Atomic Energy Levels, Bohr Model & Kirchhoff's Laws",
+  "level": 2,
+  "module": "2.2",
+  "estimatedMinutes": 50,
+  "practiceHours": 1.5,
+  "prerequisites": [
+    "L1-19",
+    "L2-06"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Calculate hydrogen transition wavelengths using the Rydberg/Bohr formula."
+    },
+    {
+      "id": "o2",
+      "text": "Explain the Balmer, Lyman, and Paschen series in astrophysical spectra."
+    },
+    {
+      "id": "o3",
+      "text": "Apply Kirchhoff's three laws to diagnose emission nebulae vs. stellar photospheres."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "bohr",
+      "heading": "Atomic Energy Levels, Bohr Model & Kirchhoff's Laws",
+      "paragraphs": [
+        "Electrons in hydrogen occupy quantized levels $E_n = -13.6\\text{ eV}/n^2$. Transitions between levels emit or absorb photons of wavelength $1/\\lambda = R_\\infty (1/n_1^2 - 1/n_2^2)$: **Lyman** ($n_1=1$, UV), **Balmer** ($n_1=2$, optical, e.g. H$\\alpha$ at $656.3\\text{ nm}$), and **Paschen** ($n_1=3$, IR).",
+        "**Kirchhoff's laws** explain why hot dense cores give continuous spectra, cool foreground gas gives absorption lines, and hot diffuse nebulae give emission lines."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "rydberg",
+      "tex": "E_n = -\\frac{13.6\\text{ eV}}{n^2}, \\qquad \\frac{1}{\\lambda} = R_\\infty \\left(\\frac{1}{n_1^2} - \\frac{1}{n_2^2}\\right)",
+      "display": true,
+      "alt": "Hydrogen energy levels and Rydberg formula.",
+      "caption": "Quantized hydrogen transitions."
+    },
+    {
+      "type": "quiz",
+      "id": "q-2-08",
+      "title": "Atomic Spectra Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-halpha",
+          "prompt": "What is the energy (in eV) of an Hα photon ($n=3 \\to n=2$)?",
+          "answer": 1.89,
+          "tolerance": 0.05,
+          "toleranceMode": "absolute",
+          "unit": "eV",
+          "explanation": "$E_3 - E_2 = -13.6/9 - (-13.6/4) = -1.51 + 3.40 = 1.89\\text{ eV}$.",
+          "outcomes": [
+            "o1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc-2-08",
+      "cards": [
+        {
+          "id": "balmer-n1",
+          "front": "Lower energy level $n_1$ for the optical Hydrogen Balmer series?",
+          "back": "$n_1 = 2$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Hydrogen lines arise from quantized jumps $E_n = -13.6\\text{ eV}/n^2$.",
+    "Kirchhoff's laws distinguish stellar photospheres from emission nebulae."
+  ]
+}

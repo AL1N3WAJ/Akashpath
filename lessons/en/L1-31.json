@@ -1,0 +1,84 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L1-31",
+  "title": "Python & Jupyter Primer: Variables, Loops, Functions & Version Control",
+  "level": 1,
+  "module": "1.6",
+  "estimatedMinutes": 60,
+  "practiceHours": 3.0,
+  "prerequisites": [
+    "L1-24a"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Write and run Python scripts and Jupyter notebooks using variables, lists, loops, conditionals, and functions."
+    },
+    {
+      "id": "o2",
+      "text": "Read tracebacks and debug common errors."
+    },
+    {
+      "id": "o3",
+      "text": "Use git to commit, branch, and push a small project to a public repository."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "py-primer",
+      "heading": "Python & Version Control Primer",
+      "paragraphs": [
+        "Modern astrophysics runs on **Python**. Core building blocks—variables, lists, `for` loops, conditionals (`if/elif/else`), and reusable `def` functions—let you automate calculations and parse real telescope catalogs.",
+        "Pair Python with **Git** (`git init`, `git add`, `git commit`, `git push`) so every analysis script and notebook is reproducible and version-controlled."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "quiz-1-31",
+      "title": "Python Primer Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-py-func",
+          "prompt": "Which Python keyword defines a reusable function?",
+          "options": [
+            {
+              "id": "a",
+              "text": "def"
+            },
+            {
+              "id": "b",
+              "text": "func"
+            },
+            {
+              "id": "c",
+              "text": "lambda_def"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Python functions are defined using `def function_name(args):`.",
+          "outcomes": [
+            "o1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc-1-31",
+      "cards": [
+        {
+          "id": "git-commit",
+          "front": "Git command to record staged changes into history?",
+          "back": "`git commit -m \"message\"`"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Functions, loops, and lists automate repetitive astronomical calculations.",
+    "Git tracks changes cleanly for reproducible research."
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L1-22",
+  "title": "The Expanding Universe & Cosmic Scale",
+  "level": 1,
+  "module": "1.5",
+  "estimatedMinutes": 35,
+  "practiceHours": 0.5,
+  "prerequisites": [
+    "L1-21"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Order cosmic scales from Earth to the observable universe in powers of ten."
+    },
+    {
+      "id": "o2",
+      "text": "Explain Hubble's expansion using the stretching-space analogy rather than an explosion in space."
+    },
+    {
+      "id": "o3",
+      "text": "Identify the Cosmic Microwave Background as relic light from the early universe."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "cosmo-intro",
+      "heading": "The Expanding Universe & Cosmic Scale",
+      "paragraphs": [
+        "Distant galaxies are receding from us—not because they are flying through static space from a central explosion, but because **space itself is stretching** (cosmic expansion).",
+        "Looking far away means looking **back in time**. The farthest light we observe is the **Cosmic Microwave Background (CMB)**, relic thermal glow from ~380,000 years after the Big Bang."
+      ]
+    },
+    {
+      "type": "simulation",
+      "id": "scale-zoom",
+      "kind": "simulation",
+      "src": "sims/scale-zoom/index.html",
+      "title": "Powers-of-Ten Cosmic Scale Zoom",
+      "description": "Zoom logarithmically across 42 orders of magnitude from a proton to the observable universe.",
+      "tasks": [
+        "Jump from Earth (10^7 m) to 1 parsec (10^16.5 m) to the Observable Universe (10^26.9 m).",
+        "Complete the 4-scale Challenge Mode."
+      ],
+      "aspectRatio": 1.8
+    },
+    {
+      "type": "quiz",
+      "id": "quiz-1-22",
+      "title": "Expanding Universe Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-cmb",
+          "prompt": "What is the Cosmic Microwave Background (CMB)?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Relic radiation released when the early universe cooled enough for atoms to form."
+            },
+            {
+              "id": "b",
+              "text": "Radio noise from Milky Way pulsars."
+            },
+            {
+              "id": "c",
+              "text": "Reflected sunlight from the Oort Cloud."
+            }
+          ],
+          "correct": "a",
+          "explanation": "The CMB is the cooled, redshifted thermal glow of the hot early universe at ~2.725 K.",
+          "outcomes": [
+            "o3"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc-1-22",
+      "cards": [
+        {
+          "id": "cmb-temp",
+          "front": "Present temperature of the CMB?",
+          "back": "2.725 K (peaking in microwaves)."
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Cosmic expansion stretches space between galaxy clusters rather than exploding from a center.",
+    "The CMB is direct relic light from the early universe."
+  ]
+}
