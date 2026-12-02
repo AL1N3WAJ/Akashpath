@@ -1,0 +1,91 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L4-22",
+  "title": "Quantum Statistics: Fermi–Dirac & Bose–Einstein Gases",
+  "level": 4,
+  "module": "4.6b",
+  "estimatedMinutes": 85,
+  "practiceHours": 4.0,
+  "prerequisites": [
+    "L4-21",
+    "L4-26b"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Derive the Fermi–Dirac and Bose–Einstein occupation numbers from the grand canonical ensemble."
+    },
+    {
+      "id": "o2",
+      "text": "Compute Fermi energy, degeneracy pressure, and low-temperature heat capacity of a Fermi gas."
+    },
+    {
+      "id": "o3",
+      "text": "Derive the critical temperature for Bose–Einstein condensation and compare classical vs. quantum limits."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Quantum Statistics: Fermi–Dirac & Bose–Einstein",
+      "paragraphs": [
+        "Grand canonical sums give $n(\\epsilon) = [e^{(\\epsilon-\\mu)/k_BT} \\pm 1]^{-1}$ ($+$ for fermions, $-$ for bosons). At $T\\to 0$, fermions fill all states up to the **Fermi energy** $\\epsilon_F$; bosons condense below $T_c$ (**BEC**)."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "\\bar{n}(\\epsilon) = \\frac{1}{e^{(\\epsilon - \\mu)/(k_B T)} \\pm 1}",
+      "display": true,
+      "alt": "Quantum Statistics: Fermi–Dirac & Bose–Einstein",
+      "caption": "Quantum Statistics: Fermi–Dirac & Bose–Einstein"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Derivation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "Which sign (+ or -) in the occupation denominator corresponds to spin-1/2 fermions?",
+          "options": [
+            {
+              "id": "a",
+              "text": "+ (Fermi–Dirac statistics)"
+            },
+            {
+              "id": "b",
+              "text": "Opposite / unrelated physical regime"
+            },
+            {
+              "id": "c",
+              "text": "Constant / zero in all cases"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: + (Fermi–Dirac statistics).",
+          "outcomes": [
+            "o1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Quantum Statistics: Fermi–Dirac & Bose–Einstein",
+          "back": "Core equation: $\\bar{n}(\\epsilon) = \\frac{1}{e^{(\\epsilon - \\mu)/(k_B T)} \\pm 1}$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered Quantum Statistics: Fermi–Dirac & Bose–Einstein: $\\bar{n}(\\epsilon) = \\frac{1}{e^{(\\epsilon - \\mu)/(k_B T)} \\pm 1}$."
+  ]
+}

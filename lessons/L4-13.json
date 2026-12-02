@@ -1,0 +1,80 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L4-13",
+  "title": "Special Relativity, Four-Vectors & Relativistic Kinematics",
+  "level": 4,
+  "module": "4.3",
+  "estimatedMinutes": 85,
+  "practiceHours": 4.0,
+  "prerequisites": [
+    "L1-30",
+    "L4-03"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Apply Lorentz transformations, spacetime intervals, time dilation, and length contraction via Minkowski diagrams."
+    },
+    {
+      "id": "o2",
+      "text": "Formulate four-velocity, four-momentum, and Lorentz-invariant energy–momentum relations ($E^2 = p^2 c^2 + m^2 c^4$)."
+    },
+    {
+      "id": "o3",
+      "text": "Solve relativistic collision, decay, aberration, and Doppler-beaming problems in astrophysics."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Special Relativity & Four-Vectors",
+      "paragraphs": [
+        "Spacetime intervals $ds^2 = -c^2 dt^2 + dx^2 + dy^2 + dz^2$ are Lorentz invariant. Four-momentum $p^\\mu = (E/c, \\mathbf{p})$ satisfies $p^\\mu p_\\mu = -m^2 c^2$, solving relativistic decays, Compton scattering, and Doppler beaming."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "E = \\gamma m c^2, \\qquad \\delta = \\frac{1}{\\gamma(1 - \\beta\\cos\\theta)}",
+      "display": true,
+      "alt": "Special Relativity & Four-Vectors",
+      "caption": "Special Relativity & Four-Vectors"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Derivation Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-1",
+          "prompt": "A relativistic jet has $\\gamma = 2$. What is its total energy in units of rest energy $mc^2$?",
+          "answer": 2.0,
+          "tolerance": 0.05,
+          "toleranceMode": "absolute",
+          "unit": "mc²",
+          "explanation": "Answer: 2.0 mc².",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Special Relativity & Four-Vectors",
+          "back": "Core equation: $E = \\gamma m c^2, \\qquad \\delta = \\frac{1}{\\gamma(1 - \\beta\\cos\\theta)}$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered Special Relativity & Four-Vectors: $E = \\gamma m c^2, \\qquad \\delta = \\frac{1}{\\gamma(1 - \\beta\\cos\\theta)}$."
+  ]
+}

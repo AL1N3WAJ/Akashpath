@@ -1,0 +1,91 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L4-16",
+  "title": "Electromagnetic Waves, Polarization & Plasma Dispersion",
+  "level": 4,
+  "module": "4.4",
+  "estimatedMinutes": 85,
+  "practiceHours": 4.0,
+  "prerequisites": [
+    "L4-05",
+    "L4-15b"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Derive plane-wave solutions, Fresnel reflection/refraction, and Stokes parameters ($I, Q, U, V$) for polarization."
+    },
+    {
+      "id": "o2",
+      "text": "Derive the cold-plasma dispersion relation, plasma frequency ($\\omega_p$), and group velocity."
+    },
+    {
+      "id": "o3",
+      "text": "Compute pulsar dispersion measure (DM) and Faraday rotation measure (RM) in magnetized astrophysical plasmas."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "EM Waves, Polarization & Plasma Dispersion",
+      "paragraphs": [
+        "Stokes parameters $(I, Q, U, V)$ quantify polarization. In a cold plasma with plasma frequency $\\omega_p = \\sqrt{n_e e^2/(\\varepsilon_0 m_e)}$, radio pulses travel at group velocity $v_g < c$, producing **pulsar dispersion measure (DM)** and **Faraday rotation (RM)**."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "\\omega^2 = \\omega_p^2 + c^2 k^2, \\qquad \\Delta t \\propto \\text{DM}\\cdot\\nu^{-2}",
+      "display": true,
+      "alt": "EM Waves, Polarization & Plasma Dispersion",
+      "caption": "EM Waves, Polarization & Plasma Dispersion"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Derivation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "In a cold plasma, do higher-frequency or lower-frequency radio waves from a pulsar arrive at Earth first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Higher-frequency radio waves arrive first"
+            },
+            {
+              "id": "b",
+              "text": "Opposite / unrelated physical regime"
+            },
+            {
+              "id": "c",
+              "text": "Constant / zero in all cases"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: Higher-frequency radio waves arrive first.",
+          "outcomes": [
+            "o3"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "EM Waves, Polarization & Plasma Dispersion",
+          "back": "Core equation: $\\omega^2 = \\omega_p^2 + c^2 k^2, \\qquad \\Delta t \\propto \\text{DM}\\cdot\\nu^{-2}$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered EM Waves, Polarization & Plasma Dispersion: $\\omega^2 = \\omega_p^2 + c^2 k^2, \\qquad \\Delta t \\propto \\text{DM}\\cdot\\nu^{-2}$."
+  ]
+}

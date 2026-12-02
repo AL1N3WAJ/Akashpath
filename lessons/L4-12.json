@@ -1,0 +1,91 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L4-12",
+  "title": "Non-Inertial Frames, Rigid Bodies & Normal Modes",
+  "level": 4,
+  "module": "4.3",
+  "estimatedMinutes": 85,
+  "practiceHours": 4.0,
+  "prerequisites": [
+    "L4-03",
+    "L4-09"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Derive Coriolis and centrifugal accelerations in rotating frames (relevant to rotating stars and disks)."
+    },
+    {
+      "id": "o2",
+      "text": "Compute the inertia tensor, principal axes, and Euler's equations for rigid-body rotation and precession."
+    },
+    {
+      "id": "o3",
+      "text": "Diagonalize coupled-oscillator matrices to find normal-mode frequencies and eigenvectors."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Non-Inertial Frames, Rigid Bodies & Normal Modes",
+      "paragraphs": [
+        "In a frame rotating at $\\boldsymbol{\\Omega}$, particles feel **Coriolis** ($-2m\\boldsymbol{\\Omega}\\times\\mathbf{v}$) and **centrifugal** ($-m\\boldsymbol{\\Omega}\\times(\\boldsymbol{\\Omega}\\times\\mathbf{r})$) forces. Coupled oscillators diagonalize into independent **normal modes**."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "\\mathbf{F}_{\\text{Cor}} = -2m(\\boldsymbol{\\Omega}\\times\\mathbf{v}')",
+      "display": true,
+      "alt": "Non-Inertial Frames, Rigid Bodies & Normal Modes",
+      "caption": "Non-Inertial Frames, Rigid Bodies & Normal Modes"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Derivation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "Which fictitious force deflects winds and accretion flows sideways in a rotating frame?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Coriolis force"
+            },
+            {
+              "id": "b",
+              "text": "Opposite / unrelated physical regime"
+            },
+            {
+              "id": "c",
+              "text": "Constant / zero in all cases"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: Coriolis force.",
+          "outcomes": [
+            "o1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Non-Inertial Frames, Rigid Bodies & Normal Modes",
+          "back": "Core equation: $\\mathbf{F}_{\\text{Cor}} = -2m(\\boldsymbol{\\Omega}\\times\\mathbf{v}')$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered Non-Inertial Frames, Rigid Bodies & Normal Modes: $\\mathbf{F}_{\\text{Cor}} = -2m(\\boldsymbol{\\Omega}\\times\\mathbf{v}')$."
+  ]
+}

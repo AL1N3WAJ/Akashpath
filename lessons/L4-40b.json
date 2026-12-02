@@ -1,0 +1,91 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L4-40b",
+  "title": "Reionization, First Galaxies, Dark Matter & Dark Energy Probes",
+  "level": 4,
+  "module": "4.8",
+  "estimatedMinutes": 70,
+  "practiceHours": 3.5,
+  "prerequisites": [
+    "L4-39",
+    "L4-40a"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Describe cosmic dawn, the first stars, and reionization and relate them to high-redshift galaxy and 21 cm observations."
+    },
+    {
+      "id": "o2",
+      "text": "Compare dark-matter candidates (WIMPs, axions, sterile neutrinos) and the relic-abundance argument."
+    },
+    {
+      "id": "o3",
+      "text": "Compare dark-energy probes (SN Ia, BAO, lensing, clusters) and discuss the Hubble tension."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Reionization, Dark Matter & Dark Energy Probes",
+      "paragraphs": [
+        "The first stars reionized intergalactic hydrogen around $z \\approx 6\\text{–}10$. Combining SN Ia, BAO, weak lensing, and CMB constrains $w \\approx -1$ dark energy and probes the **$H_0$ tension** (~67 vs. ~73 km/s/Mpc)."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "w = \\frac{P}{\\rho c^2} \\approx -1",
+      "display": true,
+      "alt": "Reionization, Dark Matter & Dark Energy Probes",
+      "caption": "Reionization, Dark Matter & Dark Energy Probes"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Derivation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "What equation-of-state parameter $w = P/(\\rho c^2)$ corresponds to a cosmological constant $\\Lambda$?",
+          "options": [
+            {
+              "id": "a",
+              "text": ""
+            },
+            {
+              "id": "b",
+              "text": "Opposite / unrelated physical regime"
+            },
+            {
+              "id": "c",
+              "text": "Constant / zero in all cases"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: .",
+          "outcomes": [
+            "o3"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Reionization, Dark Matter & Dark Energy Probes",
+          "back": "Core equation: $w = \\frac{P}{\\rho c^2} \\approx -1$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered Reionization, Dark Matter & Dark Energy Probes: $w = \\frac{P}{\\rho c^2} \\approx -1$."
+  ]
+}

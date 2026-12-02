@@ -1,0 +1,83 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L4-40",
+  "title": "CMB Anisotropies & Acoustic Peaks",
+  "level": 4,
+  "module": "4.8",
+  "estimatedMinutes": 70,
+  "practiceHours": 3.5,
+  "prerequisites": [
+    "L1-33",
+    "L4-05",
+    "L4-08",
+    "L4-31",
+    "L4-39b"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Connect recombination, photon decoupling, and Sachs–Wolfe/Doppler effects to temperature anisotropies $\\Delta T/T$ expanded in spherical harmonics (`L4-08`)."
+    },
+    {
+      "id": "o2",
+      "text": "Interpret the CMB angular power spectrum $C_l$ (acoustic peaks, damping tail) and parameter degeneracies ($\\Omega_b, \\Omega_m, H_0, n_s$)."
+    },
+    {
+      "id": "o3",
+      "text": "Describe CMB polarization (E and B modes) and the reionization optical depth qualitatively."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "CMB Anisotropies & Acoustic Peaks",
+      "paragraphs": [
+        "Acoustic oscillations in the baryon–photon fluid before recombination imprint harmonic peaks in the CMB angular power spectrum $C_l$. The first peak at $l \\approx 220$ measures spatial flatness; peak heights constrain $\\Omega_b h^2$ and $\\Omega_m h^2$."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "\\theta_* \\approx \\frac{r_s(z_*)}{d_A(z_*)} \\implies l_1 \\approx 220",
+      "display": true,
+      "alt": "CMB Anisotropies & Acoustic Peaks",
+      "caption": "CMB Anisotropies & Acoustic Peaks"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Derivation Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-1",
+          "prompt": "At what multipole $l$ does the first acoustic peak of the CMB temperature power spectrum sit?",
+          "answer": 220,
+          "tolerance": 15,
+          "toleranceMode": "absolute",
+          "unit": "",
+          "explanation": "Answer: 220 .",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "CMB Anisotropies & Acoustic Peaks",
+          "back": "Core equation: $\\theta_* \\approx \\frac{r_s(z_*)}{d_A(z_*)} \\implies l_1 \\approx 220$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered CMB Anisotropies & Acoustic Peaks: $\\theta_* \\approx \\frac{r_s(z_*)}{d_A(z_*)} \\implies l_1 \\approx 220$."
+  ]
+}

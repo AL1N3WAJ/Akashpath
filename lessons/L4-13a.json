@@ -1,0 +1,80 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L4-13a",
+  "title": "Tensors & Index Notation in Minkowski Spacetime",
+  "level": 4,
+  "module": "4.3",
+  "estimatedMinutes": 60,
+  "practiceHours": 3.0,
+  "prerequisites": [
+    "L4-03",
+    "L4-13"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Use Einstein summation, the Minkowski metric, and raising/lowering of indices fluently."
+    },
+    {
+      "id": "o2",
+      "text": "Transform rank-1 and rank-2 tensors under Lorentz transformations and form invariants."
+    },
+    {
+      "id": "o3",
+      "text": "Write the electromagnetic field tensor $F^{\\mu\\nu}$ and the stress–energy tensor of dust and a perfect fluid in flat space."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Tensors & Index Notation in Minkowski Space",
+      "paragraphs": [
+        "With metric $\\eta_{\\mu\\nu} = \\text{diag}(-1,1,1,1)$, Einstein summation contracts upper and lower indices into Lorentz scalars. The electromagnetic tensor $F^{\\mu\\nu}$ and perfect-fluid stress–energy tensor $T^{\\mu\\nu} = (\\rho + P/c^2)u^\\mu u^\\nu + P\\eta^{\\mu\\nu}$ unify relativity and astrophysics."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "T^{\\mu\\nu} = \\left(\\rho + \\frac{P}{c^2}\\right)u^\\mu u^\\nu + P\\eta^{\\mu\\nu}",
+      "display": true,
+      "alt": "Tensors & Index Notation in Minkowski Space",
+      "caption": "Tensors & Index Notation in Minkowski Space"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Derivation Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-1",
+          "prompt": "What is the trace $\\eta_{\\mu\\nu}\\eta^{\\mu\\nu}$ of the 4D Minkowski metric?",
+          "answer": 4,
+          "tolerance": 0.05,
+          "toleranceMode": "absolute",
+          "unit": "",
+          "explanation": "Answer: 4 .",
+          "outcomes": [
+            "o1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Tensors & Index Notation in Minkowski Space",
+          "back": "Core equation: $T^{\\mu\\nu} = \\left(\\rho + \\frac{P}{c^2}\\right)u^\\mu u^\\nu + P\\eta^{\\mu\\nu}$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered Tensors & Index Notation in Minkowski Space: $T^{\\mu\\nu} = \\left(\\rho + \\frac{P}{c^2}\\right)u^\\mu u^\\nu + P\\eta^{\\mu\\nu}$."
+  ]
+}

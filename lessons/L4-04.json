@@ -1,0 +1,80 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L4-04",
+  "title": "Complex Analysis & Contour Integration",
+  "level": 4,
+  "module": "4.1",
+  "estimatedMinutes": 80,
+  "practiceHours": 5.5,
+  "prerequisites": [
+    "L4-01",
+    "L4-02"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Manipulate complex functions, branch cuts, and analytic continuation, and verify Cauchy–Riemann conditions."
+    },
+    {
+      "id": "o2",
+      "text": "Classify poles and essential singularities and compute Laurent series expansions."
+    },
+    {
+      "id": "o3",
+      "text": "Apply Cauchy's Integral Formula and the Residue Theorem to evaluate real improper and trigonometric integrals."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Complex Analysis & Contour Integration",
+      "paragraphs": [
+        "Analytic functions satisfy the Cauchy–Riemann equations. The **Residue Theorem** evaluates real improper integrals by closing a contour in the complex plane: $\\oint f(z)\\,dz = 2\\pi i \\sum \\text{Res}(f, z_k)$."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "\\oint_C f(z)\\,dz = 2\\pi i \\sum_k \\text{Res}(f, z_k)",
+      "display": true,
+      "alt": "Complex Analysis & Contour Integration",
+      "caption": "Complex Analysis & Contour Integration"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Derivation Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-1",
+          "prompt": "What is the residue of $f(z) = 1/(z - 3)$ at $z = 3$?",
+          "answer": 1.0,
+          "tolerance": 0.05,
+          "toleranceMode": "absolute",
+          "unit": "",
+          "explanation": "Answer: 1.0 .",
+          "outcomes": [
+            "o3"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Complex Analysis & Contour Integration",
+          "back": "Core equation: $\\oint_C f(z)\\,dz = 2\\pi i \\sum_k \\text{Res}(f, z_k)$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered Complex Analysis & Contour Integration: $\\oint_C f(z)\\,dz = 2\\pi i \\sum_k \\text{Res}(f, z_k)$."
+  ]
+}

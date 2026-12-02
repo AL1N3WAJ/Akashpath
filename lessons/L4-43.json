@@ -1,0 +1,114 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L4-43",
+  "title": "Worked-Problem Checkpoint I: Classical, E&M & Math Methods",
+  "level": 4,
+  "module": "4.9",
+  "estimatedMinutes": 90,
+  "practiceHours": 4.5,
+  "prerequisites": [
+    "L4-08",
+    "L4-10",
+    "L4-11",
+    "L4-12",
+    "L4-13",
+    "L4-16",
+    "L4-18"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Solve multi-step screening-exam problems combining vector calculus, ODEs/PDEs, and special functions."
+    },
+    {
+      "id": "o2",
+      "text": "Synthesize Lagrangian/Hamiltonian mechanics, central forces, and relativistic kinematics under timed conditions."
+    },
+    {
+      "id": "o3",
+      "text": "Solve electrostatics boundary-value, Maxwell stress-tensor, and plasma/radiation problems."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Worked-Problem Checkpoint I: Classical, E&M & Math",
+      "paragraphs": [
+        "Timed synthesis of Physics GRE / JEST / JAM / TIFR problems across vector calculus, Lagrangian/Hamiltonian mechanics, central forces, special relativity, and electrodynamics."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "S = \\int L\\,dt, \\qquad G_{\\text{rad}} \\propto \\gamma^2",
+      "display": true,
+      "alt": "Worked-Problem Checkpoint I: Classical, E&M & Math",
+      "caption": "Worked-Problem Checkpoint I: Classical, E&M & Math"
+    },
+    {
+      "type": "worked-problem",
+      "id": "wp-43",
+      "title": "Worked Problem: Relativistic Doppler Beaming",
+      "prompt": "A blazar jet knot moves at $\\beta = 0.8$ ($\\gamma = 5/3$) at angle $\\theta$ where $\\cos\\theta = 0.8$. Compute the Doppler factor $\\delta = [\\gamma(1 - \\beta\\cos\\theta)]^{-1}$.",
+      "hints": [
+        "First compute $1 - \\beta\\cos\\theta = 1 - (0.8)(0.8)$.",
+        "Multiply by $\\gamma = 5/3$ and invert."
+      ],
+      "answer": 1.667,
+      "tolerance": 0.05,
+      "toleranceMode": "absolute",
+      "unit": "",
+      "solution": [
+        "$1 - \\beta\\cos\\theta = 1 - 0.64 = 0.36$.",
+        "$\\delta = \\frac{1}{(5/3)(0.36)} = \\frac{1}{0.60} \\approx 1.67$."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Derivation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "Which symmetry of a central force $V(r)$ ensures planar motion and constant $L$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Spherical (rotational) symmetry"
+            },
+            {
+              "id": "b",
+              "text": "Opposite / unrelated physical regime"
+            },
+            {
+              "id": "c",
+              "text": "Constant / zero in all cases"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: Spherical (rotational) symmetry.",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Worked-Problem Checkpoint I: Classical, E&M & Math",
+          "back": "Core equation: $S = \\int L\\,dt, \\qquad G_{\\text{rad}} \\propto \\gamma^2$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered Worked-Problem Checkpoint I: Classical, E&M & Math: $S = \\int L\\,dt, \\qquad G_{\\text{rad}} \\propto \\gamma^2$."
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L4-08",
+  "title": "Special Functions & Separation of Variables in Cylindrical/Spherical Coordinates",
+  "level": 4,
+  "module": "4.2",
+  "estimatedMinutes": 95,
+  "practiceHours": 6.5,
+  "prerequisites": [
+    "L4-07"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Use Frobenius series solutions to derive Legendre polynomials and Bessel functions."
+    },
+    {
+      "id": "o2",
+      "text": "Solve Laplace's equation by separation of variables in cylindrical and spherical coordinates, expanding in Bessel functions and spherical harmonics $Y_l^m(\\theta, \\phi)$."
+    },
+    {
+      "id": "o3",
+      "text": "Apply orthogonality and recurrence relations to evaluate integrals and expand angular distributions (multipoles, CMB maps, atomic orbitals)."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Special Functions & Spherical Harmonics",
+      "paragraphs": [
+        "Separating Laplace's equation in spherical coordinates yields **Legendre polynomials** $P_l(\\cos\\theta)$ and **spherical harmonics** $Y_l^m(\\theta,\\phi)$—used to expand CMB temperature maps and atomic orbitals. Cylindrical boundaries yield **Bessel functions** $J_m(kr)$."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "\\nabla^2 Y_l^m(\\theta,\\phi) = -\\frac{l(l+1)}{r^2}Y_l^m",
+      "display": true,
+      "alt": "Special Functions & Spherical Harmonics",
+      "caption": "Special Functions & Spherical Harmonics"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Derivation Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-1",
+          "prompt": "For $l = 1$, what is the eigenvalue $l(l+1)$ of the angular Laplacian?",
+          "answer": 2,
+          "tolerance": 0.05,
+          "toleranceMode": "absolute",
+          "unit": "",
+          "explanation": "Answer: 2 .",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Special Functions & Spherical Harmonics",
+          "back": "Core equation: $\\nabla^2 Y_l^m(\\theta,\\phi) = -\\frac{l(l+1)}{r^2}Y_l^m$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered Special Functions & Spherical Harmonics: $\\nabla^2 Y_l^m(\\theta,\\phi) = -\\frac{l(l+1)}{r^2}Y_l^m$."
+  ]
+}

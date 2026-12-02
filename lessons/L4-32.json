@@ -1,0 +1,93 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L4-32",
+  "title": "Accretion Disks, Bondi Flow & Parker Solar Wind",
+  "level": 4,
+  "module": "4.7",
+  "estimatedMinutes": 90,
+  "practiceHours": 4.5,
+  "prerequisites": [
+    "L3-15",
+    "L4-30",
+    "L4-30b",
+    "L4-31"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Solve spherically symmetric transonic Bondi accretion and the Parker isothermal solar wind equation."
+    },
+    {
+      "id": "o2",
+      "text": "Derive the thin viscous accretion disk equations and the Shakura–Sunyaev $\\alpha$-viscosity prescription."
+    },
+    {
+      "id": "o3",
+      "text": "Derive the $T(R) \\propto R^{-3/4}$ temperature profile and multi-color disk blackbody spectrum."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Accretion Disks, Bondi Flow & Parker Wind",
+      "paragraphs": [
+        "Spherically symmetric **Bondi accretion** and **Parker's isothermal solar wind** pass smoothly through a transonic sonic point ($v = c_s$). Thin **Shakura–Sunyaev $\\alpha$-disks** radiate a multi-color spectrum with $T(R) \\propto R^{-3/4}$."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "T(R) \\propto R^{-3/4}, \\qquad \\nu = \\alpha c_s H",
+      "display": true,
+      "alt": "Accretion Disks, Bondi Flow & Parker Wind",
+      "caption": "Accretion Disks, Bondi Flow & Parker Wind"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Derivation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "At what flow speed does Parker's isothermal solar wind pass through its critical point?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The isothermal sound speed (v = c_s)"
+            },
+            {
+              "id": "b",
+              "text": "Opposite / unrelated physical regime"
+            },
+            {
+              "id": "c",
+              "text": "Constant / zero in all cases"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: The isothermal sound speed (v = c_s).",
+          "outcomes": [
+            "o1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Accretion Disks, Bondi Flow & Parker Wind",
+          "back": "Core equation: $T(R) \\propto R^{-3/4}, \\qquad \\nu = \\alpha c_s H$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered Accretion Disks, Bondi Flow & Parker Wind: $T(R) \\propto R^{-3/4}, \\qquad \\nu = \\alpha c_s H$."
+  ]
+}

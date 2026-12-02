@@ -1,0 +1,91 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L4-34",
+  "title": "Tensors, Metrics & Curvilinear Geometry",
+  "level": 4,
+  "module": "4.8",
+  "estimatedMinutes": 60,
+  "practiceHours": 3.0,
+  "prerequisites": [
+    "L4-02",
+    "L4-13a"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Manipulate covariant/contravariant tensors, index contraction, and coordinate transformation laws in flat and curved spaces."
+    },
+    {
+      "id": "o2",
+      "text": "Compute line elements, metric tensors $g_{\\mu\\nu}$, and inverse metrics for curvilinear and spacetime metrics (2-sphere, FLRW, Schwarzschild)."
+    },
+    {
+      "id": "o3",
+      "text": "Describe manifolds, tangent vectors, one-forms, and local flatness."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Tensors, Metrics & Curvilinear Geometry",
+      "paragraphs": [
+        "Line elements $ds^2 = g_{\\mu\\nu}\\,dx^\\mu dx^\\nu$ encode geometry: flat polar, 2-sphere ($ds^2 = R^2(d\\theta^2 + \\sin^2\\theta\\,d\\phi^2)$), Schwarzschild, and FLRW spacetimes. Every smooth manifold is locally flat in free-fall coordinates."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "ds^2 = g_{\\mu\\nu}\\,dx^\\mu dx^\\nu",
+      "display": true,
+      "alt": "Tensors, Metrics & Curvilinear Geometry",
+      "caption": "Tensors, Metrics & Curvilinear Geometry"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Derivation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "In a 2-sphere metric $ds^2 = R^2(d\\theta^2 + \\sin^2\\theta\\,d\\phi^2)$, what is $g_{\\phi\\phi}$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "R² sin²θ"
+            },
+            {
+              "id": "b",
+              "text": "Opposite / unrelated physical regime"
+            },
+            {
+              "id": "c",
+              "text": "Constant / zero in all cases"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: R² sin²θ.",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Tensors, Metrics & Curvilinear Geometry",
+          "back": "Core equation: $ds^2 = g_{\\mu\\nu}\\,dx^\\mu dx^\\nu$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered Tensors, Metrics & Curvilinear Geometry: $ds^2 = g_{\\mu\\nu}\\,dx^\\mu dx^\\nu$."
+  ]
+}

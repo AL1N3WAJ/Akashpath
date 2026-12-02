@@ -1,0 +1,90 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L4-28",
+  "title": "Time-Dependent Perturbation Theory & Radiative Selection Rules",
+  "level": 4,
+  "module": "4.6",
+  "estimatedMinutes": 85,
+  "practiceHours": 4.0,
+  "prerequisites": [
+    "L4-27"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Derive Fermi's Golden Rule for transition rates under harmonic perturbations."
+    },
+    {
+      "id": "o2",
+      "text": "Derive electric-dipole selection rules ($\\Delta l = \\pm 1, \\Delta m = 0, \\pm 1$) and connect them to Einstein $A$ and $B$ coefficients."
+    },
+    {
+      "id": "o3",
+      "text": "Distinguish permitted, semi-forbidden, and forbidden astrophysical transitions (M1, E2, 21 cm)."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Time-Dependent Perturbation & Selection Rules",
+      "paragraphs": [
+        "**Fermi's Golden Rule** gives transition rate $\\Gamma_{i\\to f} = \\frac{2\\pi}{\\hbar}|\\langle f|H'|i\\rangle|^2 \\rho(E_f)$. Electric-dipole (E1) transitions require parity flip and $\\Delta l = \\pm 1, \\Delta m = 0, \\pm 1$; forbidden nebular lines (M1/E2) have tiny $A_{ul}$ rates."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "\\Gamma_{i\\to f} = \\frac{2\\pi}{\\hbar}|\\langle f|\\hat{H}'|i\\rangle|^2\\rho(E_f)",
+      "display": true,
+      "alt": "Time-Dependent Perturbation & Selection Rules",
+      "caption": "Time-Dependent Perturbation & Selection Rules"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Derivation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "What is the orbital angular momentum selection rule $\\Delta l$ for electric-dipole (E1) transitions?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Δl = ±1"
+            },
+            {
+              "id": "b",
+              "text": "Opposite / unrelated physical regime"
+            },
+            {
+              "id": "c",
+              "text": "Constant / zero in all cases"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: Δl = ±1.",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Time-Dependent Perturbation & Selection Rules",
+          "back": "Core equation: $\\Gamma_{i\\to f} = \\frac{2\\pi}{\\hbar}|\\langle f|\\hat{H}'|i\\rangle|^2\\rho(E_f)$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered Time-Dependent Perturbation & Selection Rules: $\\Gamma_{i\\to f} = \\frac{2\\pi}{\\hbar}|\\langle f|\\hat{H}'|i\\rangle|^2\\rho(E_f)$."
+  ]
+}

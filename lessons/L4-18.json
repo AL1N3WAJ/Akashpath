@@ -1,0 +1,92 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L4-18",
+  "title": "Relativistic Beaming, Synchrotron, Bremsstrahlung & Compton Scattering",
+  "level": 4,
+  "module": "4.4",
+  "estimatedMinutes": 90,
+  "practiceHours": 4.5,
+  "prerequisites": [
+    "L3-02",
+    "L3-16",
+    "L4-17"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Derive the relativistic Liénard power formula and synchrotron characteristic frequency, cooling time, and power-law spectrum from relativistic electrons."
+    },
+    {
+      "id": "o2",
+      "text": "Derive the thermal bremsstrahlung emissivity/spectrum (flat up to $h\\nu \\sim kT$) and cooling rate of hot cluster gas."
+    },
+    {
+      "id": "o3",
+      "text": "Derive Compton wavelength shift and inverse-Compton power/spectrum (including the Sunyaev–Zel'dovich effect)."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Relativistic Beaming, Synchrotron, Bremsstrahlung & IC",
+      "paragraphs": [
+        "Relativistic Larmor power scales as $\\gamma^2$ (or $\\gamma^4$ for longitudinal acceleration). **Synchrotron**, **thermal bremsstrahlung**, and **inverse Compton** (including the Sunyaev–Zel'dovich CMB distortion) dominate high-energy astrophysical SEDs."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "P_{\\text{sync}} = \\frac{4}{3}\\sigma_T c \\beta^2 \\gamma^2 U_B",
+      "display": true,
+      "alt": "Relativistic Beaming, Synchrotron, Bremsstrahlung & IC",
+      "caption": "Relativistic Beaming, Synchrotron, Bremsstrahlung & IC"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Derivation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "What is the ratio $P_{\\text{IC}} / P_{\\text{sync}}$ for a relativistic electron in radiation energy density $U_{\\text{rad}}$ and magnetic energy density $U_B$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "U_rad / U_B"
+            },
+            {
+              "id": "b",
+              "text": "Opposite / unrelated physical regime"
+            },
+            {
+              "id": "c",
+              "text": "Constant / zero in all cases"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: U_rad / U_B.",
+          "outcomes": [
+            "o3"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Relativistic Beaming, Synchrotron, Bremsstrahlung & IC",
+          "back": "Core equation: $P_{\\text{sync}} = \\frac{4}{3}\\sigma_T c \\beta^2 \\gamma^2 U_B$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered Relativistic Beaming, Synchrotron, Bremsstrahlung & IC: $P_{\\text{sync}} = \\frac{4}{3}\\sigma_T c \\beta^2 \\gamma^2 U_B$."
+  ]
+}

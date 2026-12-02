@@ -1,0 +1,91 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L4-16a",
+  "title": "Plasma Physics Basics: Debye Shielding, Gyration & Collisions",
+  "level": 4,
+  "module": "4.4",
+  "estimatedMinutes": 70,
+  "practiceHours": 3.5,
+  "prerequisites": [
+    "L1-28",
+    "L4-16"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Derive the Debye length and plasma parameter and state the conditions for a plasma."
+    },
+    {
+      "id": "o2",
+      "text": "Describe single-particle motion in magnetized plasma (gyration, $E\\times B$ and grad-$B$ drifts, magnetic mirrors)."
+    },
+    {
+      "id": "o3",
+      "text": "Estimate collision frequencies and mean free paths in astrophysical plasmas and define collisionless shocks."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Plasma Physics: Debye Shielding & Gyration",
+      "paragraphs": [
+        "Electric potentials in a plasma are screened beyond the **Debye length** $\\lambda_D = \\sqrt{\\varepsilon_0 k_B T / (n_e e^2)}$. Magnetized particles gyrate at $\\omega_c$, experience $\\mathbf{E}\\times\\mathbf{B}$ drift, and bounce in **magnetic mirrors**."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "\\lambda_D = \\sqrt{\\frac{\\varepsilon_0 k_B T}{n_e e^2}}",
+      "display": true,
+      "alt": "Plasma Physics: Debye Shielding & Gyration",
+      "caption": "Plasma Physics: Debye Shielding & Gyration"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Derivation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "Does the $\\mathbf{E}\\times\\mathbf{B}$ drift velocity depend on particle charge $q$ or mass $m$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "No — electrons and ions drift together at v = (E×B)/B²"
+            },
+            {
+              "id": "b",
+              "text": "Opposite / unrelated physical regime"
+            },
+            {
+              "id": "c",
+              "text": "Constant / zero in all cases"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: No — electrons and ions drift together at v = (E×B)/B².",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Plasma Physics: Debye Shielding & Gyration",
+          "back": "Core equation: $\\lambda_D = \\sqrt{\\frac{\\varepsilon_0 k_B T}{n_e e^2}}$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered Plasma Physics: Debye Shielding & Gyration: $\\lambda_D = \\sqrt{\\frac{\\varepsilon_0 k_B T}{n_e e^2}}$."
+  ]
+}

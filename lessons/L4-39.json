@@ -1,0 +1,82 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L4-39",
+  "title": "Thermal History, Neutrino Freeze-Out & Big Bang Nucleosynthesis",
+  "level": 4,
+  "module": "4.8",
+  "estimatedMinutes": 70,
+  "practiceHours": 3.5,
+  "prerequisites": [
+    "L4-23",
+    "L4-29a",
+    "L4-29b",
+    "L4-38"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Trace thermal freeze-out (neutrinos, neutron-to-proton ratio) and Big Bang Nucleosynthesis ($Y_p \\approx 0.25$)."
+    },
+    {
+      "id": "o2",
+      "text": "Use particle-physics reaction rates and relic-density arguments to compute freeze-out temperatures and light-element abundances."
+    },
+    {
+      "id": "o3",
+      "text": "Compare predicted and observed primordial abundances (D, $^3$He, $^4$He, $^7$Li) and constrain the baryon density."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Thermal History & Big Bang Nucleosynthesis",
+      "paragraphs": [
+        "When interaction rate $\\Gamma < H$, particle species **freeze out** (neutrinos at $T \\sim 1\\text{ MeV}$, setting $n/p \\approx 1/6$). Minutes later, **BBN** fuses almost all neutrons into $^4\\text{He}$ with primordial mass fraction $Y_p \\approx 0.25$."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "Y_p \\approx \\frac{2(n/p)}{1 + (n/p)} \\approx 0.25",
+      "display": true,
+      "alt": "Thermal History & Big Bang Nucleosynthesis",
+      "caption": "Thermal History & Big Bang Nucleosynthesis"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Derivation Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-1",
+          "prompt": "What is the approximate primordial $^4\\text{He}$ mass fraction $Y_p$ predicted by BBN?",
+          "answer": 0.25,
+          "tolerance": 0.02,
+          "toleranceMode": "absolute",
+          "unit": "",
+          "explanation": "Answer: 0.25 .",
+          "outcomes": [
+            "o1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Thermal History & Big Bang Nucleosynthesis",
+          "back": "Core equation: $Y_p \\approx \\frac{2(n/p)}{1 + (n/p)} \\approx 0.25$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered Thermal History & Big Bang Nucleosynthesis: $Y_p \\approx \\frac{2(n/p)}{1 + (n/p)} \\approx 0.25$."
+  ]
+}

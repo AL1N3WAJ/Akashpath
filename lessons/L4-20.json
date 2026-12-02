@@ -1,0 +1,90 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L4-20",
+  "title": "Kinetic Theory, Transport Coefficients & Phase Transitions",
+  "level": 4,
+  "module": "4.5",
+  "estimatedMinutes": 80,
+  "practiceHours": 4.0,
+  "prerequisites": [
+    "L4-19"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Derive the Maxwell–Boltzmann speed distribution, mean free path, and collision rate."
+    },
+    {
+      "id": "o2",
+      "text": "Estimate viscosity, thermal conductivity, and diffusion coefficients from kinetic theory."
+    },
+    {
+      "id": "o3",
+      "text": "Derive the Clausius–Clapeyron equation and classify first- and second-order phase transitions."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Kinetic Theory & Phase Transitions",
+      "paragraphs": [
+        "Mean free path $\\ell = 1/(n\\sigma)$ sets transport coefficients (viscosity $\\eta \\sim \\rho v \\ell$, thermal conductivity). First-order phase coexistence obeys the **Clausius–Clapeyron equation** $dP/dT = L/(T\\Delta V)$."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "\\ell = \\frac{1}{n\\sigma}, \\qquad \\frac{dP}{dT} = \\frac{L}{T\\Delta V}",
+      "display": true,
+      "alt": "Kinetic Theory & Phase Transitions",
+      "caption": "Kinetic Theory & Phase Transitions"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Derivation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "How does mean free path $\\ell$ change if number density $n$ doubles at fixed cross section $\\sigma$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "It halves (ℓ ∝ 1/n)"
+            },
+            {
+              "id": "b",
+              "text": "Opposite / unrelated physical regime"
+            },
+            {
+              "id": "c",
+              "text": "Constant / zero in all cases"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: It halves (ℓ ∝ 1/n).",
+          "outcomes": [
+            "o1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Kinetic Theory & Phase Transitions",
+          "back": "Core equation: $\\ell = \\frac{1}{n\\sigma}, \\qquad \\frac{dP}{dT} = \\frac{L}{T\\Delta V}$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered Kinetic Theory & Phase Transitions: $\\ell = \\frac{1}{n\\sigma}, \\qquad \\frac{dP}{dT} = \\frac{L}{T\\Delta V}$."
+  ]
+}

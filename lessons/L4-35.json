@@ -1,0 +1,91 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L4-35",
+  "title": "Equivalence Principle, Geodesics & Killing Vectors",
+  "level": 4,
+  "module": "4.8",
+  "estimatedMinutes": 85,
+  "practiceHours": 4.0,
+  "prerequisites": [
+    "L4-09",
+    "L4-34b"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "State the Weak and Einstein Equivalence Principles and derive gravitational redshift and light deflection estimates."
+    },
+    {
+      "id": "o2",
+      "text": "Derive the geodesic equation from extremal proper time and solve simple trajectories in weak fields."
+    },
+    {
+      "id": "o3",
+      "text": "Identify conserved energy and angular momentum along geodesics using Killing vectors."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Equivalence Principle, Geodesics & Killing Vectors",
+      "paragraphs": [
+        "Free-falling particles follow **geodesics** $\\frac{d^2 x^\\mu}{d\\tau^2} + \\Gamma^\\mu_{\\alpha\\beta}\\frac{dx^\\alpha}{d\\tau}\\frac{dx^\\beta}{d\\tau} = 0$. When the metric is independent of a coordinate (a **Killing vector**), the corresponding conjugate momentum is conserved."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "\\frac{d^2 x^\\mu}{d\\tau^2} + \\Gamma^\\mu_{\\alpha\\beta}\\frac{dx^\\alpha}{d\\tau}\\frac{dx^\\beta}{d\\tau} = 0",
+      "display": true,
+      "alt": "Equivalence Principle, Geodesics & Killing Vectors",
+      "caption": "Equivalence Principle, Geodesics & Killing Vectors"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Derivation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "What symmetry of a static metric guarantees energy conservation along geodesics?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Time-translation invariance (timelike Killing vector)"
+            },
+            {
+              "id": "b",
+              "text": "Opposite / unrelated physical regime"
+            },
+            {
+              "id": "c",
+              "text": "Constant / zero in all cases"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: Time-translation invariance (timelike Killing vector).",
+          "outcomes": [
+            "o3"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Equivalence Principle, Geodesics & Killing Vectors",
+          "back": "Core equation: $\\frac{d^2 x^\\mu}{d\\tau^2} + \\Gamma^\\mu_{\\alpha\\beta}\\frac{dx^\\alpha}{d\\tau}\\frac{dx^\\beta}{d\\tau} = 0$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered Equivalence Principle, Geodesics & Killing Vectors: $\\frac{d^2 x^\\mu}{d\\tau^2} + \\Gamma^\\mu_{\\alpha\\beta}\\frac{dx^\\alpha}{d\\tau}\\frac{dx^\\beta}{d\\tau} = 0$."
+  ]
+}
