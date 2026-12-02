@@ -1,0 +1,91 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-05b",
+  "title": "Line Profiles, Broadening & the Curve of Growth",
+  "level": 3,
+  "module": "3.1",
+  "estimatedMinutes": 65,
+  "practiceHours": 3.0,
+  "prerequisites": [
+    "L3-04",
+    "L3-05"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Contrast natural, thermal Doppler, and collisional/pressure broadening and construct the Voigt profile."
+    },
+    {
+      "id": "o2",
+      "text": "Define equivalent width and identify the linear, flat, and damping regimes of the curve of growth."
+    },
+    {
+      "id": "o3",
+      "text": "Use the curve of growth to measure elemental abundances in stars."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Line Profiles & Curve of Growth",
+      "paragraphs": [
+        "Spectral lines are broadened by natural damping (Lorentzian), thermal Doppler motion (Gaussian), and collisional pressure broadening, combining into a **Voigt profile**. Plotting equivalent width $W_\\lambda$ vs. column density $N$ gives the **curve of growth**: linear ($W \\propto N$), flat saturated ($W \\propto \\sqrt{\\ln N}$), and damping wings ($W \\propto \\sqrt{N}$)."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "W_\\lambda = \\int \\left(1 - \\frac{F_\\lambda}{F_c}\\right) d\\lambda",
+      "display": true,
+      "alt": "Line Profiles & Curve of Growth",
+      "caption": "Line Profiles & Curve of Growth"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "In the optically thin linear regime of the curve of growth, how does equivalent width $W_\\lambda$ scale with column density $N$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Linearly ($W_\\lambda \\propto N$)"
+            },
+            {
+              "id": "b",
+              "text": "None of the above / opposite scaling"
+            },
+            {
+              "id": "c",
+              "text": "Independent of physical parameters"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: Linearly ($W_\\lambda \\propto N$).",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Line Profiles & Curve of Growth",
+          "back": "Key relation: $W_\\lambda = \\int \\left(1 - \\frac{F_\\lambda}{F_c}\\right) d\\lambda$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for Line Profiles & Curve of Growth: $W_\\lambda = \\int \\left(1 - \\frac{F_\\lambda}{F_c}\\right) d\\lambda$."
+  ]
+}

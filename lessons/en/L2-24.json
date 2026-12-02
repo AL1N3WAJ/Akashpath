@@ -1,0 +1,95 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L2-24",
+  "title": "Mapping the Milky Way: 21 cm Hydrogen & Rotation Curves",
+  "level": 2,
+  "module": "2.6",
+  "estimatedMinutes": 50,
+  "practiceHours": 1.5,
+  "prerequisites": [
+    "L1-21",
+    "L2-02",
+    "L2-09",
+    "L1-29"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Explain the hyperfine spin-flip transition producing the 21 cm radio line of neutral hydrogen."
+    },
+    {
+      "id": "o2",
+      "text": "Use the tangent-point method conceptually to trace Galactic spiral arms and rotation velocity."
+    },
+    {
+      "id": "o3",
+      "text": "Explain how flat rotation curves provide evidence for a dark matter halo."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "mw-21cm",
+      "heading": "Mapping the Milky Way: 21 cm & Rotation Curves",
+      "paragraphs": [
+        "Neutral hydrogen (H I) emits a radio line at **$\\lambda = 21.1\\text{ cm}$** ($1420.4\\text{ MHz}$) via a hyperfine spin-flip transition, penetrating dust to map Galactic spiral arms.",
+        "Using $v_c(r) = \\sqrt{GM(<r)/r}$, luminous stars/gas predict a **Keplerian decline** ($v_c \\propto r^{-1/2}$) at large radii—yet observed galaxy rotation curves stay **flat**, revealing an extended **dark matter halo**."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "vrot-eq",
+      "tex": "v_c(r) = \\sqrt{\\frac{G M(<r)}{r}}",
+      "display": true,
+      "alt": "Circular orbital speed equals sqrt(GM(<r)/r).",
+      "caption": "Flat $v_c(r)$ implies $M(<r) \\propto r$ beyond the visible disk."
+    },
+    {
+      "type": "quiz",
+      "id": "q-2-24",
+      "title": "Milky Way & Dark Matter Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-flat-rc",
+          "prompt": "If a galaxy's rotation curve stays flat ($v_c \\approx \\text{const}$) far outside its visible stars, how must enclosed mass $M(<r)$ scale with radius $r$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$M(<r) \\propto r$"
+            },
+            {
+              "id": "b",
+              "text": "$M(<r) = \\text{const}$"
+            },
+            {
+              "id": "c",
+              "text": "$M(<r) \\propto 1/r$"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Since $v_c^2 = GM(<r)/r$, constant $v_c$ requires $M(<r) \\propto r$.",
+          "outcomes": [
+            "o3"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc-2-24",
+      "cards": [
+        {
+          "id": "hi-21",
+          "front": "Origin of the 21 cm radio line?",
+          "back": "Hyperfine spin-flip transition in neutral atomic hydrogen (H I)."
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "21 cm radio observations penetrate Galactic dust.",
+    "Flat rotation curves provide direct dynamical evidence for dark matter halos."
+  ]
+}

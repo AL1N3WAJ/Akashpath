@@ -1,0 +1,82 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L2-06",
+  "title": "Electromagnetic Waves, Flux & Inverse-Square Law",
+  "level": 2,
+  "module": "2.2",
+  "estimatedMinutes": 45,
+  "practiceHours": 1.5,
+  "prerequisites": [
+    "L1-14",
+    "L1-23"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Relate wavelength, frequency, wave speed, and photon energy ($E = hc/\\lambda$)."
+    },
+    {
+      "id": "o2",
+      "text": "Distinguish luminosity from apparent flux and apply $F = L / (4\\pi d^2)$."
+    },
+    {
+      "id": "o3",
+      "text": "Compute photon arrival rates from flux and wavelength."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "flux",
+      "heading": "Electromagnetic Waves, Flux & Inverse-Square Law",
+      "paragraphs": [
+        "A star radiates total power (**luminosity** $L$, in Watts or erg/s) isotropically through spheres of area $4\\pi d^2$. The **apparent flux** received at distance $d$ is $F = L / (4\\pi d^2)$.",
+        "Each photon carries energy $E = h\\nu = hc/\\lambda$, so photon arrival rate per unit area is $F/E$."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "inv-sq",
+      "tex": "F = \\frac{L}{4\\pi d^2}",
+      "display": true,
+      "alt": "Flux F equals luminosity L divided by 4 pi d squared.",
+      "caption": "Inverse-square law for radiative flux."
+    },
+    {
+      "type": "quiz",
+      "id": "q-2-06",
+      "title": "Flux & Luminosity Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-flux-drop",
+          "prompt": "If a star is moved $3\\times$ farther away, by what factor does its apparent flux decrease?",
+          "answer": 9,
+          "tolerance": 0.1,
+          "toleranceMode": "absolute",
+          "unit": "×",
+          "explanation": "$F \\propto 1/d^2$, so $3^2 = 9\\times$ dimmer.",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc-2-06",
+      "cards": [
+        {
+          "id": "lum-vs-flux",
+          "front": "Luminosity vs. Flux?",
+          "back": "Luminosity is intrinsic total power (W); flux is power per unit area received at distance $d$ (W/m²)."
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Luminosity is intrinsic; flux drops as $1/d^2$.",
+    "Photon energy $E = hc/\\lambda$ converts flux into photon counts."
+  ]
+}

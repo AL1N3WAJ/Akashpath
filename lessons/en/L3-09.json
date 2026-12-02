@@ -1,0 +1,82 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-09",
+  "title": "Nuclear Reaction Rates, Gamow Peak & Stellar Burning",
+  "level": 3,
+  "module": "3.2",
+  "estimatedMinutes": 75,
+  "practiceHours": 4.0,
+  "prerequisites": [
+    "L2-19",
+    "L3-06",
+    "L2-30",
+    "L1-28"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Formulate the Gamow peak from the Maxwell–Boltzmann tail and barrier penetration factor."
+    },
+    {
+      "id": "o2",
+      "text": "Compare energy generation rates $\\varepsilon_{\\text{pp}}$ and $\\varepsilon_{\\text{CNO}}$ and their temperature exponents."
+    },
+    {
+      "id": "o3",
+      "text": "Outline helium burning (triple-alpha) and advanced burning stages (C, Ne, O, Si) up to iron."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Nuclear Reaction Rates & Gamow Peak",
+      "paragraphs": [
+        "Thermonuclear fusion rates peak in a narrow energy window—the **Gamow peak**—formed by multiplying the falling Maxwell–Boltzmann tail $e^{-E/k_BT}$ with the rising quantum-tunneling probability $e^{-\\sqrt{E_G/E}}$."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "\\varepsilon_{\\text{pp}} \\propto \\rho T^4, \\qquad \\varepsilon_{\\text{CNO}} \\propto \\rho T^{17}",
+      "display": true,
+      "alt": "Nuclear Reaction Rates & Gamow Peak",
+      "caption": "Nuclear Reaction Rates & Gamow Peak"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-1",
+          "prompt": "What is the minimum number of $^4\\text{He}$ nuclei fused to form $^{12}\\text{C}$ in the triple-alpha process?",
+          "answer": 3,
+          "tolerance": 0.05,
+          "toleranceMode": "absolute",
+          "unit": "",
+          "explanation": "Applying the relation gives 3 .",
+          "outcomes": [
+            "o3"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Nuclear Reaction Rates & Gamow Peak",
+          "back": "Key relation: $\\varepsilon_{\\text{pp}} \\propto \\rho T^4, \\qquad \\varepsilon_{\\text{CNO}} \\propto \\rho T^{17}$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for Nuclear Reaction Rates & Gamow Peak: $\\varepsilon_{\\text{pp}} \\propto \\rho T^4, \\qquad \\varepsilon_{\\text{CNO}} \\propto \\rho T^{17}$."
+  ]
+}

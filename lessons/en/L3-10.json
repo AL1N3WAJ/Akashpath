@@ -1,0 +1,92 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-10",
+  "title": "Post-Main-Sequence Evolution: RGB, Helium Flash & AGB",
+  "level": 3,
+  "module": "3.2",
+  "estimatedMinutes": 75,
+  "practiceHours": 4.0,
+  "prerequisites": [
+    "L3-08",
+    "L3-09",
+    "L3-12"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Explain the Schönberg–Chandrasekhar limit and shell hydrogen burning on the red giant branch."
+    },
+    {
+      "id": "o2",
+      "text": "Describe degenerate helium ignition (helium flash) vs. non-degenerate ignition in massive stars."
+    },
+    {
+      "id": "o3",
+      "text": "Trace horizontal-branch, AGB thermal pulses, mass loss, and planetary nebula ejection."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Post-Main-Sequence Evolution",
+      "paragraphs": [
+        "Once core H is exhausted, inert He cores exceeding the **Schönberg–Chandrasekhar limit** (~10% of $M$) contract while H-shell burning expands the star onto the **Red Giant Branch (RGB)**. In low-mass stars, degenerate He ignites violently in the **helium flash**; stars later ascend the AGB and eject planetary nebulae."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "M_{\\text{core}} / M_* \\gtrsim 0.10",
+      "display": true,
+      "alt": "Post-Main-Sequence Evolution",
+      "caption": "Post-Main-Sequence Evolution"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "Why is the helium flash explosive in low-mass stars?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Degenerate pressure does not depend on temperature, so heating does not expand and cool the core until degeneracy lifts"
+            },
+            {
+              "id": "b",
+              "text": "None of the above / opposite scaling"
+            },
+            {
+              "id": "c",
+              "text": "Independent of physical parameters"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: Degenerate pressure does not depend on temperature, so heating does not expand and cool the core until degeneracy lifts.",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Post-Main-Sequence Evolution",
+          "back": "Key relation: $M_{\\text{core}} / M_* \\gtrsim 0.10$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for Post-Main-Sequence Evolution: $M_{\\text{core}} / M_* \\gtrsim 0.10$."
+  ]
+}

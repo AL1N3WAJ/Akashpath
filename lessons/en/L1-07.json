@@ -1,0 +1,84 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L1-07",
+  "title": "Solar & Lunar Eclipses and the Line of Nodes",
+  "level": 1,
+  "module": "1.2",
+  "estimatedMinutes": 30,
+  "practiceHours": 0.5,
+  "prerequisites": [
+    "L1-06"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Explain why eclipses do not occur every new and full moon due to the 5.1° orbital inclination."
+    },
+    {
+      "id": "o2",
+      "text": "Contrast total, annular, and partial solar eclipses using umbra and penumbra geometry."
+    },
+    {
+      "id": "o3",
+      "text": "Explain why a totally eclipsed Moon appears copper-red."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "eclipses",
+      "heading": "Solar & Lunar Eclipses",
+      "paragraphs": [
+        "The Moon's orbit is tilted by **$5.1^\\circ$** to the ecliptic, so at most New and Full Moons its shadow misses Earth and Earth's shadow misses the Moon. Eclipses occur only when New or Full Moon aligns near one of the two **orbital nodes**.",
+        "During a **solar eclipse**, the Moon's dark central **umbra** produces a total eclipse (or an annular 'ring of fire' when the Moon is near apogee), while the **penumbra** gives a partial eclipse. During a total **lunar eclipse**, Earth's atmosphere refracts red sunlight into the umbra, turning the Moon copper-red."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "quiz-1-07",
+      "title": "Eclipses Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-copper",
+          "prompt": "Why does a totally eclipsed Moon glow copper-red instead of disappearing completely?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Earth's atmosphere scatters blue light and refracts red sunlight into Earth's umbra."
+            },
+            {
+              "id": "b",
+              "text": "The Moon emits its own thermal infrared glow."
+            },
+            {
+              "id": "c",
+              "text": "Lunar volcanoes illuminate the surface."
+            }
+          ],
+          "correct": "a",
+          "explanation": "Rayleigh scattering removes blue wavelengths while red sunlight bends through Earth's atmosphere onto the Moon.",
+          "outcomes": [
+            "o3"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc-1-07",
+      "cards": [
+        {
+          "id": "node-tilt",
+          "front": "Why don't eclipses happen every month?",
+          "back": "The Moon's orbit is tilted $5.1^\\circ$ to the ecliptic."
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Eclipses require alignment near the Moon's orbital nodes ($5.1^\\circ$ tilt).",
+    "Total lunar eclipses appear red due to refracted sunlight through Earth's atmosphere."
+  ]
+}

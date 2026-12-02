@@ -1,0 +1,80 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-05a",
+  "title": "Equation of State, Mean Molecular Weight & Gas–Radiation Pressure",
+  "level": 3,
+  "module": "3.2",
+  "estimatedMinutes": 60,
+  "practiceHours": 3.0,
+  "prerequisites": [
+    "L1-28",
+    "L3-01b"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Write the ideal-gas equation of state in terms of mean molecular weight $\\mu$ for ionized and neutral mixtures ($X$, $Y$, $Z$)."
+    },
+    {
+      "id": "o2",
+      "text": "Combine gas and radiation pressure via Eddington's $\\beta$ and identify where each dominates."
+    },
+    {
+      "id": "o3",
+      "text": "Identify where electron degeneracy and non-ideal effects invalidate the ideal-gas EOS (preview of `L3-12`)."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Stellar Equation of State",
+      "paragraphs": [
+        "For a fully ionized mixture of hydrogen ($X$), helium ($Y$), and metals ($Z$), the mean molecular weight is $\\mu^{-1} \\approx 2X + \\frac{3}{4}Y + \\frac{1}{2}Z$. Total pressure combines ideal gas and radiation pressure via Eddington's $\\beta = P_{\\text{gas}}/P_{\\text{tot}}$."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "\\frac{1}{\\mu} \\approx 2X + \\frac{3}{4}Y + \\frac{1}{2}Z",
+      "display": true,
+      "alt": "Stellar Equation of State",
+      "caption": "Stellar Equation of State"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-1",
+          "prompt": "Compute $\\mu$ for pure fully ionized hydrogen ($X=1, Y=0, Z=0$).",
+          "answer": 0.5,
+          "tolerance": 0.02,
+          "toleranceMode": "absolute",
+          "unit": "",
+          "explanation": "Applying the relation gives 0.5 .",
+          "outcomes": [
+            "o1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Stellar Equation of State",
+          "back": "Key relation: $\\frac{1}{\\mu} \\approx 2X + \\frac{3}{4}Y + \\frac{1}{2}Z$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for Stellar Equation of State: $\\frac{1}{\\mu} \\approx 2X + \\frac{3}{4}Y + \\frac{1}{2}Z$."
+  ]
+}

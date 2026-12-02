@@ -1,0 +1,93 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-11a",
+  "title": "Binary Star Evolution: Mass Transfer, Common Envelope & Interacting Binaries",
+  "level": 3,
+  "module": "3.2",
+  "estimatedMinutes": 70,
+  "practiceHours": 3.5,
+  "prerequisites": [
+    "L2-04",
+    "L2-05",
+    "L3-10",
+    "L3-12"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Describe Roche-lobe overflow, mass-transfer stability, and the resulting orbital evolution."
+    },
+    {
+      "id": "o2",
+      "text": "Explain the common-envelope phase and the formation of close compact binaries."
+    },
+    {
+      "id": "o3",
+      "text": "Connect binary evolution to novae, cataclysmic variables, Type Ia progenitors, and X-ray binaries."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Binary Evolution & Mass Transfer",
+      "paragraphs": [
+        "In close binaries, an expanding star can fill its **Roche lobe**, transferring mass through $L_1$. Unstable transfer triggers a **common-envelope** phase that shrinks the orbit, forming cataclysmic variables, X-ray binaries, and double compact binaries."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "R_L / a \\approx f(q)",
+      "display": true,
+      "alt": "Binary Evolution & Mass Transfer",
+      "caption": "Binary Evolution & Mass Transfer"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "Through which Lagrange point does mass flow during Roche-lobe overflow?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Inner Lagrange point L1"
+            },
+            {
+              "id": "b",
+              "text": "None of the above / opposite scaling"
+            },
+            {
+              "id": "c",
+              "text": "Independent of physical parameters"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: Inner Lagrange point L1.",
+          "outcomes": [
+            "o1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Binary Evolution & Mass Transfer",
+          "back": "Key relation: $R_L / a \\approx f(q)$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for Binary Evolution & Mass Transfer: $R_L / a \\approx f(q)$."
+  ]
+}

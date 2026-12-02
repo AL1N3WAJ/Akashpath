@@ -1,0 +1,82 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L2-14",
+  "title": "Spectrographs, Gratings & Resolving Power",
+  "level": 2,
+  "module": "2.3",
+  "estimatedMinutes": 45,
+  "practiceHours": 1.5,
+  "prerequisites": [
+    "L2-08",
+    "L2-11"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Apply the diffraction grating equation to determine spectral dispersion."
+    },
+    {
+      "id": "o2",
+      "text": "Define spectral resolving power ($R = \\lambda/\\Delta\\lambda$) and choose $R$ for a given science goal."
+    },
+    {
+      "id": "o3",
+      "text": "Contrast slit spectroscopy, fiber multi-object spectroscopy, and integral-field units (IFUs)."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "spec-inst",
+      "heading": "Spectrographs, Gratings & Resolving Power",
+      "paragraphs": [
+        "Astronomical spectrographs disperse light with a **diffraction grating** obeying $d(\\sin\\alpha + \\sin\\beta) = m\\lambda$.",
+        "**Spectral resolving power** $R = \\lambda / \\Delta\\lambda$ sets the finest velocity/wavelength detail: $R \\sim 500$ classifies galaxies, while $R \\sim 50{,}000+$ measures exoplanet radial velocities."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "res-pow",
+      "tex": "R = \\frac{\\lambda}{\\Delta\\lambda} \\approx \\frac{c}{\\Delta v}",
+      "display": true,
+      "alt": "Resolving power R equals lambda over delta lambda, approximately c over delta v.",
+      "caption": "Resolving power and velocity resolution."
+    },
+    {
+      "type": "quiz",
+      "id": "q-2-14",
+      "title": "Spectrographs Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-res",
+          "prompt": "At $\\lambda = 500\\text{ nm}$, a spectrograph resolves lines separated by $\\Delta\\lambda = 0.05\\text{ nm}$. What is its resolving power $R$?",
+          "answer": 10000,
+          "tolerance": 50,
+          "toleranceMode": "absolute",
+          "unit": "",
+          "explanation": "$R = 500 / 0.05 = 10{,}000$.",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc-2-14",
+      "cards": [
+        {
+          "id": "ifu-def",
+          "front": "What does an Integral Field Unit (IFU) deliver?",
+          "back": "A full spectrum at every spatial pixel (a 3D data cube)."
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "$R = \\lambda/\\Delta\\lambda$ defines spectral resolving power.",
+    "Slit, fiber, and IFU spectrographs trade field coverage for spectral detail."
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-06",
+  "title": "The Four Equations of Stellar Structure",
+  "level": 3,
+  "module": "3.2",
+  "estimatedMinutes": 75,
+  "practiceHours": 4.0,
+  "prerequisites": [
+    "L2-18",
+    "L3-03",
+    "L3-05a"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Write and physically interpret mass continuity, hydrostatic equilibrium, energy generation, and energy transport."
+    },
+    {
+      "id": "o2",
+      "text": "Formulate the equations in both radial ($r$) and Lagrangian mass ($m$) coordinates."
+    },
+    {
+      "id": "o3",
+      "text": "Specify the central and surface boundary conditions for a stellar model."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Four Equations of Stellar Structure",
+      "paragraphs": [
+        "Stellar interiors satisfy four coupled ODEs in radius $r$ (or mass $m$): **mass continuity** ($dM/dr = 4\\pi r^2\\rho$), **hydrostatic equilibrium**, **energy generation** ($dL/dr = 4\\pi r^2\\rho\\varepsilon$), and **energy transport** ($dT/dr$)."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "\\frac{dM}{dr} = 4\\pi r^2\\rho, \\qquad \\frac{dL}{dr} = 4\\pi r^2\\rho\\varepsilon",
+      "display": true,
+      "alt": "Four Equations of Stellar Structure",
+      "caption": "Four Equations of Stellar Structure"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "At the center of a star ($r=0$), what are the boundary conditions on $M(0)$ and $L(0)$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$M(0) = 0$ and $L(0) = 0$"
+            },
+            {
+              "id": "b",
+              "text": "None of the above / opposite scaling"
+            },
+            {
+              "id": "c",
+              "text": "Independent of physical parameters"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: $M(0) = 0$ and $L(0) = 0$.",
+          "outcomes": [
+            "o3"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Four Equations of Stellar Structure",
+          "back": "Key relation: $\\frac{dM}{dr} = 4\\pi r^2\\rho, \\qquad \\frac{dL}{dr} = 4\\pi r^2\\rho\\varepsilon$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for Four Equations of Stellar Structure: $\\frac{dM}{dr} = 4\\pi r^2\\rho, \\qquad \\frac{dL}{dr} = 4\\pi r^2\\rho\\varepsilon$."
+  ]
+}

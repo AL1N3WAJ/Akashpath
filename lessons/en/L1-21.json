@@ -1,0 +1,85 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L1-21",
+  "title": "The Milky Way & the Zoo of Galaxies",
+  "level": 1,
+  "module": "1.5",
+  "estimatedMinutes": 35,
+  "practiceHours": 0.5,
+  "prerequisites": [
+    "L1-20"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Sketch the Milky Way's bulge, thin/thick disk, spiral arms, and halo."
+    },
+    {
+      "id": "o2",
+      "text": "Classify spiral, elliptical, lenticular, and irregular galaxies using the Hubble sequence."
+    },
+    {
+      "id": "o3",
+      "text": "Describe how galaxy mergers reshape morphology and trigger starbursts."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "galaxies",
+      "heading": "The Milky Way & the Zoo of Galaxies",
+      "paragraphs": [
+        "We live in a barred spiral galaxy—the **Milky Way**—composed of a central **bulge**, a star-forming **disk** with spiral arms, and a surrounding **halo** of old stars and dark matter.",
+        "Edwin Hubble classified galaxies into **ellipticals (E)**, **lenticulars (S0)**, **spirals (S/SB)**, and **irregulars (Irr)**. Galaxy mergers scramble disks into ellipticals and trigger bursts of star formation."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "quiz-1-21",
+      "title": "Galaxies Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-mw",
+          "prompt": "What morphological type is the Milky Way?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Barred spiral galaxy"
+            },
+            {
+              "id": "b",
+              "text": "Giant elliptical galaxy"
+            },
+            {
+              "id": "c",
+              "text": "Dwarf irregular galaxy"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Observations of gas kinematics and infrared star counts show a central bar and spiral arms.",
+          "outcomes": [
+            "o1",
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc-1-21",
+      "cards": [
+        {
+          "id": "hubble-seq",
+          "front": "Main galaxy classes in the Hubble sequence?",
+          "back": "Elliptical (E), Lenticular (S0), Spiral (S/SB), and Irregular (Irr)."
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "The Milky Way is a barred spiral galaxy with bulge, disk, and halo.",
+    "Interactions and mergers drive galaxy evolution."
+  ]
+}

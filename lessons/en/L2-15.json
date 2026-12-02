@@ -1,0 +1,94 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L2-15",
+  "title": "Spectral Classification (OBAFGKM) & Luminosity Classes",
+  "level": 2,
+  "module": "2.4",
+  "estimatedMinutes": 45,
+  "practiceHours": 1.5,
+  "prerequisites": [
+    "L2-08",
+    "L2-10"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Order the Morgan–Keenan spectral sequence (OBAFGKM + LTY) by temperature and key lines."
+    },
+    {
+      "id": "o2",
+      "text": "Explain why Balmer lines peak at A-type stars rather than O-type stars (qualitative excitation/ionization)."
+    },
+    {
+      "id": "o3",
+      "text": "Distinguish luminosity classes (I through V) via pressure broadening of spectral lines."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "mk-class",
+      "heading": "Spectral Classification (OBAFGKM) & Luminosity Classes",
+      "paragraphs": [
+        "The **Morgan–Keenan (MK)** system orders stars by decreasing temperature: **O B A F G K M** (plus brown dwarfs L, T, Y). Hydrogen Balmer lines peak in **A-type stars** (~9,500 K): cooler stars lack excited $n=2$ electrons, while hotter O/B stars ionize hydrogen.",
+        "Roman **luminosity classes** (I supergiant, III giant, V main-sequence dwarf) reflect surface gravity: dense dwarfs show broader pressure-broadened lines than puffy supergiants."
+      ]
+    },
+    {
+      "type": "simulation",
+      "id": "spectra",
+      "kind": "simulation",
+      "src": "sims/spectra/index.html",
+      "title": "OBAFGKM Spectral Classifier",
+      "description": "Explore how Balmer, Helium, Ca II, and TiO lines rise and fall with temperature, and play the Mystery Star game.",
+      "aspectRatio": 1.8
+    },
+    {
+      "type": "quiz",
+      "id": "q-2-15",
+      "title": "Spectral Class Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-balmer-peak",
+          "prompt": "At which spectral type do Hydrogen Balmer absorption lines peak in strength?",
+          "options": [
+            {
+              "id": "a",
+              "text": "A-type (~9,500 K)"
+            },
+            {
+              "id": "b",
+              "text": "O-type (~40,000 K)"
+            },
+            {
+              "id": "c",
+              "text": "M-type (~3,000 K)"
+            }
+          ],
+          "correct": "a",
+          "explanation": "At ~9,500 K, many H atoms are excited to $n=2$ without being fully ionized.",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc-2-15",
+      "cards": [
+        {
+          "id": "sun-mk",
+          "front": "MK classification of the Sun?",
+          "back": "G2 V (main-sequence dwarf)."
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "OBAFGKM is a temperature sequence; I–V is a luminosity/gravity sequence.",
+    "Balmer lines peak at A0 due to the balance of excitation and ionization."
+  ]
+}

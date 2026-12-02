@@ -1,0 +1,80 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-05",
+  "title": "Limb Darkening, the Grey Atmosphere & Eddington–Barbier",
+  "level": 3,
+  "module": "3.1",
+  "estimatedMinutes": 55,
+  "practiceHours": 3.0,
+  "prerequisites": [
+    "L3-02",
+    "L3-04"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Derive the Eddington–Barbier relation and explain solar limb darkening quantitatively."
+    },
+    {
+      "id": "o2",
+      "text": "Derive the grey-atmosphere temperature structure $T^4 = \\tfrac{3}{4}T_{\\rm eff}^4(\\tau + 2/3)$ in the Eddington approximation."
+    },
+    {
+      "id": "o3",
+      "text": "Contrast scattering and absorption opacity in setting the emergent spectrum."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Limb Darkening & Eddington–Barbier",
+      "paragraphs": [
+        "Looking near the Sun's limb ($\\mu = \\cos\\theta \\to 0$), our line of sight reaches $\\tau = 1$ at shallower, cooler layers than at disk center ($\\mu = 1$). The **Eddington–Barbier** relation $I(\\mu) \\approx S(\\tau = \\mu)$ and grey atmosphere $T^4(\\tau) = \\frac{3}{4}T_{\\text{eff}}^4(\\tau + 2/3)$ explain **solar limb darkening**."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "T^4(\\tau) = \\frac{3}{4} T_{\\text{eff}}^4\\left(\\tau + \\frac{2}{3}\\right)",
+      "display": true,
+      "alt": "Limb Darkening & Eddington–Barbier",
+      "caption": "Limb Darkening & Eddington–Barbier"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-1",
+          "prompt": "At what optical depth $\\tau$ in a grey atmosphere does $T(\\tau) = T_{\\text{eff}}$?",
+          "answer": 0.667,
+          "tolerance": 0.03,
+          "toleranceMode": "absolute",
+          "unit": "",
+          "explanation": "Applying the relation gives 0.667 .",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Limb Darkening & Eddington–Barbier",
+          "back": "Key relation: $T^4(\\tau) = \\frac{3}{4} T_{\\text{eff}}^4\\left(\\tau + \\frac{2}{3}\\right)$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for Limb Darkening & Eddington–Barbier: $T^4(\\tau) = \\frac{3}{4} T_{\\text{eff}}^4\\left(\\tau + \\frac{2}{3}\\right)$."
+  ]
+}

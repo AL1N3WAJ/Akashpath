@@ -1,0 +1,91 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L2-20",
+  "title": "Exoplanet Detection: Radial Velocity & Transits",
+  "level": 2,
+  "module": "2.5",
+  "estimatedMinutes": 50,
+  "practiceHours": 1.5,
+  "prerequisites": [
+    "L2-05",
+    "L2-09"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Calculate transit depth $(R_p/R_*)^2$ and orbital period from a transit light curve."
+    },
+    {
+      "id": "o2",
+      "text": "Estimate minimum planet mass ($m \\sin i$) from a host star's radial velocity semi-amplitude."
+    },
+    {
+      "id": "o3",
+      "text": "Compare selection biases of transit, RV, direct imaging, and microlensing surveys."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "exo-det",
+      "heading": "Exoplanet Detection: Radial Velocity & Transits",
+      "paragraphs": [
+        "A transiting planet of radius $R_p$ blocks a fraction $\\delta = (R_p/R_*)^2$ of starlight, while orbital period $P$ repeats between transits.",
+        "Meanwhile, the planet's gravitational tug induces a stellar **radial velocity semi-amplitude** $K_*$, measuring minimum mass $m_p \\sin i$."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "transit-depth",
+      "tex": "\\delta = \\frac{\\Delta F}{F} \\approx \\left(\\frac{R_p}{R_*}\\right)^2",
+      "display": true,
+      "alt": "Transit depth delta equals (Rp/R*) squared.",
+      "caption": "Geometric transit depth (ignoring limb darkening)."
+    },
+    {
+      "type": "simulation",
+      "id": "transit",
+      "kind": "simulation",
+      "src": "sims/transit/index.html",
+      "title": "Exoplanet Transit Light-Curve Lab",
+      "description": "Adjust radius ratio, impact parameter, and limb darkening, and fit a noisy synthetic transit curve.",
+      "aspectRatio": 1.8
+    },
+    {
+      "type": "quiz",
+      "id": "q-2-20",
+      "title": "Exoplanet Detection Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-jup-depth",
+          "prompt": "A Jupiter-sized planet ($R_p = 0.1\\,R_\\odot$) transits a Sun-like star ($R_* = 1.0\\,R_\\odot$). What is the transit depth in percent?",
+          "answer": 1.0,
+          "tolerance": 0.05,
+          "toleranceMode": "absolute",
+          "unit": "%",
+          "explanation": "$\\delta = (0.1)^2 = 0.01 = 1.0\\%$.",
+          "outcomes": [
+            "o1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc-2-20",
+      "cards": [
+        {
+          "id": "rv-msini",
+          "front": "Why does RV alone only give minimum mass $m_p \\sin i$?",
+          "back": "Line-of-sight Doppler measurements cannot determine the orbital inclination $i$."
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Transits measure $R_p/R_*$; radial velocities measure $m_p\\sin i$.",
+    "Both methods favor short-period planets close to their host stars."
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-08",
+  "title": "Polytropic Models & the Lane–Emden Equation",
+  "level": 3,
+  "module": "3.2",
+  "estimatedMinutes": 80,
+  "practiceHours": 4.0,
+  "prerequisites": [
+    "L3-06",
+    "L3-07",
+    "L4-06"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Derive the Lane–Emden second-order ODE from hydrostatic equilibrium and a polytropic EOS ($P = K\\rho^{1+1/n}$)."
+    },
+    {
+      "id": "o2",
+      "text": "Verify analytic solutions ($n = 0, 1, 5$) by substitution and interpret numerical integrations for $n = 1.5$ and $n = 3$."
+    },
+    {
+      "id": "o3",
+      "text": "Apply polytropic scaling to fully convective stars and Eddington's standard model."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Polytropes & the Lane–Emden Equation",
+      "paragraphs": [
+        "Combining hydrostatic equilibrium with a polytropic EOS $P = K\\rho^{1+1/n}$ yields the dimensionless **Lane–Emden equation**. Fully convective stars ($\\gamma = 5/3$) are $n=1.5$ polytropes; relativistic degenerate stars ($\\gamma = 4/3$) are $n=3$ polytropes."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "\\frac{1}{\\xi^2}\\frac{d}{d\\xi}\\left(\\xi^2\\frac{d\\theta}{d\\xi}\\right) = -\\theta^n",
+      "display": true,
+      "alt": "Polytropes & the Lane–Emden Equation",
+      "caption": "Polytropes & the Lane–Emden Equation"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-1",
+          "prompt": "Which polytropic index $n$ corresponds to a non-relativistic fully convective star ($P \\propto \\rho^{5/3}$)?",
+          "answer": 1.5,
+          "tolerance": 0.05,
+          "toleranceMode": "absolute",
+          "unit": "",
+          "explanation": "Applying the relation gives 1.5 .",
+          "outcomes": [
+            "o3"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Polytropes & the Lane–Emden Equation",
+          "back": "Key relation: $\\frac{1}{\\xi^2}\\frac{d}{d\\xi}\\left(\\xi^2\\frac{d\\theta}{d\\xi}\\right) = -\\theta^n$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for Polytropes & the Lane–Emden Equation: $\\frac{1}{\\xi^2}\\frac{d}{d\\xi}\\left(\\xi^2\\frac{d\\theta}{d\\xi}\\right) = -\\theta^n$."
+  ]
+}

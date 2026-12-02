@@ -1,0 +1,81 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-12",
+  "title": "Electron Degeneracy Pressure & White Dwarfs",
+  "level": 3,
+  "module": "3.2",
+  "estimatedMinutes": 65,
+  "practiceHours": 3.0,
+  "prerequisites": [
+    "L3-08",
+    "L2-30",
+    "L1-28"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Use Pauli exclusion phase-space packing to obtain non-relativistic ($P \\propto \\rho^{5/3}$) and relativistic ($P \\propto \\rho^{4/3}$) electron degeneracy scaling."
+    },
+    {
+      "id": "o2",
+      "text": "Combine polytropic scaling with degeneracy pressure to obtain the white dwarf mass–radius relation ($R \\propto M^{-1/3}$) and Chandrasekhar limit ($\\sim 1.4\\,M_\\odot$)."
+    },
+    {
+      "id": "o3",
+      "text": "Compare C/O-core and He-core white-dwarf compositions and relate near-Chandrasekhar white dwarfs to Type Ia progenitors."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Electron Degeneracy & White Dwarfs",
+      "paragraphs": [
+        "Pauli exclusion packs electrons into Fermi momentum $p_F \\propto n_e^{1/3}$, giving non-relativistic degeneracy pressure $P \\propto \\rho^{5/3}$ and white dwarf mass–radius scaling $R \\propto M^{-1/3}$—more massive white dwarfs are *smaller*! As electrons turn relativistic ($P \\propto \\rho^{4/3}$), equilibrium fails at the **Chandrasekhar limit** $M_{\\text{Ch}} \\approx 1.44\\,M_\\odot$."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "R_{\\text{WD}} \\propto M^{-1/3}, \\qquad M_{\\text{Ch}} \\approx 1.44\\,M_\\odot",
+      "display": true,
+      "alt": "Electron Degeneracy & White Dwarfs",
+      "caption": "Electron Degeneracy & White Dwarfs"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-1",
+          "prompt": "If a white dwarf's mass increases by $8\\times$ (in the non-relativistic regime), by what factor does its radius change?",
+          "answer": 0.5,
+          "tolerance": 0.05,
+          "toleranceMode": "absolute",
+          "unit": "×",
+          "explanation": "Applying the relation gives 0.5 ×.",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Electron Degeneracy & White Dwarfs",
+          "back": "Key relation: $R_{\\text{WD}} \\propto M^{-1/3}, \\qquad M_{\\text{Ch}} \\approx 1.44\\,M_\\odot$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for Electron Degeneracy & White Dwarfs: $R_{\\text{WD}} \\propto M^{-1/3}, \\qquad M_{\\text{Ch}} \\approx 1.44\\,M_\\odot$."
+  ]
+}

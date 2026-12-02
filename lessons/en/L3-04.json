@@ -1,0 +1,93 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-04",
+  "title": "Boltzmann & Saha Equations in Stellar Atmospheres",
+  "level": 3,
+  "module": "3.1",
+  "estimatedMinutes": 75,
+  "practiceHours": 4.0,
+  "prerequisites": [
+    "L2-08",
+    "L2-15",
+    "L3-03",
+    "L1-28"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Apply the phenomenological Boltzmann excitation formula to compute relative atomic level populations."
+    },
+    {
+      "id": "o2",
+      "text": "Apply the Saha ionization equation to predict ionization fractions vs. temperature and electron density."
+    },
+    {
+      "id": "o3",
+      "text": "Quantitatively explain the Balmer-line strength peak at $T \\approx 9,500\\text{ K}$ (A0 stars)."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Boltzmann & Saha Equations",
+      "paragraphs": [
+        "The **Boltzmann equation** sets excitation ratios $n_2/n_1 = (g_2/g_1)e^{-\\Delta E/k_B T}$, while the **Saha equation** sets ionization fractions $n_{i+1}/n_i$ depending on $T$ and electron density $n_e$. Combining both proves why Balmer lines peak at $T \\approx 9{,}500\\text{ K}$ (A0 stars)."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "\\frac{n_{i+1} n_e}{n_i} = \\frac{2 Z_{i+1}}{Z_i}\\left(\\frac{2\\pi m_e k_B T}{h^2}\\right)^{3/2} e^{-\\chi_i / k_B T}",
+      "display": true,
+      "alt": "Boltzmann & Saha Equations",
+      "caption": "Boltzmann & Saha Equations"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "At fixed temperature, if electron density $n_e$ increases, does the ionized fraction $n_{i+1}/n_i$ increase or decrease?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Decrease (higher $n_e$ drives recombination)"
+            },
+            {
+              "id": "b",
+              "text": "None of the above / opposite scaling"
+            },
+            {
+              "id": "c",
+              "text": "Independent of physical parameters"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: Decrease (higher $n_e$ drives recombination).",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Boltzmann & Saha Equations",
+          "back": "Key relation: $\\frac{n_{i+1} n_e}{n_i} = \\frac{2 Z_{i+1}}{Z_i}\\left(\\frac{2\\pi m_e k_B T}{h^2}\\right)^{3/2} e^{-\\chi_i / k_B T}$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for Boltzmann & Saha Equations: $\\frac{n_{i+1} n_e}{n_i} = \\frac{2 Z_{i+1}}{Z_i}\\left(\\frac{2\\pi m_e k_B T}{h^2}\\right)^{3/2} e^{-\\chi_i / k_B T}$."
+  ]
+}

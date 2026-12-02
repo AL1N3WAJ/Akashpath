@@ -1,0 +1,104 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L2-28",
+  "title": "Newtonian Cosmology & the Cosmic Microwave Background",
+  "level": 2,
+  "module": "2.6",
+  "estimatedMinutes": 55,
+  "practiceHours": 2.0,
+  "prerequisites": [
+    "L2-02",
+    "L2-07",
+    "L2-27",
+    "L1-27"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Construct the Newtonian Friedmann scaling equation from kinetic and gravitational potential energy of an expanding sphere."
+    },
+    {
+      "id": "o2",
+      "text": "Define critical density ($\\rho_c$) and classify open, flat, and closed expansion histories."
+    },
+    {
+      "id": "o3",
+      "text": "Connect the 2.725 K CMB blackbody spectrum to recombination at $z \\approx 1100$."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "newt-cosmo",
+      "heading": "Newtonian Cosmology & the CMB",
+      "paragraphs": [
+        "Applying energy conservation to a test mass on an expanding sphere of density $\\rho$ and radius $R(t) \\propto a(t)$ yields the **Friedmann equation**: $(\\dot{a}/a)^2 = \\frac{8\\pi G}{3}\\rho - \\frac{kc^2}{a^2}$.",
+        "Critical density $\\rho_c = 3H^2/(8\\pi G)$ separates open, flat ($k=0$), and closed geometries. Meanwhile, the $2.725\\text{ K}$ **CMB** is the redshifted glow of recombination at $z \\approx 1100$."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "fried-eq",
+      "tex": "H^2 = \\left(\\frac{\\dot{a}}{a}\\right)^2 = \\frac{8\\pi G}{3}\\rho - \\frac{kc^2}{a^2}, \\qquad \\rho_c = \\frac{3H^2}{8\\pi G}",
+      "display": true,
+      "alt": "Friedmann equation and critical density.",
+      "caption": "Dynamics of cosmic expansion."
+    },
+    {
+      "type": "simulation",
+      "id": "hubble",
+      "kind": "simulation",
+      "src": "sims/hubble/index.html",
+      "title": "Scale-Factor a(t) Explorer",
+      "description": "Vary Omega_m and Omega_Lambda to compare decelerating and accelerating expansion histories.",
+      "aspectRatio": 1.8
+    },
+    {
+      "type": "quiz",
+      "id": "q-2-28",
+      "title": "Cosmology Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-cmb-z",
+          "prompt": "At what approximate redshift $z$ did protons and electrons combine into neutral hydrogen, releasing the CMB?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$z \\approx 1100$"
+            },
+            {
+              "id": "b",
+              "text": "$z \\approx 10$"
+            },
+            {
+              "id": "c",
+              "text": "$z \\approx 1$"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Recombination occurred at $T \\approx 3000\\text{ K}$, giving $1+z = 3000/2.725 \\approx 1100$.",
+          "outcomes": [
+            "o3"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc-2-28",
+      "cards": [
+        {
+          "id": "flat-omega",
+          "front": "Condition for a spatially flat universe?",
+          "back": "Total density parameter $\\Omega_{\\text{tot}} = \\rho/\\rho_c = 1$."
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Friedmann's equation links expansion rate $H$ to cosmic energy density.",
+    "The 2.725 K CMB originates from recombination at $z \\approx 1100$."
+  ]
+}

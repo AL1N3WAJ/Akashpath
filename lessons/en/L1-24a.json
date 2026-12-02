@@ -1,0 +1,123 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L1-24a",
+  "title": "Parallax, Parsecs & Logarithmic Scales",
+  "level": 1,
+  "module": "1.0",
+  "estimatedMinutes": 35,
+  "practiceHours": 0.5,
+  "prerequisites": [
+    "L1-24"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Compute stellar distance in parsecs from annual parallax in arcseconds."
+    },
+    {
+      "id": "o2",
+      "text": "Interpret logarithmic plots and base-10 scales used throughout astronomy."
+    },
+    {
+      "id": "o3",
+      "text": "Explain how a logarithmic brightness scale maps flux ratios to differences qualitatively."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "parallax",
+      "heading": "Stellar Parallax & the Parsec",
+      "paragraphs": [
+        "As Earth orbits the Sun with a baseline of $1\\text{ AU}$, nearby stars appear to shift slightly against distant background stars over six months. Half of that total shift is the **annual parallax angle** $p$.",
+        "A **parsec** (parallax-arcsecond) is the distance at which $1\\text{ AU}$ subtends $1''$."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "parsec-eq",
+      "tex": "d\\text{ (pc)} = \\frac{1}{p\\text{ (arcsec)}}",
+      "display": true,
+      "alt": "Distance in parsecs equals 1 divided by parallax in arcseconds.",
+      "caption": "Fundamental parallax-distance relation.",
+      "variables": [
+        {
+          "tex": "d",
+          "meaning": "distance in parsecs ($1\\text{ pc} \\approx 3.26\\text{ ly}$)"
+        },
+        {
+          "tex": "p",
+          "meaning": "annual parallax in arcseconds"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "logs",
+      "heading": "Logarithmic Scales in Astronomy",
+      "paragraphs": [
+        "Astronomical quantities span dozens of orders of magnitude. On a $\\log_{10}$ axis, equal steps represent **equal multiplicative factors** (e.g., $\\times 10$). The **magnitude scale** is also logarithmic: a difference of $5$ magnitudes equals a factor of $100$ in brightness (flux), with smaller numbers meaning brighter objects."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "quiz-1-24a",
+      "title": "Parallax & Logs Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-sirius-d",
+          "prompt": "Sirius has a parallax of $p = 0.379''$. What is its distance in parsecs?",
+          "answer": 2.64,
+          "tolerance": 0.1,
+          "toleranceMode": "absolute",
+          "unit": "pc",
+          "explanation": "$d = 1 / 0.379 \\approx 2.64\\text{ pc}$ (about $8.6\\text{ ly}$).",
+          "outcomes": [
+            "o1"
+          ]
+        },
+        {
+          "type": "mcq",
+          "id": "q-mag",
+          "prompt": "Star A is magnitude 1 and Star B is magnitude 6. Which is brighter, and by how much?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Star A is $100\\times$ brighter than Star B."
+            },
+            {
+              "id": "b",
+              "text": "Star B is $100\\times$ brighter than Star A."
+            },
+            {
+              "id": "c",
+              "text": "Star A is $5\\times$ brighter than Star B."
+            }
+          ],
+          "correct": "a",
+          "explanation": "Smaller magnitudes are brighter, and 5 magnitudes corresponds to a flux ratio of $100\\times$.",
+          "outcomes": [
+            "o3"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc-1-24a",
+      "cards": [
+        {
+          "id": "pc-def",
+          "front": "Definition of 1 parsec?",
+          "back": "Distance where 1 AU subtends 1 arcsecond ($d = 1/p$)."
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "$d(\\text{pc}) = 1/p('')$ directly measures distances to nearby stars without physical assumptions.",
+    "Logarithmic plots and magnitudes compress huge dynamic ranges into readable steps."
+  ]
+}

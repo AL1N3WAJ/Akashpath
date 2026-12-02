@@ -1,0 +1,73 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L1-15",
+  "title": "How Telescopes Work: Refractors, Reflectors & Aperture",
+  "level": 1,
+  "module": "1.4",
+  "estimatedMinutes": 35,
+  "practiceHours": 0.5,
+  "prerequisites": [
+    "L1-14"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Explain why light-gathering power (aperture area) matters more than magnification."
+    },
+    {
+      "id": "o2",
+      "text": "Compare refracting, Newtonian, and Cassegrain optical designs."
+    },
+    {
+      "id": "o3",
+      "text": "Describe how focal length and eyepiece choice determine field of view and magnification."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "telescopes",
+      "heading": "Refractors, Reflectors & Aperture",
+      "paragraphs": [
+        "A telescope's primary job is **collecting light**, not magnifying! Light-gathering power scales with aperture **area** ($\\propto D^2$), so doubling mirror diameter collects **4× more photons**.",
+        "**Refractors** use lenses (suffering chromatic aberration), whereas modern research telescopes are **reflectors** (Newtonian, Cassegrain) using mirrors. Magnification is $M = f_{\\text{obj}} / f_{\\text{eye}}$."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "quiz-1-15",
+      "title": "Telescopes Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-aperture",
+          "prompt": "If you upgrade from a 10 cm telescope to a 30 cm telescope, by what factor does the light-gathering area increase?",
+          "answer": 9,
+          "tolerance": 0.1,
+          "toleranceMode": "absolute",
+          "unit": "×",
+          "explanation": "Area scales as $D^2$: $(30/10)^2 = 9\\times$.",
+          "outcomes": [
+            "o1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc-1-15",
+      "cards": [
+        {
+          "id": "mag-eq",
+          "front": "Telescope magnification formula?",
+          "back": "$M = f_{\\text{objective}} / f_{\\text{eyepiece}}$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Aperture area ($D^2$) governs sensitivity and diffraction-limited sharpness.",
+    "Reflectors avoid chromatic aberration and scale to giant apertures."
+  ]
+}

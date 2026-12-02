@@ -1,0 +1,91 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-03",
+  "title": "Local Thermodynamic Equilibrium & Opacity Sources",
+  "level": 3,
+  "module": "3.1",
+  "estimatedMinutes": 75,
+  "practiceHours": 4.0,
+  "prerequisites": [
+    "L3-02",
+    "L2-08"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "State the conditions for LTE ($S_\\nu = B_\\nu$) and define the Rosseland mean opacity."
+    },
+    {
+      "id": "o2",
+      "text": "Compare bound–bound, bound–free, free–free (Kramers), and electron-scattering opacities."
+    },
+    {
+      "id": "o3",
+      "text": "Explain why $\\text{H}^-$ opacity dominates in solar-type stellar photospheres."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "LTE & Stellar Opacity Sources",
+      "paragraphs": [
+        "In **Local Thermodynamic Equilibrium (LTE)**, $S_\\nu = B_\\nu(T)$. Total opacity $\\kappa_\\nu$ combines bound–bound, bound–free, free–free (Kramers $\\kappa \\propto \\rho T^{-3.5}$), and Thomson electron scattering ($\\kappa_{\\text{es}} \\approx 0.4\\text{ cm}^2/\\text{g}$). In the solar photosphere, the **$\text{H}^-$ ion** dominates optical opacity."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "\\kappa_{\\text{ff}} \\propto \\rho T^{-7/2}",
+      "display": true,
+      "alt": "LTE & Stellar Opacity Sources",
+      "caption": "LTE & Stellar Opacity Sources"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "Which opacity source dominates in the solar photosphere ($T \\approx 5800\\text{ K}$)?",
+          "options": [
+            {
+              "id": "a",
+              "text": "H⁻ (negative hydrogen ion)"
+            },
+            {
+              "id": "b",
+              "text": "None of the above / opposite scaling"
+            },
+            {
+              "id": "c",
+              "text": "Independent of physical parameters"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: H⁻ (negative hydrogen ion).",
+          "outcomes": [
+            "o3"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "LTE & Stellar Opacity Sources",
+          "back": "Key relation: $\\kappa_{\\text{ff}} \\propto \\rho T^{-7/2}$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for LTE & Stellar Opacity Sources: $\\kappa_{\\text{ff}} \\propto \\rho T^{-7/2}$."
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-11",
+  "title": "Stellar Pulsations, Eddington Limit & Mass Loss",
+  "level": 3,
+  "module": "3.2",
+  "estimatedMinutes": 70,
+  "practiceHours": 3.5,
+  "prerequisites": [
+    "L3-03",
+    "L3-10"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Derive the dynamical pulsation timescale ($\\Pi \\propto 1/\\sqrt{G\\rho}$) and explain the $\\kappa$-mechanism in Cepheids."
+    },
+    {
+      "id": "o2",
+      "text": "Derive the Eddington luminosity limit where radiation pressure balances gravity."
+    },
+    {
+      "id": "o3",
+      "text": "Connect line-driven winds in massive stars to Wolf–Rayet evolution and final remnant mass."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Stellar Pulsations, Eddington Limit & Mass Loss",
+      "paragraphs": [
+        "The dynamical pulsation period scales as $\\Pi \\propto (G\\rho)^{-1/2}$, driven by the **$\\kappa$-mechanism** (He II ionization valve) in Cepheids. Meanwhile, radiation pressure balances gravity at the **Eddington luminosity** $L_{\\text{Edd}} = 4\\pi G M c / \\kappa$."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "L_{\\text{Edd}} = \\frac{4\\pi G M c}{\\kappa}",
+      "display": true,
+      "alt": "Stellar Pulsations, Eddington Limit & Mass Loss",
+      "caption": "Stellar Pulsations, Eddington Limit & Mass Loss"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-1",
+          "prompt": "If a star's mass doubles at fixed opacity $\\kappa$, by what factor does $L_{\\text{Edd}}$ increase?",
+          "answer": 2.0,
+          "tolerance": 0.05,
+          "toleranceMode": "absolute",
+          "unit": "×",
+          "explanation": "Applying the relation gives 2.0 ×.",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Stellar Pulsations, Eddington Limit & Mass Loss",
+          "back": "Key relation: $L_{\\text{Edd}} = \\frac{4\\pi G M c}{\\kappa}$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for Stellar Pulsations, Eddington Limit & Mass Loss: $L_{\\text{Edd}} = \\frac{4\\pi G M c}{\\kappa}$."
+  ]
+}

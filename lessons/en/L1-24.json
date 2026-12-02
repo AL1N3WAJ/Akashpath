@@ -1,0 +1,123 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L1-24",
+  "title": "Angular Measure, Small Angles & Angular Size",
+  "level": 1,
+  "module": "1.0",
+  "estimatedMinutes": 30,
+  "practiceHours": 0.5,
+  "prerequisites": [
+    "L1-23"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Convert fluently between degrees, arcminutes, arcseconds, and radians."
+    },
+    {
+      "id": "o2",
+      "text": "Apply the small-angle formula to relate angular size, physical size, and distance."
+    },
+    {
+      "id": "o3",
+      "text": "Use angular size to estimate the sizes of the Moon, Sun, and planets and to reason about angular resolution."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "intro",
+      "heading": "Measuring Angles on the Sky",
+      "paragraphs": [
+        "Without depth perception at cosmic distances, astronomers measure **angular size** and **angular separation**. A full circle has $360^\\circ$, each degree has $60\\text{ arcminutes } (60')$, and each arcminute has $60\\text{ arcseconds } (60'')$, so $1^\\circ = 3600''$.",
+        "In physics and calculus, **radians** are natural: $1\\text{ rad} = 180^\\circ/\\pi \\approx 57.2958^\\circ \\approx 206{,}265''$."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "small-angle",
+      "tex": "\\theta\\text{ (rad)} \\approx \\frac{D}{d}, \\qquad \\theta('') \\approx 206{,}265 \\frac{D}{d}",
+      "display": true,
+      "alt": "Angular size theta in radians equals physical diameter D divided by distance d.",
+      "caption": "The small-angle approximation (valid for $\\theta \\ll 1\\text{ rad}$).",
+      "variables": [
+        {
+          "tex": "D",
+          "meaning": "physical diameter or transverse size"
+        },
+        {
+          "tex": "d",
+          "meaning": "distance to the object"
+        },
+        {
+          "tex": "\\theta",
+          "meaning": "angular size"
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "id": "moon-sun-coincidence",
+      "variant": "example",
+      "title": "Why the Sun and Moon look the same size",
+      "paragraphs": [
+        "The Sun is ~400 times wider than the Moon ($D_\\odot \\approx 1.39\\times 10^6\\text{ km}$ vs. $D_{\\text{moon}} \\approx 3{,}474\\text{ km}$), and also ~390 times farther away. Both subtend $\\theta \\approx 0.5^\\circ \\approx 30'$!"
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "quiz-1-24",
+      "title": "Angular Measure Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-arcsec",
+          "prompt": "How many arcseconds are in $2^\\circ$?",
+          "answer": 7200,
+          "tolerance": 1,
+          "toleranceMode": "absolute",
+          "unit": "arcsec",
+          "explanation": "$2^\\circ \\times 3600''/\\text{deg} = 7200''$.",
+          "outcomes": [
+            "o1"
+          ]
+        },
+        {
+          "type": "numeric",
+          "id": "q-size",
+          "prompt": "A crater on the Moon ($d = 384{,}400\\text{ km}$) has an angular diameter of $10''$. Roughly how wide is it in km? (Use $D = d \\cdot \\theta('') / 206{,}265$)",
+          "answer": 18.6,
+          "tolerance": 1.0,
+          "toleranceMode": "absolute",
+          "unit": "km",
+          "explanation": "$D = 384{,}400 \\times 10 / 206{,}265 \\approx 18.6\\text{ km}$.",
+          "outcomes": [
+            "o2",
+            "o3"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc-1-24",
+      "cards": [
+        {
+          "id": "rad-arcsec",
+          "front": "How many arcseconds in 1 radian?",
+          "back": "$206{,}265''$"
+        },
+        {
+          "id": "moon-ang",
+          "front": "Approximate angular diameter of the Moon and Sun from Earth?",
+          "back": "About $0.5^\\circ$ ($30'$)."
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "A circle splits into $360^\\circ = 21{,}600' = 1{,}296{,}000''$, and $1\\text{ rad} \\approx 206{,}265''$.",
+    "For small angles, $\\theta_{\\text{rad}} \\approx D/d$."
+  ]
+}

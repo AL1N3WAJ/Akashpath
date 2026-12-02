@@ -1,0 +1,93 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L2-13",
+  "title": "Image Calibration: Bias, Dark & Flat-Field Reduction",
+  "level": 2,
+  "module": "2.3",
+  "estimatedMinutes": 45,
+  "practiceHours": 1.5,
+  "prerequisites": [
+    "L2-12"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Explain the physical origin of bias frames, dark frames, and flat fields."
+    },
+    {
+      "id": "o2",
+      "text": "Write and apply the standard CCD reduction equation to raw astronomical frames."
+    },
+    {
+      "id": "o3",
+      "text": "Diagnose artifacts such as vignetting, dust donuts, hot pixels, and cosmic rays."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "calib",
+      "heading": "Image Calibration: Bias, Dark & Flat-Field Reduction",
+      "paragraphs": [
+        "Raw telescope frames contain electronic zero-level offsets (**bias**), thermal electron accumulation (**dark current**), and pixel-to-pixel sensitivity or vignetting (**flat-field**).",
+        "Standard reduction removes these cleanly: $\\text{Calibrated} = (\\text{Raw} - \\text{Bias} - \\text{Dark}) / \\text{Normalized Flat}$."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "ccd-red",
+      "tex": "I_{\\text{cal}} = \\frac{I_{\\text{raw}} - B - D(t)}{F_{\\text{norm}}}",
+      "display": true,
+      "alt": "Calibrated image equals (raw minus bias minus dark) divided by normalized flat.",
+      "caption": "Master CCD calibration equation."
+    },
+    {
+      "type": "quiz",
+      "id": "q-2-13",
+      "title": "Calibration Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-flat",
+          "prompt": "Which calibration frame corrects for telescope vignetting and dust shadows on the filter?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Flat field"
+            },
+            {
+              "id": "b",
+              "text": "Bias frame"
+            },
+            {
+              "id": "c",
+              "text": "Dark frame"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Flat fields illuminate the full optical path uniformly, mapping vignetting and pixel sensitivity.",
+          "outcomes": [
+            "o1",
+            "o3"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc-2-13",
+      "cards": [
+        {
+          "id": "bias-exp",
+          "front": "Exposure time of a bias frame?",
+          "back": "0 seconds (shutter closed) to measure readout zero-offset and read noise."
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Subtract bias and dark frames, then divide by a normalized flat field.",
+    "Calibration removes instrumental signatures before photometry."
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-01b",
+  "title": "Flux, Mean Intensity, Radiation Pressure & Blackbody Energy Density",
+  "level": 3,
+  "module": "3.1",
+  "estimatedMinutes": 40,
+  "practiceHours": 2.0,
+  "prerequisites": [
+    "L3-01"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Compute astrophysical flux $F_\\nu$, mean intensity $J_\\nu$, and radiation pressure $P_\\nu$ via solid-angle integrals over $I_\\nu$."
+    },
+    {
+      "id": "o2",
+      "text": "Relate isotropic blackbody radiation energy density to $u = aT^4$ and $P = u/3$."
+    },
+    {
+      "id": "o3",
+      "text": "Evaluate the radiation-field moments for a uniformly bright disk and a stellar surface."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Moments of the Radiation Field",
+      "paragraphs": [
+        "Integrating specific intensity $I_\\nu$ over solid angle defines **mean intensity** $J_\\nu = \\frac{1}{4\\pi}\\int I_\\nu\\,d\\Omega$, **astrophysical flux** $F_\\nu = \\int I_\\nu\\cos\\theta\\,d\\Omega$, and **radiation pressure** $P_\\nu = \\frac{1}{c}\\int I_\\nu\\cos^2\\theta\\,d\\Omega$. For isotropic blackbody radiation, $P = u/3 = \\frac{1}{3}aT^4$."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "P_{\\text{rad}} = \\frac{1}{3}u = \\frac{1}{3}aT^4",
+      "display": true,
+      "alt": "Moments of the Radiation Field",
+      "caption": "Moments of the Radiation Field"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-1",
+          "prompt": "For an isotropic radiation field with energy density $u = 9\\times 10^{-12}\\text{ erg/cm}^3$, what is $P_{\\text{rad}}$ in $10^{-12}\\text{ dyn/cm}^2$?",
+          "answer": 3.0,
+          "tolerance": 0.1,
+          "toleranceMode": "absolute",
+          "unit": "dyn/cm² (×10⁻¹²)",
+          "explanation": "Applying the relation gives 3.0 dyn/cm² (×10⁻¹²).",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Moments of the Radiation Field",
+          "back": "Key relation: $P_{\\text{rad}} = \\frac{1}{3}u = \\frac{1}{3}aT^4$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for Moments of the Radiation Field: $P_{\\text{rad}} = \\frac{1}{3}u = \\frac{1}{3}aT^4$."
+  ]
+}

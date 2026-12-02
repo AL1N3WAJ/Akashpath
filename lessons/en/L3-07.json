@@ -1,0 +1,91 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-07",
+  "title": "Radiative vs. Convective Energy Transport & Schwarzschild Criterion",
+  "level": 3,
+  "module": "3.2",
+  "estimatedMinutes": 75,
+  "practiceHours": 4.0,
+  "prerequisites": [
+    "L3-06",
+    "L1-28"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Derive the radiative temperature gradient from the diffusion approximation of radiative transfer."
+    },
+    {
+      "id": "o2",
+      "text": "Derive the Schwarzschild criterion for convective instability."
+    },
+    {
+      "id": "o3",
+      "text": "Contrast core/envelope convection structures in low-, solar-, and high-mass main-sequence stars."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Radiative vs. Convective Transport",
+      "paragraphs": [
+        "When the radiative temperature gradient $|dT/dr|_{\\text{rad}}$ exceeds the adiabatic gradient $|dT/dr|_{\\text{ad}}$, a displaced fluid parcel is buoyant and **convection** ignites (**Schwarzschild criterion** $\\nabla_{\\text{rad}} > \\nabla_{\\text{ad}}$). Massive stars have convective cores; solar-type stars have convective envelopes."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "\\nabla_{\\text{rad}} > \\nabla_{\\text{ad}}",
+      "display": true,
+      "alt": "Radiative vs. Convective Transport",
+      "caption": "Radiative vs. Convective Transport"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "Do solar-mass ($1\\,M_\\odot$) main-sequence stars have a radiative core and convective envelope, or vice versa?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Radiative core and convective outer envelope"
+            },
+            {
+              "id": "b",
+              "text": "None of the above / opposite scaling"
+            },
+            {
+              "id": "c",
+              "text": "Independent of physical parameters"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: Radiative core and convective outer envelope.",
+          "outcomes": [
+            "o3"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Radiative vs. Convective Transport",
+          "back": "Key relation: $\\nabla_{\\text{rad}} > \\nabla_{\\text{ad}}$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for Radiative vs. Convective Transport: $\\nabla_{\\text{rad}} > \\nabla_{\\text{ad}}$."
+  ]
+}
