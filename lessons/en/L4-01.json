@@ -1,0 +1,81 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L4-01",
+  "title": "Multivariable & Vector Calculus for Physics",
+  "level": 3,
+  "module": "3.0",
+  "estimatedMinutes": 80,
+  "practiceHours": 5.5,
+  "prerequisites": [
+    "L1-26",
+    "L1-27"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Compute partial derivatives, gradients, directional derivatives, and Jacobians of coordinate transforms."
+    },
+    {
+      "id": "o2",
+      "text": "Evaluate divergence, curl, and Laplacians of scalar and vector fields."
+    },
+    {
+      "id": "o3",
+      "text": "Apply Taylor series expansions to linearize physical equations around equilibrium."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "vec",
+      "heading": "Multivariable & Vector Calculus",
+      "paragraphs": [
+        "Astrophysical fields vary in 3D space. The **gradient** $\\nabla f$ points along steepest ascent; **divergence** $\\nabla\\cdot\\mathbf{F}$ measures net outflow (sources/sinks); **curl** $\\nabla\\times\\mathbf{F}$ measures local circulation; and the **Laplacian** $\\nabla^2\\Phi = 4\\pi G\\rho$ governs gravitational potentials."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "div-curl",
+      "tex": "\\nabla\\cdot\\mathbf{F} = \\frac{\\partial F_x}{\\partial x}+\\frac{\\partial F_y}{\\partial y}+\\frac{\\partial F_z}{\\partial z}, \\qquad \\nabla^2\\Phi = 4\\pi G\\rho",
+      "display": true,
+      "alt": "Divergence and Poisson equation for gravity.",
+      "caption": "Vector operators and Poisson's equation."
+    },
+    {
+      "type": "quiz",
+      "id": "q-4-01",
+      "title": "Vector Calculus Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-div",
+          "prompt": "Compute $\\nabla\\cdot\\mathbf{r}$ for the position vector $\\mathbf{r} = (x, y, z)$.",
+          "answer": 3,
+          "tolerance": 0.05,
+          "toleranceMode": "absolute",
+          "unit": "",
+          "explanation": "$\\partial x/\\partial x + \\partial y/\\partial y + \\partial z/\\partial z = 1 + 1 + 1 = 3$.",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc-4-01",
+      "cards": [
+        {
+          "id": "curl-grad",
+          "front": "Value of $\\nabla \\times (\\nabla f)$ for any smooth scalar $f$?",
+          "back": "Always $\\mathbf{0}$."
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Gradient, divergence, curl, and Laplacian form the language of 3D astrophysics.",
+    "Poisson's equation $\\nabla^2\\Phi = 4\\pi G\\rho$ links potential to density."
+  ]
+}

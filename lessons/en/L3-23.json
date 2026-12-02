@@ -1,0 +1,92 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-23",
+  "title": "Collisionless Boltzmann Equation & Jeans Equations",
+  "level": 3,
+  "module": "3.5",
+  "estimatedMinutes": 80,
+  "practiceHours": 4.0,
+  "prerequisites": [
+    "L3-22",
+    "L3-21a",
+    "L4-02"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Estimate the two-body relaxation time to prove galaxies are collisionless stellar systems."
+    },
+    {
+      "id": "o2",
+      "text": "Interpret the Collisionless Boltzmann Equation as phase-space density conservation along trajectories."
+    },
+    {
+      "id": "o3",
+      "text": "Apply the spherical Jeans equation and velocity dispersion to infer enclosed mass."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Collisionless Boltzmann & Jeans Equations",
+      "paragraphs": [
+        "A galaxy's two-body relaxation time exceeds the age of the universe, making stars **collisionless** ($df/dt = 0$). Taking velocity moments of the Collisionless Boltzmann Equation yields the **spherical Jeans equation**, used to weigh galaxies and clusters from velocity dispersion $\\sigma_r^2$."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "\\frac{1}{\\nu}\\frac{d(\\nu \\sigma_r^2)}{dr} + \\frac{2\\beta\\sigma_r^2}{r} = -\\frac{GM(<r)}{r^2}",
+      "display": true,
+      "alt": "Collisionless Boltzmann & Jeans Equations",
+      "caption": "Collisionless Boltzmann & Jeans Equations"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "Why can galaxies be treated as collisionless stellar systems?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Two-body relaxation time vastly exceeds the age of the universe"
+            },
+            {
+              "id": "b",
+              "text": "None of the above / opposite scaling"
+            },
+            {
+              "id": "c",
+              "text": "Independent of physical parameters"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: Two-body relaxation time vastly exceeds the age of the universe.",
+          "outcomes": [
+            "o1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Collisionless Boltzmann & Jeans Equations",
+          "back": "Key relation: $\\frac{1}{\\nu}\\frac{d(\\nu \\sigma_r^2)}{dr} + \\frac{2\\beta\\sigma_r^2}{r} = -\\frac{GM(<r)}{r^2}$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for Collisionless Boltzmann & Jeans Equations: $\\frac{1}{\\nu}\\frac{d(\\nu \\sigma_r^2)}{dr} + \\frac{2\\beta\\sigma_r^2}{r} = -\\frac{GM(<r)}{r^2}$."
+  ]
+}

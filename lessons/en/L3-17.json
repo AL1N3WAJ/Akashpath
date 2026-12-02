@@ -1,0 +1,92 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-17",
+  "title": "Gamma-Ray Bursts, Cosmic Rays & Multi-Messenger Astronomy",
+  "level": 3,
+  "module": "3.3",
+  "estimatedMinutes": 70,
+  "practiceHours": 3.5,
+  "prerequisites": [
+    "L3-13",
+    "L3-15",
+    "L3-16"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Distinguish short (binary neutron star merger) and long (collapsar) gamma-ray bursts."
+    },
+    {
+      "id": "o2",
+      "text": "Describe Fermi acceleration of cosmic rays in supernova shocks and the GZK cutoff."
+    },
+    {
+      "id": "o3",
+      "text": "Synthesize electromagnetic, neutrino, and gravitational-wave signatures (e.g., GW170817)."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Gamma-Ray Bursts, Cosmic Rays & Multi-Messenger",
+      "paragraphs": [
+        "Long GRBs (>2 s) trace collapsar supernovae; short GRBs (<2 s) trace **binary neutron star mergers** (like GW170817). Supernova shocks accelerate cosmic rays via **Fermi acceleration**, while CMB photopion losses set the **GZK cutoff** near $5\\times 10^{19}\\text{ eV}$."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "E_{\\text{GZK}} \\approx 5\\times 10^{19}\\text{ eV}",
+      "display": true,
+      "alt": "Gamma-Ray Bursts, Cosmic Rays & Multi-Messenger",
+      "caption": "Gamma-Ray Bursts, Cosmic Rays & Multi-Messenger"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "Which multi-messenger event combined a gravitational-wave chirp with a short GRB and kilonova in 2017?",
+          "options": [
+            {
+              "id": "a",
+              "text": "GW170817"
+            },
+            {
+              "id": "b",
+              "text": "None of the above / opposite scaling"
+            },
+            {
+              "id": "c",
+              "text": "Independent of physical parameters"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: GW170817.",
+          "outcomes": [
+            "o3"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Gamma-Ray Bursts, Cosmic Rays & Multi-Messenger",
+          "back": "Key relation: $E_{\\text{GZK}} \\approx 5\\times 10^{19}\\text{ eV}$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for Gamma-Ray Bursts, Cosmic Rays & Multi-Messenger: $E_{\\text{GZK}} \\approx 5\\times 10^{19}\\text{ eV}$."
+  ]
+}

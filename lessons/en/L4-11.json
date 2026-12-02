@@ -1,0 +1,91 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L4-11",
+  "title": "Central-Force Problem, Kepler Orbits & Virial Theorem",
+  "level": 4,
+  "module": "4.3",
+  "estimatedMinutes": 85,
+  "practiceHours": 4.0,
+  "prerequisites": [
+    "L2-03",
+    "L4-09"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Reduce the two-body problem to an equivalent one-body problem using reduced mass and effective potential."
+    },
+    {
+      "id": "o2",
+      "text": "Derive the conic-section orbit equation $r(\\theta)$ and test stability of circular orbits (Bertrand's theorem)."
+    },
+    {
+      "id": "o3",
+      "text": "Compute scattering cross sections (Rutherford scattering) and prove the general Virial Theorem."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Central-Force Problem & General Virial Theorem",
+      "paragraphs": [
+        "Reducing two bodies to reduced mass $\\mu = m_1 m_2/(m_1+m_2)$ in an effective potential $V_{\\text{eff}}(r) = V(r) + L^2/(2\\mu r^2)$ yields conic sections $r(\\theta) = p/(1 + e\\cos\\theta)$. Only $1/r$ and $r^2$ potentials give closed orbits for all bound energies (**Bertrand's theorem**)."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "r(\\theta) = \\frac{a(1 - e^2)}{1 + e\\cos\\theta}",
+      "display": true,
+      "alt": "Central-Force Problem & General Virial Theorem",
+      "caption": "Central-Force Problem & General Virial Theorem"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Derivation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "Which two central potentials produce closed orbits for all bound initial conditions (Bertrand's theorem)?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Inverse-square gravity (-k/r) and 3D harmonic oscillator (kr²)"
+            },
+            {
+              "id": "b",
+              "text": "Opposite / unrelated physical regime"
+            },
+            {
+              "id": "c",
+              "text": "Constant / zero in all cases"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: Inverse-square gravity (-k/r) and 3D harmonic oscillator (kr²).",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Central-Force Problem & General Virial Theorem",
+          "back": "Core equation: $r(\\theta) = \\frac{a(1 - e^2)}{1 + e\\cos\\theta}$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered Central-Force Problem & General Virial Theorem: $r(\\theta) = \\frac{a(1 - e^2)}{1 + e\\cos\\theta}$."
+  ]
+}

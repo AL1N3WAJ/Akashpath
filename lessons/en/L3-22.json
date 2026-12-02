@@ -1,0 +1,82 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-22",
+  "title": "Galactic Potentials, Oort Constants & Epicyclic Orbits",
+  "level": 3,
+  "module": "3.5",
+  "estimatedMinutes": 80,
+  "practiceHours": 4.0,
+  "prerequisites": [
+    "L2-24",
+    "L1-29",
+    "L3-21a",
+    "L4-01"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Derive the Oort constants $A$ and $B$ from differential Galactic rotation."
+    },
+    {
+      "id": "o2",
+      "text": "Compute radial and vertical epicyclic frequencies ($\\kappa$ and $\\nu$) for nearly circular disk orbits."
+    },
+    {
+      "id": "o3",
+      "text": "Explain why spiral arms are density waves rather than material arms (winding problem)."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Galactic Potentials, Oort Constants & Epicycles",
+      "paragraphs": [
+        "Near the Sun, differential Galactic rotation is measured by **Oort constants** $A$ and $B$ ($A - B = \\Omega_0$). Nearly circular disk orbits oscillate radially at the **epicyclic frequency** $\\kappa$, while spiral arms propagate as **density waves**."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "A - B = \\Omega_0, \\qquad \\kappa^2 = R\\frac{d\\Omega^2}{dR} + 4\\Omega^2",
+      "display": true,
+      "alt": "Galactic Potentials, Oort Constants & Epicycles",
+      "caption": "Galactic Potentials, Oort Constants & Epicycles"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-1",
+          "prompt": "For a flat rotation curve ($v_c = \\text{const}$), what is the ratio $\\kappa / \\Omega$?",
+          "answer": 1.414,
+          "tolerance": 0.05,
+          "toleranceMode": "absolute",
+          "unit": "",
+          "explanation": "Applying the relation gives 1.414 .",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Galactic Potentials, Oort Constants & Epicycles",
+          "back": "Key relation: $A - B = \\Omega_0, \\qquad \\kappa^2 = R\\frac{d\\Omega^2}{dR} + 4\\Omega^2$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for Galactic Potentials, Oort Constants & Epicycles: $A - B = \\Omega_0, \\qquad \\kappa^2 = R\\frac{d\\Omega^2}{dR} + 4\\Omega^2$."
+  ]
+}

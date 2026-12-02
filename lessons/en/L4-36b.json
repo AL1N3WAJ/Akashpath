@@ -1,0 +1,81 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L4-36b",
+  "title": "Schwarzschild Metric, Orbits & the Photon Sphere",
+  "level": 4,
+  "module": "4.8",
+  "estimatedMinutes": 70,
+  "practiceHours": 3.5,
+  "prerequisites": [
+    "L3-15",
+    "L4-11",
+    "L4-36"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "State the Schwarzschild solution and Birkhoff's theorem and distinguish coordinate from proper distances and times."
+    },
+    {
+      "id": "o2",
+      "text": "Analyze particle orbits via the effective potential: perihelion precession and the ISCO at $6GM/c^2$."
+    },
+    {
+      "id": "o3",
+      "text": "Analyze photon orbits, the photon sphere, gravitational redshift, and Shapiro delay."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Schwarzschild Metric, Orbits & Photon Sphere",
+      "paragraphs": [
+        "Outside a spherical mass $M$, the Schwarzschild metric predicts **perihelion precession**, an **ISCO** at $r = 6GM/c^2 = 3R_s$, and an unstable circular **photon sphere** at $r = 3GM/c^2 = 1.5R_s$."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "r_{\\text{ISCO}} = \\frac{6GM}{c^2}, \\qquad r_{\\text{ph}} = \\frac{3GM}{c^2}",
+      "display": true,
+      "alt": "Schwarzschild Metric, Orbits & Photon Sphere",
+      "caption": "Schwarzschild Metric, Orbits & Photon Sphere"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Derivation Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-1",
+          "prompt": "In units of the Schwarzschild radius $R_s = 2GM/c^2$, what is the ISCO radius for a non-rotating black hole?",
+          "answer": 3.0,
+          "tolerance": 0.05,
+          "toleranceMode": "absolute",
+          "unit": "R_s",
+          "explanation": "Answer: 3.0 R_s.",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Schwarzschild Metric, Orbits & Photon Sphere",
+          "back": "Core equation: $r_{\\text{ISCO}} = \\frac{6GM}{c^2}, \\qquad r_{\\text{ph}} = \\frac{3GM}{c^2}$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered Schwarzschild Metric, Orbits & Photon Sphere: $r_{\\text{ISCO}} = \\frac{6GM}{c^2}, \\qquad r_{\\text{ph}} = \\frac{3GM}{c^2}$."
+  ]
+}

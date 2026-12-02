@@ -1,0 +1,93 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-20a",
+  "title": "Protoplanetary Disks & Planet Formation",
+  "level": 3,
+  "module": "3.4",
+  "estimatedMinutes": 75,
+  "practiceHours": 4.0,
+  "prerequisites": [
+    "L1-13",
+    "L2-23",
+    "L3-18",
+    "L3-20"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Describe the structure, dust evolution, and lifetimes of protoplanetary disks, including the minimum-mass solar nebula."
+    },
+    {
+      "id": "o2",
+      "text": "Compare core accretion, pebble accretion, and gravitational instability as giant-planet formation channels."
+    },
+    {
+      "id": "o3",
+      "text": "Explain type I/II planetary migration and its imprint on exoplanet architectures (hot Jupiters, resonant chains)."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Protoplanetary Disks & Planet Formation",
+      "paragraphs": [
+        "Gas-rich **protoplanetary disks** last ~3–10 Myr. Dust grains coagulate into pebbles and planetesimals; **pebble accretion** rapidly builds giant-planet cores beyond the frost line before disk dispersal, while Type I/II migration reshapes orbits."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "\\Sigma(r) \\propto r^{-3/2}",
+      "display": true,
+      "alt": "Protoplanetary Disks & Planet Formation",
+      "caption": "Protoplanetary Disks & Planet Formation"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "Typical lifetime of gas-rich protoplanetary disks around young stars?",
+          "options": [
+            {
+              "id": "a",
+              "text": "3–10 Myr"
+            },
+            {
+              "id": "b",
+              "text": "None of the above / opposite scaling"
+            },
+            {
+              "id": "c",
+              "text": "Independent of physical parameters"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: 3–10 Myr.",
+          "outcomes": [
+            "o1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Protoplanetary Disks & Planet Formation",
+          "back": "Key relation: $\\Sigma(r) \\propto r^{-3/2}$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for Protoplanetary Disks & Planet Formation: $\\Sigma(r) \\propto r^{-3/2}$."
+  ]
+}

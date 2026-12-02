@@ -1,0 +1,80 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L4-10",
+  "title": "Hamiltonian Formalism, Phase Space & Canonical Transforms",
+  "level": 4,
+  "module": "4.3",
+  "estimatedMinutes": 85,
+  "practiceHours": 4.0,
+  "prerequisites": [
+    "L3-23",
+    "L4-09"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Perform the Legendre transform from Lagrangian to Hamiltonian and write Hamilton's equations."
+    },
+    {
+      "id": "o2",
+      "text": "Compute Poisson brackets to test constants of motion and generate canonical transformations."
+    },
+    {
+      "id": "o3",
+      "text": "State Liouville's theorem and link phase-space conservation to stellar dynamics (`L3-23`) and statistical mechanics."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Hamiltonian Formalism & Liouville's Theorem",
+      "paragraphs": [
+        "A Legendre transform $H = \\sum p_i\\dot{q}_i - L$ gives Hamilton's canonical equations. **Liouville's theorem** proves phase-space volume is incompressible along Hamiltonian flows—the foundation of stellar dynamics and statistical mechanics."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "\\dot{q}_i = \\frac{\\partial H}{\\partial p_i}, \\qquad \\dot{p}_i = -\\frac{\\partial H}{\\partial q_i}",
+      "display": true,
+      "alt": "Hamiltonian Formalism & Liouville's Theorem",
+      "caption": "Hamiltonian Formalism & Liouville's Theorem"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Derivation Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-1",
+          "prompt": "What is the Poisson bracket $\\{H, H\\}$ of any Hamiltonian with itself?",
+          "answer": 0.0,
+          "tolerance": 0.05,
+          "toleranceMode": "absolute",
+          "unit": "",
+          "explanation": "Answer: 0.0 .",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Hamiltonian Formalism & Liouville's Theorem",
+          "back": "Core equation: $\\dot{q}_i = \\frac{\\partial H}{\\partial p_i}, \\qquad \\dot{p}_i = -\\frac{\\partial H}{\\partial q_i}$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered Hamiltonian Formalism & Liouville's Theorem: $\\dot{q}_i = \\frac{\\partial H}{\\partial p_i}, \\qquad \\dot{p}_i = -\\frac{\\partial H}{\\partial q_i}$."
+  ]
+}

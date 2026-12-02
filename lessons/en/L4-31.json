@@ -1,0 +1,82 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L4-31",
+  "title": "Acoustic Waves, Jeans Instability & Shock Waves",
+  "level": 4,
+  "module": "4.7",
+  "estimatedMinutes": 90,
+  "practiceHours": 4.5,
+  "prerequisites": [
+    "L3-20",
+    "L3-21",
+    "L4-05",
+    "L4-30"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Linearize the fluid equations to derive sound waves and the full Jeans dispersion relation with self-gravity (`L3-20`)."
+    },
+    {
+      "id": "o2",
+      "text": "Derive the Rankine–Hugoniot jump conditions across an adiabatic astrophysical shock."
+    },
+    {
+      "id": "o3",
+      "text": "Compute the strong-shock compression ratio ($\\rho_2/\\rho_1 = 4$ for $\\gamma = 5/3$) and post-shock temperature."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Acoustic Waves, Jeans Instability & Shocks",
+      "paragraphs": [
+        "Linearizing fluid + Poisson equations gives $\\omega^2 = c_s^2 k^2 - 4\\pi G\\rho_0$: modes with $k < k_J$ collapse (**Jeans instability**). Across a strong adiabatic shock ($\\gamma=5/3$), **Rankine–Hugoniot** conditions limit density compression to $\\rho_2/\\rho_1 = (\\gamma+1)/(\\gamma-1) = 4$."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "\\frac{\\rho_2}{\\rho_1} = \\frac{\\gamma + 1}{\\gamma - 1}",
+      "display": true,
+      "alt": "Acoustic Waves, Jeans Instability & Shocks",
+      "caption": "Acoustic Waves, Jeans Instability & Shocks"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Derivation Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-1",
+          "prompt": "What is the maximum density compression ratio $\\rho_2/\\rho_1$ across a strong adiabatic shock in a monatomic gas ($\\gamma = 5/3$)?",
+          "answer": 4.0,
+          "tolerance": 0.05,
+          "toleranceMode": "absolute",
+          "unit": "",
+          "explanation": "Answer: 4.0 .",
+          "outcomes": [
+            "o3"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Acoustic Waves, Jeans Instability & Shocks",
+          "back": "Core equation: $\\frac{\\rho_2}{\\rho_1} = \\frac{\\gamma + 1}{\\gamma - 1}$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered Acoustic Waves, Jeans Instability & Shocks: $\\frac{\\rho_2}{\\rho_1} = \\frac{\\gamma + 1}{\\gamma - 1}$."
+  ]
+}

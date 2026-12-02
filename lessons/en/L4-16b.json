@@ -1,0 +1,93 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L4-16b",
+  "title": "Aperture Synthesis & Radio Interferometry",
+  "level": 4,
+  "module": "4.4",
+  "estimatedMinutes": 70,
+  "practiceHours": 3.5,
+  "prerequisites": [
+    "L2-11",
+    "L3-30",
+    "L4-05",
+    "L4-16"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Derive the van Cittert–Zernike relation between visibilities and sky brightness as a Fourier pair."
+    },
+    {
+      "id": "o2",
+      "text": "Describe uv-plane coverage, the dirty beam, and the CLEAN deconvolution algorithm."
+    },
+    {
+      "id": "o3",
+      "text": "Estimate sensitivity, field of view, and resolution for an array such as ALMA, VLA, or the EHT."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Aperture Synthesis & Radio Interferometry",
+      "paragraphs": [
+        "By the **van Cittert–Zernike theorem**, complex visibilities $V(u,v)$ measured by an interferometer pair are the 2D Fourier transform of sky brightness $I(l,m)$. Incomplete $uv$-coverage creates a 'dirty beam' cleaned via **CLEAN** deconvolution."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "V(u,v) = \\iint I(l,m)\\,e^{-2\\pi i (ul + vm)}\\,dl\\,dm",
+      "display": true,
+      "alt": "Aperture Synthesis & Radio Interferometry",
+      "caption": "Aperture Synthesis & Radio Interferometry"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Derivation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "What mathematical transform links interferometric visibilities $V(u,v)$ to sky brightness $I(l,m)$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "2D Fourier transform"
+            },
+            {
+              "id": "b",
+              "text": "Opposite / unrelated physical regime"
+            },
+            {
+              "id": "c",
+              "text": "Constant / zero in all cases"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: 2D Fourier transform.",
+          "outcomes": [
+            "o1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Aperture Synthesis & Radio Interferometry",
+          "back": "Core equation: $V(u,v) = \\iint I(l,m)\\,e^{-2\\pi i (ul + vm)}\\,dl\\,dm$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered Aperture Synthesis & Radio Interferometry: $V(u,v) = \\iint I(l,m)\\,e^{-2\\pi i (ul + vm)}\\,dl\\,dm$."
+  ]
+}

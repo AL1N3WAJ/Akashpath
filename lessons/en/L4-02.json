@@ -1,0 +1,91 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L4-02",
+  "title": "Curvilinear Coordinates & Integral Theorems",
+  "level": 3,
+  "module": "3.0",
+  "estimatedMinutes": 85,
+  "practiceHours": 5.5,
+  "prerequisites": [
+    "L4-01"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Express gradient, divergence, curl, and Laplacian in cylindrical and spherical coordinates."
+    },
+    {
+      "id": "o2",
+      "text": "Apply Gauss's Divergence Theorem and Stokes' Theorem to simplify flux and circulation integrals."
+    },
+    {
+      "id": "o3",
+      "text": "Use Dirac delta functions to represent point masses and point charges in 3D."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "curv",
+      "heading": "Curvilinear Coordinates & Integral Theorems",
+      "paragraphs": [
+        "Stars and disks have spherical or cylindrical symmetry, so we use spherical $(r,\\theta,\\phi)$ and cylindrical $(R,\\phi,z)$ operators. **Gauss's Divergence Theorem** $\\int_V (\\nabla\\cdot\\mathbf{F})\\,dV = \\oint_{\\partial V}\\mathbf{F}\\cdot d\\mathbf{A}$ immediately recovers Newton's shell theorem, while **Stokes' Theorem** converts curl integrals to boundary circulation."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "gauss-thm",
+      "tex": "\\int_V (\\nabla\\cdot\\mathbf{F})\\,dV = \\oint_{\\partial V} \\mathbf{F}\\cdot d\\mathbf{A}",
+      "display": true,
+      "alt": "Gauss's Divergence Theorem.",
+      "caption": "Converting volume divergence to surface flux."
+    },
+    {
+      "type": "quiz",
+      "id": "q-4-02",
+      "title": "Integral Theorems Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-sph-lap",
+          "prompt": "In spherical coordinates, what is the radial volume element $dV$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "$r^2\\sin\\theta\\,dr\\,d\\theta\\,d\\phi$"
+            },
+            {
+              "id": "b",
+              "text": "$r\\,dr\\,d\\theta\\,d\\phi$"
+            },
+            {
+              "id": "c",
+              "text": "$dr\\,d\\theta\\,d\\phi$"
+            }
+          ],
+          "correct": "a",
+          "explanation": "The spherical Jacobian is $r^2\\sin\\theta$.",
+          "outcomes": [
+            "o1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc-4-02",
+      "cards": [
+        {
+          "id": "delta-3d",
+          "front": "Integral of $\\delta^{(3)}(\\mathbf{r})$ over all space?",
+          "back": "$1$ (represents point mass/charge density)."
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Spherical and cylindrical Jacobians are essential for stellar and disk integrals.",
+    "Gauss and Stokes theorems turn differential laws into global flux/circulation laws."
+  ]
+}

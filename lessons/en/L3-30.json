@@ -1,0 +1,92 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-30",
+  "title": "Multi-Wavelength Instrumentation: Radio, IR & X-Ray Observing",
+  "level": 3,
+  "module": "3.6",
+  "estimatedMinutes": 70,
+  "practiceHours": 3.5,
+  "prerequisites": [
+    "L2-11",
+    "L3-26",
+    "L3-29"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Relate antenna temperature, brightness temperature, and Jansky flux density in radio astronomy."
+    },
+    {
+      "id": "o2",
+      "text": "Explain thermal background limits in infrared observing and grazing-incidence mirrors in X-ray optics."
+    },
+    {
+      "id": "o3",
+      "text": "Plan an end-to-end observing proposal (target, instrument, exposure time, feasibility)."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Multi-Wavelength Instrumentation",
+      "paragraphs": [
+        "Radio astronomy expresses flux in **Janskys** ($1\\text{ Jy} = 10^{-26}\\text{ W m}^{-2}\\text{ Hz}^{-1}$) and antenna/brightness temperature. Infrared telescopes must be cryogenically cooled to suppress thermal glow, while X-ray telescopes use **grazing-incidence** Wolter mirrors."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "1\\text{ Jy} = 10^{-26}\\text{ W}\\,\\text{m}^{-2}\\,\\text{Hz}^{-1}",
+      "display": true,
+      "alt": "Multi-Wavelength Instrumentation",
+      "caption": "Multi-Wavelength Instrumentation"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "Why must X-ray telescopes use grazing-incidence mirrors instead of normal-incidence mirrors?",
+          "options": [
+            {
+              "id": "a",
+              "text": "X-rays penetrate or are absorbed at steep incidence angles, reflecting only at shallow grazing angles"
+            },
+            {
+              "id": "b",
+              "text": "None of the above / opposite scaling"
+            },
+            {
+              "id": "c",
+              "text": "Independent of physical parameters"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: X-rays penetrate or are absorbed at steep incidence angles, reflecting only at shallow grazing angles.",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Multi-Wavelength Instrumentation",
+          "back": "Key relation: $1\\text{ Jy} = 10^{-26}\\text{ W}\\,\\text{m}^{-2}\\,\\text{Hz}^{-1}$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for Multi-Wavelength Instrumentation: $1\\text{ Jy} = 10^{-26}\\text{ W}\\,\\text{m}^{-2}\\,\\text{Hz}^{-1}$."
+  ]
+}

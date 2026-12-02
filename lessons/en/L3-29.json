@@ -1,0 +1,81 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-29",
+  "title": "Error Analysis, Chi-Squared Fitting & Model Selection",
+  "level": 3,
+  "module": "3.6",
+  "estimatedMinutes": 75,
+  "practiceHours": 4.0,
+  "prerequisites": [
+    "L2-12",
+    "L1-32",
+    "L1-33"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Propagate correlated and uncorrelated measurement uncertainties analytically and via Monte Carlo."
+    },
+    {
+      "id": "o2",
+      "text": "Fit physical models to noisy astronomical data using weighted least-squares ($\\chi^2$) minimization."
+    },
+    {
+      "id": "o3",
+      "text": "Evaluate goodness-of-fit using reduced $\\chi^2$, p-values, and AIC/BIC."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Error Analysis, Chi-Squared & Model Selection",
+      "paragraphs": [
+        "Fitting a model $y_i^{\\text{mod}}(\\theta)$ to data $y_i \\pm \\sigma_i$ minimizes $\\chi^2 = \\sum [(y_i - y_i^{\\text{mod}})/\\sigma_i]^2$. A good fit has **reduced chi-squared** $\\chi^2_\\nu = \\chi^2 / \\nu \\approx 1$, while **AIC/BIC** penalize extra free parameters to prevent overfitting."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "\\chi^2 = \\sum_{i=1}^N \\left(\\frac{y_i - y_i^{\\text{mod}}}{\\sigma_i}\\right)^2, \\qquad \\chi^2_\\nu = \\frac{\\chi^2}{N - k}",
+      "display": true,
+      "alt": "Error Analysis, Chi-Squared & Model Selection",
+      "caption": "Error Analysis, Chi-Squared & Model Selection"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-1",
+          "prompt": "If $\\chi^2 = 50$ for $N = 52$ data points and $k = 2$ fitted parameters, what is $\\chi^2_\\nu$?",
+          "answer": 1.0,
+          "tolerance": 0.05,
+          "toleranceMode": "absolute",
+          "unit": "",
+          "explanation": "Applying the relation gives 1.0 .",
+          "outcomes": [
+            "o3"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Error Analysis, Chi-Squared & Model Selection",
+          "back": "Key relation: $\\chi^2 = \\sum_{i=1}^N \\left(\\frac{y_i - y_i^{\\text{mod}}}{\\sigma_i}\\right)^2, \\qquad \\chi^2_\\nu = \\frac{\\chi^2}{N - k}$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for Error Analysis, Chi-Squared & Model Selection: $\\chi^2 = \\sum_{i=1}^N \\left(\\frac{y_i - y_i^{\\text{mod}}}{\\sigma_i}\\right)^2, \\qquad \\chi^2_\\nu = \\frac{\\chi^2}{N - k}$."
+  ]
+}

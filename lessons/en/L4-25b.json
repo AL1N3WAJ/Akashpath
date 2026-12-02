@@ -1,0 +1,91 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L4-25b",
+  "title": "Tunneling, Scattering & the WKB Approximation",
+  "level": 4,
+  "module": "4.6",
+  "estimatedMinutes": 60,
+  "practiceHours": 3.0,
+  "prerequisites": [
+    "L4-25",
+    "L4-27"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Compute reflection and transmission coefficients for step and barrier potentials."
+    },
+    {
+      "id": "o2",
+      "text": "Derive the WKB approximation and connection formulas at turning points."
+    },
+    {
+      "id": "o3",
+      "text": "Apply WKB to alpha decay and to the Gamow factor for stellar nuclear reactions."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Tunneling, Scattering & WKB Approximation",
+      "paragraphs": [
+        "Inside a classically forbidden barrier ($E < V(x)$), WKB yields exponential tunneling probability $T \\approx \\exp(-2\\int \\sqrt{2m(V-E)}/\\hbar\\,dx)$—directly yielding the stellar nuclear **Gamow factor**."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "T_{\\text{WKB}} \\approx \\exp\\left(-\\frac{2}{\\hbar}\\int_{x_1}^{x_2}\\sqrt{2m(V(x)-E)}\\,dx\\right)",
+      "display": true,
+      "alt": "Tunneling, Scattering & WKB Approximation",
+      "caption": "Tunneling, Scattering & WKB Approximation"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Derivation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "What astrophysical nuclear factor is derived directly from WKB tunneling through a Coulomb barrier?",
+          "options": [
+            {
+              "id": "a",
+              "text": "The Gamow factor"
+            },
+            {
+              "id": "b",
+              "text": "Opposite / unrelated physical regime"
+            },
+            {
+              "id": "c",
+              "text": "Constant / zero in all cases"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: The Gamow factor.",
+          "outcomes": [
+            "o3"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Tunneling, Scattering & WKB Approximation",
+          "back": "Core equation: $T_{\\text{WKB}} \\approx \\exp\\left(-\\frac{2}{\\hbar}\\int_{x_1}^{x_2}\\sqrt{2m(V(x)-E)}\\,dx\\right)$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered Tunneling, Scattering & WKB Approximation: $T_{\\text{WKB}} \\approx \\exp\\left(-\\frac{2}{\\hbar}\\int_{x_1}^{x_2}\\sqrt{2m(V(x)-E)}\\,dx\\right)$."
+  ]
+}

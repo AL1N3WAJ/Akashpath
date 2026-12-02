@@ -1,0 +1,92 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-28",
+  "title": "Time-Series Analysis & Light-Curve Periodograms",
+  "level": 3,
+  "module": "3.6",
+  "estimatedMinutes": 75,
+  "practiceHours": 4.0,
+  "prerequisites": [
+    "L2-12",
+    "L3-27",
+    "L3-29"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Extract differential light curves and propagate Poisson, read, and sky-annulus noise into magnitude error bars."
+    },
+    {
+      "id": "o2",
+      "text": "Detect periodic signals in unevenly sampled light curves using a Lomb–Scargle periodogram and Box Least Squares (BLS)."
+    },
+    {
+      "id": "o3",
+      "text": "Evaluate false-alarm probability and phase-fold transit or variable-star data."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Time-Series Analysis & Periodograms",
+      "paragraphs": [
+        "Ground-based telescopes produce unevenly sampled time series (day/night gaps). The **Lomb–Scargle periodogram** detects sinusoidal periods, while **Box Least Squares (BLS)** finds sharp periodic exoplanet transits."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "P_{\\text{LS}}(\\omega)",
+      "display": true,
+      "alt": "Time-Series Analysis & Periodograms",
+      "caption": "Time-Series Analysis & Periodograms"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "Which periodogram algorithm is specifically optimized for box-shaped exoplanet transits?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Box Least Squares (BLS)"
+            },
+            {
+              "id": "b",
+              "text": "None of the above / opposite scaling"
+            },
+            {
+              "id": "c",
+              "text": "Independent of physical parameters"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: Box Least Squares (BLS).",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Time-Series Analysis & Periodograms",
+          "back": "Key relation: $P_{\\text{LS}}(\\omega)$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for Time-Series Analysis & Periodograms: $P_{\\text{LS}}(\\omega)$."
+  ]
+}

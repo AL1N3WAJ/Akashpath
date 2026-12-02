@@ -1,0 +1,90 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L4-15c",
+  "title": "Electromagnetic Energy & Momentum: Poynting Theorem & Maxwell Stress Tensor",
+  "level": 4,
+  "module": "4.4",
+  "estimatedMinutes": 50,
+  "practiceHours": 2.5,
+  "prerequisites": [
+    "L4-15b"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Derive Poynting's theorem and interpret the Poynting vector as energy flux."
+    },
+    {
+      "id": "o2",
+      "text": "Derive the Maxwell stress tensor, the EM momentum density, and radiation pressure."
+    },
+    {
+      "id": "o3",
+      "text": "Apply them to radiation pressure on dust grains and energy flow into a charging capacitor."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Poynting Theorem & Maxwell Stress Tensor",
+      "paragraphs": [
+        "The **Poynting vector** $\\mathbf{S} = \\frac{1}{\\mu_0}(\\mathbf{E}\\times\\mathbf{B})$ measures electromagnetic energy flux, while the **Maxwell stress tensor** $T_{ij}$ gives radiation pressure $P_{\\text{rad}} = u = S/c$ on absorbing dust grains."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "\\mathbf{S} = \\frac{1}{\\mu_0}(\\mathbf{E}\\times\\mathbf{B}), \\qquad P_{\\text{rad}} = \\frac{S}{c}",
+      "display": true,
+      "alt": "Poynting Theorem & Maxwell Stress Tensor",
+      "caption": "Poynting Theorem & Maxwell Stress Tensor"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Derivation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "For an electromagnetic wave of energy density $u$ absorbed by a black dust grain, what is the radiation pressure?",
+          "options": [
+            {
+              "id": "a",
+              "text": "P = u = S/c"
+            },
+            {
+              "id": "b",
+              "text": "Opposite / unrelated physical regime"
+            },
+            {
+              "id": "c",
+              "text": "Constant / zero in all cases"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: P = u = S/c.",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Poynting Theorem & Maxwell Stress Tensor",
+          "back": "Core equation: $\\mathbf{S} = \\frac{1}{\\mu_0}(\\mathbf{E}\\times\\mathbf{B}), \\qquad P_{\\text{rad}} = \\frac{S}{c}$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered Poynting Theorem & Maxwell Stress Tensor: $\\mathbf{S} = \\frac{1}{\\mu_0}(\\mathbf{E}\\times\\mathbf{B}), \\qquad P_{\\text{rad}} = \\frac{S}{c}$."
+  ]
+}

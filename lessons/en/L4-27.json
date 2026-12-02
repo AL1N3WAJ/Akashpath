@@ -1,0 +1,90 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L4-27",
+  "title": "Time-Independent Perturbation Theory & Variational Method",
+  "level": 4,
+  "module": "4.6",
+  "estimatedMinutes": 85,
+  "practiceHours": 4.0,
+  "prerequisites": [
+    "L4-26b"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Compute first- and second-order energy shifts and first-order state corrections for non-degenerate systems."
+    },
+    {
+      "id": "o2",
+      "text": "Diagonalize perturbation sub-matrices for degenerate states (e.g., linear Stark effect)."
+    },
+    {
+      "id": "o3",
+      "text": "Apply the Rayleigh–Ritz variational principle to estimate ground-state energies (e.g., helium atom)."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Perturbation Theory & Variational Method",
+      "paragraphs": [
+        "First-order non-degenerate energy shift is $E_n^{(1)} = \\langle n^{(0)}|\\hat{H}'|n^{(0)}\\rangle$; second-order shifts always lower the ground state. The **variational principle** guarantees $\\langle\\psi|\\hat{H}|\\psi\\rangle \\ge E_0$ for any trial state."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "E_n^{(1)} = \\langle n^{(0)}|\\hat{H}'|n^{(0)}\\rangle, \\qquad E_{\\text{trial}} \\ge E_0",
+      "display": true,
+      "alt": "Perturbation Theory & Variational Method",
+      "caption": "Perturbation Theory & Variational Method"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Derivation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "Does the Rayleigh–Ritz variational energy $E_{\\text{trial}}$ provide an upper bound or a lower bound to the true ground-state energy $E_0$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Upper bound (E_trial ≥ E_0)"
+            },
+            {
+              "id": "b",
+              "text": "Opposite / unrelated physical regime"
+            },
+            {
+              "id": "c",
+              "text": "Constant / zero in all cases"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: Upper bound (E_trial ≥ E_0).",
+          "outcomes": [
+            "o3"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Perturbation Theory & Variational Method",
+          "back": "Core equation: $E_n^{(1)} = \\langle n^{(0)}|\\hat{H}'|n^{(0)}\\rangle, \\qquad E_{\\text{trial}} \\ge E_0$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered Perturbation Theory & Variational Method: $E_n^{(1)} = \\langle n^{(0)}|\\hat{H}'|n^{(0)}\\rangle, \\qquad E_{\\text{trial}} \\ge E_0$."
+  ]
+}

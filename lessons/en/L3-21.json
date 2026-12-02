@@ -1,0 +1,80 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-21",
+  "title": "Supernova Remnants & Sedov–Taylor Blast Waves",
+  "level": 3,
+  "module": "3.4",
+  "estimatedMinutes": 70,
+  "practiceHours": 3.5,
+  "prerequisites": [
+    "L3-13",
+    "L3-20"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Distinguish free-expansion, adiabatic Sedov–Taylor, snowplow, and merge phases of an SNR."
+    },
+    {
+      "id": "o2",
+      "text": "Derive the $R \\propto t^{2/5}$ Sedov–Taylor scaling using dimensional analysis."
+    },
+    {
+      "id": "o3",
+      "text": "Explain how supernova feedback regulates star formation and enriches the ISM."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Supernova Remnants & Sedov–Taylor",
+      "paragraphs": [
+        "After free expansion, an adiabatic supernova remnant enters the **Sedov–Taylor** phase where energy $E$ and ISM density $\\rho_0$ give $R(t) \\approx (E t^2 / \\rho_0)^{1/5} \\propto t^{2/5}$ by dimensional analysis."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "R(t) \\propto \\left(\\frac{E}{\\rho_0}\\right)^{1/5} t^{2/5}",
+      "display": true,
+      "alt": "Supernova Remnants & Sedov–Taylor",
+      "caption": "Supernova Remnants & Sedov–Taylor"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-1",
+          "prompt": "In the Sedov–Taylor phase, if time $t$ increases by $32\\times$, by what factor does shock radius $R$ grow?",
+          "answer": 4.0,
+          "tolerance": 0.1,
+          "toleranceMode": "absolute",
+          "unit": "×",
+          "explanation": "Applying the relation gives 4.0 ×.",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Supernova Remnants & Sedov–Taylor",
+          "back": "Key relation: $R(t) \\propto \\left(\\frac{E}{\\rho_0}\\right)^{1/5} t^{2/5}$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for Supernova Remnants & Sedov–Taylor: $R(t) \\propto \\left(\\frac{E}{\\rho_0}\\right)^{1/5} t^{2/5}$."
+  ]
+}

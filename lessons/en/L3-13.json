@@ -1,0 +1,92 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-13",
+  "title": "Core-Collapse & Type Ia Supernovae",
+  "level": 3,
+  "module": "3.3",
+  "estimatedMinutes": 75,
+  "practiceHours": 4.0,
+  "prerequisites": [
+    "L3-09",
+    "L3-12",
+    "L3-11a"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Trace iron-core photodisintegration, neutronization, core bounce, and neutrino-driven shock revival."
+    },
+    {
+      "id": "o2",
+      "text": "Contrast Type Ia thermonuclear explosions with Type II/Ib/Ic core-collapse supernovae."
+    },
+    {
+      "id": "o3",
+      "text": "Explain the r-process and s-process origins of heavy elements in the universe."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Core-Collapse & Type Ia Supernovae",
+      "paragraphs": [
+        "Massive-star iron cores cannot fuse exothermically; photodisintegration and electron capture trigger **core collapse**, core bounce, and neutrino-driven shock revival (Type II/Ib/Ic). **Type Ia** supernovae are thermonuclear disruptions of C/O white dwarfs near $M_{\\text{Ch}}$; neutron-rich ejecta forge heavy **r-process** elements."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "p + e^- \\to n + \\nu_e",
+      "display": true,
+      "alt": "Core-Collapse & Type Ia Supernovae",
+      "caption": "Core-Collapse & Type Ia Supernovae"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "Which supernova type shows strong silicon absorption lines and no hydrogen lines?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Type Ia"
+            },
+            {
+              "id": "b",
+              "text": "None of the above / opposite scaling"
+            },
+            {
+              "id": "c",
+              "text": "Independent of physical parameters"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: Type Ia.",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Core-Collapse & Type Ia Supernovae",
+          "back": "Key relation: $p + e^- \\to n + \\nu_e$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for Core-Collapse & Type Ia Supernovae: $p + e^- \\to n + \\nu_e$."
+  ]
+}

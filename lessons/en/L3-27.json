@@ -1,0 +1,83 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-27",
+  "title": "Astrometry, Photometric Calibration & PSF vs. Aperture Photometry",
+  "level": 3,
+  "module": "3.6",
+  "estimatedMinutes": 75,
+  "practiceHours": 4.0,
+  "prerequisites": [
+    "L1-24",
+    "L1-24a",
+    "L1-29",
+    "L2-10",
+    "L3-26"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Compute 3D space velocities from parallax, proper motion ($\\mu_{\\alpha*}, \\mu_\\delta$), and radial velocity, including parallax-inversion bias and Bayesian distance priors."
+    },
+    {
+      "id": "o2",
+      "text": "Calibrate instrumental magnitudes onto standard photometric systems using zero-points, airmass extinction, and color terms."
+    },
+    {
+      "id": "o3",
+      "text": "Contrast circular aperture photometry with Point-Spread Function (PSF) fitting in crowded fields."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Astrometry, Calibration & PSF Photometry",
+      "paragraphs": [
+        "Combining parallax, proper motion, and radial velocity gives 3D Galactic space velocities $(U, V, W)$—using Bayesian distance priors when $\\sigma_\\varpi/\\varpi$ is non-negligible. Crowded fields require **PSF fitting** instead of simple circular aperture photometry."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "v_T = 4.74\\,\\mu(\\text{arcsec/yr})\\,d(\\text{pc})\\text{ km/s}",
+      "display": true,
+      "alt": "Astrometry, Calibration & PSF Photometry",
+      "caption": "Astrometry, Calibration & PSF Photometry"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-1",
+          "prompt": "A star at $d = 100\\text{ pc}$ has proper motion $\\mu = 0.1\\text{ arcsec/yr}$. What is its transverse speed $v_T$ in km/s?",
+          "answer": 47.4,
+          "tolerance": 1.0,
+          "toleranceMode": "absolute",
+          "unit": "km/s",
+          "explanation": "Applying the relation gives 47.4 km/s.",
+          "outcomes": [
+            "o1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Astrometry, Calibration & PSF Photometry",
+          "back": "Key relation: $v_T = 4.74\\,\\mu(\\text{arcsec/yr})\\,d(\\text{pc})\\text{ km/s}$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for Astrometry, Calibration & PSF Photometry: $v_T = 4.74\\,\\mu(\\text{arcsec/yr})\\,d(\\text{pc})\\text{ km/s}$."
+  ]
+}

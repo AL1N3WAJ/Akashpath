@@ -1,0 +1,80 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L4-15",
+  "title": "Magnetostatics, Vector Potential & Biot–Savart/Ampère",
+  "level": 4,
+  "module": "4.4",
+  "estimatedMinutes": 60,
+  "practiceHours": 3.0,
+  "prerequisites": [
+    "L4-02",
+    "L4-14"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Compute magnetic fields via Biot–Savart and Ampère's law for symmetric current distributions."
+    },
+    {
+      "id": "o2",
+      "text": "Define the vector potential $\\mathbf{A}$ and the magnetic dipole expansion."
+    },
+    {
+      "id": "o3",
+      "text": "Compute forces and torques on currents and magnetic dipoles and the magnetic energy."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Magnetostatics, Vector Potential & Biot–Savart",
+      "paragraphs": [
+        "Magnetic fields are divergence-free ($\\nabla\\cdot\\mathbf{B} = 0$), allowing $\\mathbf{B} = \\nabla\\times\\mathbf{A}$. Currents generate $\\mathbf{B}$ via Biot–Savart and Ampère's law $\\nabla\\times\\mathbf{B} = \\mu_0\\mathbf{J}$."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "\\mathbf{B} = \\nabla\\times\\mathbf{A}, \\qquad \\nabla\\times\\mathbf{B} = \\mu_0\\mathbf{J}",
+      "display": true,
+      "alt": "Magnetostatics, Vector Potential & Biot–Savart",
+      "caption": "Magnetostatics, Vector Potential & Biot–Savart"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Derivation Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-1",
+          "prompt": "What is $\\nabla\\cdot\\mathbf{B}$ everywhere in classical electromagnetism?",
+          "answer": 0.0,
+          "tolerance": 0.01,
+          "toleranceMode": "absolute",
+          "unit": "",
+          "explanation": "Answer: 0.0 .",
+          "outcomes": [
+            "o1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Magnetostatics, Vector Potential & Biot–Savart",
+          "back": "Core equation: $\\mathbf{B} = \\nabla\\times\\mathbf{A}, \\qquad \\nabla\\times\\mathbf{B} = \\mu_0\\mathbf{J}$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered Magnetostatics, Vector Potential & Biot–Savart: $\\mathbf{B} = \\nabla\\times\\mathbf{A}, \\qquad \\nabla\\times\\mathbf{B} = \\mu_0\\mathbf{J}$."
+  ]
+}

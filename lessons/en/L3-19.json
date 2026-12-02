@@ -1,0 +1,81 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-19",
+  "title": "Photoionized Nebulae: H II Regions & Strömgren Spheres",
+  "level": 3,
+  "module": "3.4",
+  "estimatedMinutes": 75,
+  "practiceHours": 4.0,
+  "prerequisites": [
+    "L3-04",
+    "L3-18",
+    "L2-30"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Derive the Strömgren radius by balancing photoionization and radiative recombination rates."
+    },
+    {
+      "id": "o2",
+      "text": "Explain forbidden-line cooling (e.g., $[\\text{O III}]$, $[\\text{N II}]$) and why nebulae stay near $10^4\\text{ K}$."
+    },
+    {
+      "id": "o3",
+      "text": "Use emission-line ratios (BPT diagram) to separate star-forming regions from AGN."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "H II Regions & Strömgren Spheres",
+      "paragraphs": [
+        "Hot O/B stars ionize surrounding hydrogen up to the **Strömgren radius** $R_S$, where ionizing photon rate $Q_*$ balances radiative recombinations $\\frac{4}{3}\\pi R_S^3 n_e n_p \\alpha_B$. Forbidden lines like $[\\text{O III}]$ thermostat H II regions near $10^4\\text{ K}$."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "Q_* = \\frac{4}{3}\\pi R_S^3 n^2 \\alpha_B",
+      "display": true,
+      "alt": "H II Regions & Strömgren Spheres",
+      "caption": "H II Regions & Strömgren Spheres"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-1",
+          "prompt": "If gas density $n$ doubles at fixed $Q_*$, by what factor does the Strömgren radius $R_S$ change? ($R_S \\propto n^{-2/3}$)",
+          "answer": 0.63,
+          "tolerance": 0.04,
+          "toleranceMode": "absolute",
+          "unit": "×",
+          "explanation": "Applying the relation gives 0.63 ×.",
+          "outcomes": [
+            "o1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "H II Regions & Strömgren Spheres",
+          "back": "Key relation: $Q_* = \\frac{4}{3}\\pi R_S^3 n^2 \\alpha_B$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for H II Regions & Strömgren Spheres: $Q_* = \\frac{4}{3}\\pi R_S^3 n^2 \\alpha_B$."
+  ]
+}

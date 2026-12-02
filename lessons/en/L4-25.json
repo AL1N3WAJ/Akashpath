@@ -1,0 +1,81 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L4-25",
+  "title": "Wave Mechanics, Operators & 1D Bound States",
+  "level": 4,
+  "module": "4.6",
+  "estimatedMinutes": 70,
+  "practiceHours": 3.5,
+  "prerequisites": [
+    "L2-30",
+    "L4-03",
+    "L4-06b"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Apply the postulates of quantum mechanics, commutators, and the generalized Heisenberg uncertainty principle."
+    },
+    {
+      "id": "o2",
+      "text": "Solve the 1D time-independent Schrödinger equation for infinite/finite wells, the harmonic oscillator (ladder operators), and delta potentials."
+    },
+    {
+      "id": "o3",
+      "text": "Describe free-particle wave packets, probability current, and matching conditions on $\\psi$ and $\\psi'$ at potential discontinuities."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Wave Mechanics & 1D Bound States",
+      "paragraphs": [
+        "States obey $\\hat{H}\\psi = E\\psi$. Ladder operators $\\hat{a}, \\hat{a}^\\dagger$ solve the quantum harmonic oscillator with zero-point energy $E_0 = \\frac{1}{2}\\hbar\\omega$ and evenly spaced levels $E_n = (n + \\frac{1}{2})\\hbar\\omega$."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "E_n = \\left(n + \\frac{1}{2}\\right)\\hbar\\omega",
+      "display": true,
+      "alt": "Wave Mechanics & 1D Bound States",
+      "caption": "Wave Mechanics & 1D Bound States"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Derivation Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-1",
+          "prompt": "What is the ground-state energy $E_0$ of a 1D harmonic oscillator in units of $\\hbar\\omega$?",
+          "answer": 0.5,
+          "tolerance": 0.02,
+          "toleranceMode": "absolute",
+          "unit": "ℏω",
+          "explanation": "Answer: 0.5 ℏω.",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Wave Mechanics & 1D Bound States",
+          "back": "Core equation: $E_n = \\left(n + \\frac{1}{2}\\right)\\hbar\\omega$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered Wave Mechanics & 1D Bound States: $E_n = \\left(n + \\frac{1}{2}\\right)\\hbar\\omega$."
+  ]
+}

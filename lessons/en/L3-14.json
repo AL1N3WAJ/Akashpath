@@ -1,0 +1,81 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-14",
+  "title": "Neutron Stars, Pulsars & Magnetars",
+  "level": 3,
+  "module": "3.3",
+  "estimatedMinutes": 75,
+  "practiceHours": 4.0,
+  "prerequisites": [
+    "L3-12",
+    "L3-13",
+    "L2-29"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Estimate neutron star radius, density, and the Tolman–Oppenheimer–Volkoff (TOV) mass limit qualitatively."
+    },
+    {
+      "id": "o2",
+      "text": "Derive pulsar spin-down luminosity, characteristic age ($P/2\\dot{P}$), and surface dipole magnetic field."
+    },
+    {
+      "id": "o3",
+      "text": "Plot and interpret the $P$–$\\dot{P}$ diagram for normal, millisecond, and magnetar populations."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Neutron Stars, Pulsars & Magnetars",
+      "paragraphs": [
+        "Neutron stars pack $\\sim 1.4\\text{–}2.1\\,M_\\odot$ into $R \\approx 10\\text{–}12\\text{ km}$ supported by neutron degeneracy and nuclear forces (TOV limit). Rotating magnetized neutron stars (**pulsars**) spin down via magnetic dipole radiation, giving characteristic age $\\tau_c = P/(2\\dot{P})$."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "\\tau_c = \\frac{P}{2\\dot{P}}, \\qquad B_s \\propto \\sqrt{P\\dot{P}}",
+      "display": true,
+      "alt": "Neutron Stars, Pulsars & Magnetars",
+      "caption": "Neutron Stars, Pulsars & Magnetars"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-1",
+          "prompt": "A pulsar has $P = 1.0\\text{ s}$ and $\\dot{P} = 10^{-15}\\text{ s/s}$. Estimate $\\tau_c = P/(2\\dot{P})$ in $10^{14}\\text{ s}$.",
+          "answer": 5.0,
+          "tolerance": 0.2,
+          "toleranceMode": "absolute",
+          "unit": "×10¹⁴ s",
+          "explanation": "Applying the relation gives 5.0 ×10¹⁴ s.",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Neutron Stars, Pulsars & Magnetars",
+          "back": "Key relation: $\\tau_c = \\frac{P}{2\\dot{P}}, \\qquad B_s \\propto \\sqrt{P\\dot{P}}$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for Neutron Stars, Pulsars & Magnetars: $\\tau_c = \\frac{P}{2\\dot{P}}, \\qquad B_s \\propto \\sqrt{P\\dot{P}}$."
+  ]
+}

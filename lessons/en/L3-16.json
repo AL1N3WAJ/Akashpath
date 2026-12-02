@@ -1,0 +1,83 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-16",
+  "title": "Continuum Radiation Mechanisms: Bremsstrahlung, Synchrotron & Inverse Compton",
+  "level": 3,
+  "module": "3.3",
+  "estimatedMinutes": 75,
+  "practiceHours": 4.0,
+  "prerequisites": [
+    "L3-01b",
+    "L3-02",
+    "L3-15",
+    "L2-29",
+    "L1-30"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Distinguish thermal bremsstrahlung (free–free), synchrotron, and Compton/inverse-Compton emission qualitatively and via characteristic spectral shapes."
+    },
+    {
+      "id": "o2",
+      "text": "Estimate electron cooling timescales and synchrotron peak frequencies from magnetic field strength and Lorentz factor $\\gamma$."
+    },
+    {
+      "id": "o3",
+      "text": "Identify dominant continuum emission mechanisms across X-ray binaries, supernova remnants, galaxy clusters, and AGN jets."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Continuum Radiation Mechanisms",
+      "paragraphs": [
+        "Free electrons deflected by ions emit **thermal bremsstrahlung** (flat spectrum up to $h\\nu \\sim k_BT$). Relativistic electrons spiraling in magnetic fields emit **synchrotron** power-law spectra. Relativistic electrons upscatter low-energy photons via **inverse Compton** scattering."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "\\nu_{\\text{sync}} \\propto \\gamma^2 B",
+      "display": true,
+      "alt": "Continuum Radiation Mechanisms",
+      "caption": "Continuum Radiation Mechanisms"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-1",
+          "prompt": "If a relativistic electron's Lorentz factor $\\gamma$ doubles in a fixed magnetic field $B$, by what factor does its synchrotron peak frequency increase?",
+          "answer": 4.0,
+          "tolerance": 0.1,
+          "toleranceMode": "absolute",
+          "unit": "×",
+          "explanation": "Applying the relation gives 4.0 ×.",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Continuum Radiation Mechanisms",
+          "back": "Key relation: $\\nu_{\\text{sync}} \\propto \\gamma^2 B$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for Continuum Radiation Mechanisms: $\\nu_{\\text{sync}} \\propto \\gamma^2 B$."
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-20",
+  "title": "Jeans Instability, Molecular Clouds & Star Formation",
+  "level": 3,
+  "module": "3.4",
+  "estimatedMinutes": 75,
+  "practiceHours": 4.0,
+  "prerequisites": [
+    "L2-18",
+    "L3-18",
+    "L4-01"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Derive the Jeans mass and Jeans length from virial/perturbation stability of a gas cloud."
+    },
+    {
+      "id": "o2",
+      "text": "Calculate the free-fall collapse timescale ($t_{\\text{ff}} \\propto 1/\\sqrt{G\\rho}$) and explain cloud fragmentation."
+    },
+    {
+      "id": "o3",
+      "text": "Interpret the Salpeter/Chabrier Initial Mass Function (IMF) and Hayashi/Henyey pre-MS tracks."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Jeans Instability & Star Formation",
+      "paragraphs": [
+        "A gas cloud collapses when self-gravity overcomes thermal pressure: mass exceeds the **Jeans mass** $M_J \\propto T^{3/2}\\rho^{-1/2}$. Collapse proceeds on the **free-fall timescale** $t_{\\text{ff}} = \\sqrt{3\\pi/(32G\\rho)}$."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "t_{\\text{ff}} = \\sqrt{\\frac{3\\pi}{32 G \\rho}}",
+      "display": true,
+      "alt": "Jeans Instability & Star Formation",
+      "caption": "Jeans Instability & Star Formation"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-1",
+          "prompt": "If a molecular cloud's density increases by $100\\times$ at constant $T$, by what factor does $t_{\\text{ff}}$ decrease?",
+          "answer": 10.0,
+          "tolerance": 0.2,
+          "toleranceMode": "absolute",
+          "unit": "×",
+          "explanation": "Applying the relation gives 10.0 ×.",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Jeans Instability & Star Formation",
+          "back": "Key relation: $t_{\\text{ff}} = \\sqrt{\\frac{3\\pi}{32 G \\rho}}$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for Jeans Instability & Star Formation: $t_{\\text{ff}} = \\sqrt{\\frac{3\\pi}{32 G \\rho}}$."
+  ]
+}

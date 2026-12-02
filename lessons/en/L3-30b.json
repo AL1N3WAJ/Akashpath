@@ -1,0 +1,95 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-30b",
+  "title": "Portfolio Project I: End-to-End Public-Data Analysis",
+  "level": 3,
+  "module": "3.6",
+  "estimatedMinutes": 120,
+  "practiceHours": 20.0,
+  "prerequisites": [
+    "L1-32",
+    "L3-26",
+    "L3-27",
+    "L3-28",
+    "L3-29",
+    "L3-30"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Define a testable question and select public data (Gaia, TESS, SDSS, or archival X-ray/radio) with a documented query."
+    },
+    {
+      "id": "o2",
+      "text": "Perform calibration, analysis, and uncertainty estimation in a version-controlled notebook."
+    },
+    {
+      "id": "o3",
+      "text": "Write a 4-page technical report with figures, error budget, and a public repository."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Portfolio Project I: Public-Data Analysis",
+      "paragraphs": [
+        "Synthesize your Level 3 skills in an end-to-end research notebook using public survey data (Gaia DR3, TESS, or SDSS): formulate a testable hypothesis, calibrate data, fit models with $\\chi^2$/MCMC uncertainties, and publish a reproducible 4-page technical report in Git."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "\\chi^2_\\nu \\approx 1",
+      "display": true,
+      "alt": "Portfolio Project I: Public-Data Analysis",
+      "caption": "Portfolio Project I: Public-Data Analysis"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "What are the three essential components of a reproducible public-data astrophysics project?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Documented archive query, uncertainty-propagated analysis notebook, and version-controlled report"
+            },
+            {
+              "id": "b",
+              "text": "None of the above / opposite scaling"
+            },
+            {
+              "id": "c",
+              "text": "Independent of physical parameters"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: Documented archive query, uncertainty-propagated analysis notebook, and version-controlled report.",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Portfolio Project I: Public-Data Analysis",
+          "back": "Key relation: $\\chi^2_\\nu \\approx 1$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for Portfolio Project I: Public-Data Analysis: $\\chi^2_\\nu \\approx 1$."
+  ]
+}

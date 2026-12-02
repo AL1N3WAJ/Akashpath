@@ -1,0 +1,80 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-24",
+  "title": "Dark Matter Halos, NFW Profiles & Galaxy Evolution",
+  "level": 3,
+  "module": "3.5",
+  "estimatedMinutes": 75,
+  "practiceHours": 4.0,
+  "prerequisites": [
+    "L2-26",
+    "L3-23"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Decompose a galaxy rotation curve into bulge, exponential disk, and dark-matter halo (NFW/isothermal)."
+    },
+    {
+      "id": "o2",
+      "text": "Explain dynamical friction and its role in globular cluster inspiral and galaxy mergers."
+    },
+    {
+      "id": "o3",
+      "text": "Trace cosmic star-formation history (Madau plot) and galaxy quenching mechanisms."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Dark Matter Halos & Galaxy Evolution",
+      "paragraphs": [
+        "Cosmological simulations predict **NFW dark-matter halos** $\\rho(r) \\propto r^{-1}(1 + r/r_s)^{-2}$. **Dynamical friction** drags massive satellites inward, while the **Madau plot** shows cosmic star formation peaked near $z \\approx 2$."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "\\rho_{\\text{NFW}}(r) = \\frac{\\rho_0}{(r/r_s)(1 + r/r_s)^2}",
+      "display": true,
+      "alt": "Dark Matter Halos & Galaxy Evolution",
+      "caption": "Dark Matter Halos & Galaxy Evolution"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-1",
+          "prompt": "At what approximate redshift $z$ did the cosmic star-formation rate density peak?",
+          "answer": 2.0,
+          "tolerance": 0.5,
+          "toleranceMode": "absolute",
+          "unit": "",
+          "explanation": "Applying the relation gives 2.0 .",
+          "outcomes": [
+            "o3"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Dark Matter Halos & Galaxy Evolution",
+          "back": "Key relation: $\\rho_{\\text{NFW}}(r) = \\frac{\\rho_0}{(r/r_s)(1 + r/r_s)^2}$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for Dark Matter Halos & Galaxy Evolution: $\\rho_{\\text{NFW}}(r) = \\frac{\\rho_0}{(r/r_s)(1 + r/r_s)^2}$."
+  ]
+}

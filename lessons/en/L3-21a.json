@@ -1,0 +1,91 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-21a",
+  "title": "Phase Space, Effective Potentials & Liouville's Theorem (Primer)",
+  "level": 3,
+  "module": "3.4",
+  "estimatedMinutes": 60,
+  "practiceHours": 3.0,
+  "prerequisites": [
+    "L2-04",
+    "L4-01"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Describe phase space for one-dimensional and orbital motion and sketch trajectories."
+    },
+    {
+      "id": "o2",
+      "text": "Use the effective potential to analyze circular, radial, and nearly circular orbits in a galactic potential."
+    },
+    {
+      "id": "o3",
+      "text": "State Liouville's theorem conceptually and explain why phase-space density is conserved for collisionless systems."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Phase Space & Liouville's Theorem",
+      "paragraphs": [
+        "In 6D phase space $(\\mathbf{x}, \\mathbf{v})$, **Liouville's theorem** states that the phase-space density $f(\\mathbf{x},\\mathbf{v},t)$ is conserved along collisionless trajectories ($df/dt = 0$). **Effective potentials** $\\Phi_{\\text{eff}}(R) = \\Phi(R) + L_z^2/(2R^2)$ reduce planar orbits to 1D radial wells."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "\\Phi_{\\text{eff}}(R) = \\Phi(R) + \\frac{L_z^2}{2R^2}",
+      "display": true,
+      "alt": "Phase Space & Liouville's Theorem",
+      "caption": "Phase Space & Liouville's Theorem"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "What is conserved along trajectories in collisionless phase space according to Liouville's theorem?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Phase-space distribution function f(x,v,t)"
+            },
+            {
+              "id": "b",
+              "text": "None of the above / opposite scaling"
+            },
+            {
+              "id": "c",
+              "text": "Independent of physical parameters"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: Phase-space distribution function f(x,v,t).",
+          "outcomes": [
+            "o3"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Phase Space & Liouville's Theorem",
+          "back": "Key relation: $\\Phi_{\\text{eff}}(R) = \\Phi(R) + \\frac{L_z^2}{2R^2}$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for Phase Space & Liouville's Theorem: $\\Phi_{\\text{eff}}(R) = \\Phi(R) + \\frac{L_z^2}{2R^2}$."
+  ]
+}

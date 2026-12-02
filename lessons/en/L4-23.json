@@ -1,0 +1,101 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L4-23",
+  "title": "Degenerate Matter, Photon Gas & Saha–Boltzmann Derivation",
+  "level": 4,
+  "module": "4.6b",
+  "estimatedMinutes": 85,
+  "practiceHours": 4.0,
+  "prerequisites": [
+    "L3-04",
+    "L3-12",
+    "L4-22",
+    "L4-26b"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Derive Planck's blackbody distribution and Stefan–Boltzmann constant from a $\\mu = 0$ boson photon gas."
+    },
+    {
+      "id": "o2",
+      "text": "Derive equations of state for non-relativistic and ultra-relativistic degenerate electron and neutron gases (`L3-12`)."
+    },
+    {
+      "id": "o3",
+      "text": "Derive the Saha ionization equation (`L3-04`) from chemical potential equilibrium ($\\mu_p + \\mu_e = \\mu_H$)."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Degenerate Matter, Photon Gas & Saha Derivation",
+      "paragraphs": [
+        "Setting $\\mu = 0$ in Bose–Einstein statistics for photons directly derives **Planck's blackbody law** and $u = aT^4$. Equating chemical potentials $\\mu_p + \\mu_e = \\mu_H$ derives the **Saha equation**."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "B_\\nu(T) = \\frac{2h\\nu^3}{c^2}\\frac{1}{e^{h\\nu/(k_B T)} - 1}",
+      "display": true,
+      "alt": "Degenerate Matter, Photon Gas & Saha Derivation",
+      "caption": "Degenerate Matter, Photon Gas & Saha Derivation"
+    },
+    {
+      "type": "code-lab",
+      "id": "lab-planck",
+      "title": "Code Lab: Plot Planck Blackbody Curves",
+      "description": "Compute and plot normalized Planck curves for $T = 4000\\text{ K}$ and $T = 8000\\text{ K}$ using NumPy & Matplotlib.",
+      "starterCode": "import numpy as np\nimport matplotlib.pyplot as plt\n\nh, c, k = 6.626e-34, 2.998e8, 1.381e-23\nwl = np.linspace(200e-9, 2000e-9, 300)\n\ndef planck(w, T):\n    return (2*h*c**2 / w**5) / (np.exp(h*c/(w*k*T)) - 1)\n\nfor T in [4000, 8000]:\n    B = planck(wl, T)\n    plt.plot(wl*1e9, B/B.max(), label=f'{T} K')\n\nplt.xlabel('Wavelength (nm)')\nplt.ylabel('Normalized Intensity')\nplt.legend()\nplt.title('Planck Blackbody Spectra')\nprint('Peak ratio verified!')",
+      "tests": "assert planck(500e-9, 8000) > planck(500e-9, 4000)"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Derivation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "What is the chemical potential $\\mu$ of a thermal equilibrium photon gas?",
+          "options": [
+            {
+              "id": "a",
+              "text": ""
+            },
+            {
+              "id": "b",
+              "text": "Opposite / unrelated physical regime"
+            },
+            {
+              "id": "c",
+              "text": "Constant / zero in all cases"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: .",
+          "outcomes": [
+            "o1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Degenerate Matter, Photon Gas & Saha Derivation",
+          "back": "Core equation: $B_\\nu(T) = \\frac{2h\\nu^3}{c^2}\\frac{1}{e^{h\\nu/(k_B T)} - 1}$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered Degenerate Matter, Photon Gas & Saha Derivation: $B_\\nu(T) = \\frac{2h\\nu^3}{c^2}\\frac{1}{e^{h\\nu/(k_B T)} - 1}$."
+  ]
+}

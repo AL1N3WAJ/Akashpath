@@ -1,0 +1,84 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-15",
+  "title": "Black Holes: Event Horizon, ISCO & Accretion Physics",
+  "level": 3,
+  "module": "3.3",
+  "estimatedMinutes": 75,
+  "practiceHours": 4.0,
+  "prerequisites": [
+    "L2-02",
+    "L2-04",
+    "L3-11",
+    "L3-12",
+    "L3-14",
+    "L1-30"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Compute the Schwarzschild radius ($R_s = 2GM/c^2$) and gravitational redshift outside a non-rotating black hole."
+    },
+    {
+      "id": "o2",
+      "text": "Compare radiative efficiency of accretion ($\\eta \\approx 0.06\\text{–}0.42$) against nuclear fusion ($\\eta \\approx 0.007$)."
+    },
+    {
+      "id": "o3",
+      "text": "Explain Roche-lobe overflow, X-ray binaries, and the Eddington accretion rate."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Black Holes, Event Horizon & Accretion",
+      "paragraphs": [
+        "A non-rotating black hole has **Schwarzschild radius** $R_s = 2GM/c^2$ (~3 km per $M_\\odot$) and innermost stable circular orbit $R_{\\text{ISCO}} = 3R_s$. Accretion releases gravitational energy with radiative efficiency $\\eta \\approx 0.06\\text{–}0.42$, dwarfing nuclear fusion ($\\eta \\approx 0.007$)."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "R_s = \\frac{2GM}{c^2}",
+      "display": true,
+      "alt": "Black Holes, Event Horizon & Accretion",
+      "caption": "Black Holes, Event Horizon & Accretion"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-1",
+          "prompt": "What is the Schwarzschild radius of a $10\\,M_\\odot$ black hole in km? (Use $R_{s,\\odot} \\approx 2.95\\text{ km}$)",
+          "answer": 29.5,
+          "tolerance": 0.8,
+          "toleranceMode": "absolute",
+          "unit": "km",
+          "explanation": "Applying the relation gives 29.5 km.",
+          "outcomes": [
+            "o1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Black Holes, Event Horizon & Accretion",
+          "back": "Key relation: $R_s = \\frac{2GM}{c^2}$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for Black Holes, Event Horizon & Accretion: $R_s = \\frac{2GM}{c^2}$."
+  ]
+}

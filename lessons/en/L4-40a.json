@@ -1,0 +1,91 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L4-40a",
+  "title": "Linear Growth, Nonlinear Structure Formation & Halos",
+  "level": 4,
+  "module": "4.8",
+  "estimatedMinutes": 80,
+  "practiceHours": 4.0,
+  "prerequisites": [
+    "L4-31",
+    "L4-40"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Derive linear growth of matter density perturbations ($\\delta \\propto a$ in matter domination) and the transfer function."
+    },
+    {
+      "id": "o2",
+      "text": "Apply the spherical-collapse model and Press–Schechter theory to obtain the halo mass function."
+    },
+    {
+      "id": "o3",
+      "text": "Describe baryon acoustic oscillations, weak lensing, and the galaxy two-point correlation function as probes of structure."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Linear Growth & Nonlinear Structure Formation",
+      "paragraphs": [
+        "During matter domination, sub-horizon density perturbations grow linearly as $\\delta \\propto a$. Once $\\delta \\sim 1$, **spherical collapse** forms virialized halos described by the **Press–Schechter** mass function, with **BAO** peaks imprinted at ~$150\\text{ Mpc}$."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "\\delta(a) \\propto a \\quad (\\text{matter-dominated})",
+      "display": true,
+      "alt": "Linear Growth & Nonlinear Structure Formation",
+      "caption": "Linear Growth & Nonlinear Structure Formation"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Derivation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "How does linear matter overdensity $\\delta$ grow with scale factor $a$ in a matter-dominated universe?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Linearly (δ ∝ a)"
+            },
+            {
+              "id": "b",
+              "text": "Opposite / unrelated physical regime"
+            },
+            {
+              "id": "c",
+              "text": "Constant / zero in all cases"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: Linearly (δ ∝ a).",
+          "outcomes": [
+            "o1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Linear Growth & Nonlinear Structure Formation",
+          "back": "Core equation: $\\delta(a) \\propto a \\quad (\\text{matter-dominated})$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered Linear Growth & Nonlinear Structure Formation: $\\delta(a) \\propto a \\quad (\\text{matter-dominated})$."
+  ]
+}

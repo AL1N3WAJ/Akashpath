@@ -1,0 +1,90 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L4-26b",
+  "title": "Hydrogen Atom, Angular-Momentum Addition & Identical Particles",
+  "level": 4,
+  "module": "4.6",
+  "estimatedMinutes": 70,
+  "practiceHours": 3.5,
+  "prerequisites": [
+    "L4-26"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Solve the radial Schrödinger equation for the Coulomb potential to obtain hydrogen energy levels and orbitals."
+    },
+    {
+      "id": "o2",
+      "text": "Add orbital and spin angular momenta using Clebsch–Gordan rules."
+    },
+    {
+      "id": "o3",
+      "text": "Construct symmetric/antisymmetric multi-particle states and state the spin–statistics theorem."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Hydrogen Atom, Addition of AM & Identical Particles",
+      "paragraphs": [
+        "Solving the radial Coulomb equation recovers $E_n = -13.6\\text{ eV}/n^2$. Adding $\\mathbf{J} = \\mathbf{L} + \\mathbf{S}$ spans $|l-s| \\le j \\le l+s$. Bosons have symmetric wavefunctions; fermions have antisymmetric wavefunctions."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "\\mathbf{J} = \\mathbf{L} + \\mathbf{S}, \\qquad |l-s| \\le j \\le l+s",
+      "display": true,
+      "alt": "Hydrogen Atom, Addition of AM & Identical Particles",
+      "caption": "Hydrogen Atom, Addition of AM & Identical Particles"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Derivation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "Adding $l=1$ and $s=1/2$, what are the possible total angular momentum quantum numbers $j$?",
+          "options": [
+            {
+              "id": "a",
+              "text": "j = 1/2 and j = 3/2"
+            },
+            {
+              "id": "b",
+              "text": "Opposite / unrelated physical regime"
+            },
+            {
+              "id": "c",
+              "text": "Constant / zero in all cases"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: j = 1/2 and j = 3/2.",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Hydrogen Atom, Addition of AM & Identical Particles",
+          "back": "Core equation: $\\mathbf{J} = \\mathbf{L} + \\mathbf{S}, \\qquad |l-s| \\le j \\le l+s$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered Hydrogen Atom, Addition of AM & Identical Particles: $\\mathbf{J} = \\mathbf{L} + \\mathbf{S}, \\qquad |l-s| \\le j \\le l+s$."
+  ]
+}

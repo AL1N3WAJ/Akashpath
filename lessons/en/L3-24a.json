@@ -1,0 +1,94 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-24a",
+  "title": "Stellar Populations, SED Modeling & Chemical Evolution",
+  "level": 3,
+  "module": "3.5",
+  "estimatedMinutes": 70,
+  "practiceHours": 3.5,
+  "prerequisites": [
+    "L2-17",
+    "L3-10",
+    "L3-18",
+    "L3-20",
+    "L3-24"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Build a simple stellar population (SSP) spectrum from isochrones, IMF, and spectral libraries and interpret mass-to-light ratios."
+    },
+    {
+      "id": "o2",
+      "text": "Estimate star-formation rates and stellar masses from UV, H$\\alpha$, IR, and SED fitting."
+    },
+    {
+      "id": "o3",
+      "text": "Apply closed-box and leaky-box chemical-evolution models to explain metallicity gradients and the age–metallicity relation."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Stellar Populations & Chemical Evolution",
+      "paragraphs": [
+        "Simple Stellar Populations (SSPs) combine isochrones, an IMF, and stellar spectra to model galaxy SEDs and mass-to-light ratios. UV and H$\\alpha$ trace young massive stars (recent SFR), while near-IR traces total stellar mass."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "L_{\\text{gal}}(\\lambda) = \\int \\text{SSP}(\\lambda, t, Z)\\,\\text{SFR}(t_{\\text{form}})\\,dt",
+      "display": true,
+      "alt": "Stellar Populations & Chemical Evolution",
+      "caption": "Stellar Populations & Chemical Evolution"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "Which wavelength band best traces total accumulated stellar mass rather than instantaneous star formation?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Near-infrared (e.g. K-band / 3.6 μm)"
+            },
+            {
+              "id": "b",
+              "text": "None of the above / opposite scaling"
+            },
+            {
+              "id": "c",
+              "text": "Independent of physical parameters"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: Near-infrared (e.g. K-band / 3.6 μm).",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Stellar Populations & Chemical Evolution",
+          "back": "Key relation: $L_{\\text{gal}}(\\lambda) = \\int \\text{SSP}(\\lambda, t, Z)\\,\\text{SFR}(t_{\\text{form}})\\,dt$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for Stellar Populations & Chemical Evolution: $L_{\\text{gal}}(\\lambda) = \\int \\text{SSP}(\\lambda, t, Z)\\,\\text{SFR}(t_{\\text{form}})\\,dt$."
+  ]
+}

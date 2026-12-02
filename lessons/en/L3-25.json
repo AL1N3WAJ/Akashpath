@@ -1,0 +1,93 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-25",
+  "title": "Active Galactic Nuclei, Quasars & Superluminal Motion",
+  "level": 3,
+  "module": "3.5",
+  "estimatedMinutes": 75,
+  "practiceHours": 4.0,
+  "prerequisites": [
+    "L3-15",
+    "L3-16",
+    "L3-24",
+    "L1-30"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Classify Seyferts, quasars, blazars, and radio galaxies within the AGN unification model."
+    },
+    {
+      "id": "o2",
+      "text": "Derive apparent superluminal motion from a relativistic jet aimed near the line of sight."
+    },
+    {
+      "id": "o3",
+      "text": "Connect supermassive black hole growth to the $M_{\\text{BH}}\\text{–}\\sigma$ relation and AGN feedback."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "AGN, Quasars & Superluminal Motion",
+      "paragraphs": [
+        "Orientation unifies Seyfert 1/2, quasars, and blazars around a dusty torus and relativistic jet. A jet blob moving at $\\beta = v/c$ at angle $\\theta$ to our line of sight shows apparent transverse speed $\\beta_{\\text{app}} = \\frac{\\beta\\sin\\theta}{1 - \\beta\\cos\\theta}$, exceeding $c$ when $\\beta$ is near 1!"
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "\\beta_{\\text{app}} = \\frac{\\beta\\sin\\theta}{1 - \\beta\\cos\\theta}",
+      "display": true,
+      "alt": "AGN, Quasars & Superluminal Motion",
+      "caption": "AGN, Quasars & Superluminal Motion"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "Can apparent superluminal motion ($\\beta_{\\text{app}} > 1$) occur without violating Special Relativity?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Yes — it is a light-travel-time projection effect for jets aimed near the line of sight"
+            },
+            {
+              "id": "b",
+              "text": "None of the above / opposite scaling"
+            },
+            {
+              "id": "c",
+              "text": "Independent of physical parameters"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: Yes — it is a light-travel-time projection effect for jets aimed near the line of sight.",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "AGN, Quasars & Superluminal Motion",
+          "back": "Key relation: $\\beta_{\\text{app}} = \\frac{\\beta\\sin\\theta}{1 - \\beta\\cos\\theta}$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for AGN, Quasars & Superluminal Motion: $\\beta_{\\text{app}} = \\frac{\\beta\\sin\\theta}{1 - \\beta\\cos\\theta}$."
+  ]
+}

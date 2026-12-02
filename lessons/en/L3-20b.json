@@ -1,0 +1,93 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-20b",
+  "title": "Exoplanet Interiors & Atmospheres: Radiative–Convective Structure",
+  "level": 3,
+  "module": "3.4",
+  "estimatedMinutes": 70,
+  "practiceHours": 3.5,
+  "prerequisites": [
+    "L2-23",
+    "L3-02",
+    "L3-05a",
+    "L3-12"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Use equations of state to build mass–radius relations for rocky, water-rich, and gaseous planets."
+    },
+    {
+      "id": "o2",
+      "text": "Construct a radiative–convective temperature–pressure profile including the greenhouse effect."
+    },
+    {
+      "id": "o3",
+      "text": "Interpret transmission and emission spectra (molecular features, clouds, C/O ratio) with retrieval basics."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Exoplanet Interiors & Atmospheres",
+      "paragraphs": [
+        "Equations of state map planet mass–radius curves for silicate/iron, water, and H/He compositions. Radiative–convective models link atmospheric T–P profiles to emission/transmission spectra."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "P(z) = P_0 e^{-z/H}",
+      "display": true,
+      "alt": "Exoplanet Interiors & Atmospheres",
+      "caption": "Exoplanet Interiors & Atmospheres"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "Which atmospheric layer has a temperature gradient set by convective instability rather than radiative equilibrium?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Deep convective troposphere"
+            },
+            {
+              "id": "b",
+              "text": "None of the above / opposite scaling"
+            },
+            {
+              "id": "c",
+              "text": "Independent of physical parameters"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: Deep convective troposphere.",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Exoplanet Interiors & Atmospheres",
+          "back": "Key relation: $P(z) = P_0 e^{-z/H}$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for Exoplanet Interiors & Atmospheres: $P(z) = P_0 e^{-z/H}$."
+  ]
+}

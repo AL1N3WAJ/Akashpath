@@ -1,0 +1,90 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-12a",
+  "title": "White-Dwarf Cooling, Crystallization & Cooling Ages",
+  "level": 3,
+  "module": "3.2",
+  "estimatedMinutes": 40,
+  "practiceHours": 2.0,
+  "prerequisites": [
+    "L3-12"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Model white-dwarf cooling tracks using Mestel cooling theory ($L \\propto t^{-7/5}$)."
+    },
+    {
+      "id": "o2",
+      "text": "Explain core crystallization and its effect on cooling."
+    },
+    {
+      "id": "o3",
+      "text": "Use the white-dwarf luminosity-function cutoff to estimate the age of the Galactic disk or a globular cluster."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "White-Dwarf Cooling & Crystallization",
+      "paragraphs": [
+        "White dwarfs have no fusion and simply radiate stored thermal ion energy. **Mestel cooling theory** gives $L \\propto t^{-7/5}$. The faintest cutoff in a cluster's white-dwarf luminosity function measures the cluster's age."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "L_{\\text{WD}} \\propto t^{-7/5}",
+      "display": true,
+      "alt": "White-Dwarf Cooling & Crystallization",
+      "caption": "White-Dwarf Cooling & Crystallization"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "What causes a temporary delay in white-dwarf cooling at low temperatures?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Latent heat released by core crystallization"
+            },
+            {
+              "id": "b",
+              "text": "None of the above / opposite scaling"
+            },
+            {
+              "id": "c",
+              "text": "Independent of physical parameters"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: Latent heat released by core crystallization.",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "White-Dwarf Cooling & Crystallization",
+          "back": "Key relation: $L_{\\text{WD}} \\propto t^{-7/5}$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for White-Dwarf Cooling & Crystallization: $L_{\\text{WD}} \\propto t^{-7/5}$."
+  ]
+}

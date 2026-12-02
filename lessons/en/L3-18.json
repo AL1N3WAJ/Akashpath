@@ -1,0 +1,80 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-18",
+  "title": "Phases of the ISM, Dust Extinction & Reddening",
+  "level": 3,
+  "module": "3.4",
+  "estimatedMinutes": 70,
+  "practiceHours": 3.5,
+  "prerequisites": [
+    "L2-10",
+    "L3-02"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Compare temperatures, densities, and filling factors of CNM, WNM, WIM, HIM, and molecular clouds."
+    },
+    {
+      "id": "o2",
+      "text": "Quantify interstellar extinction ($A_V$), color excess $E(B - V)$, and the $R_V = 3.1$ extinction law."
+    },
+    {
+      "id": "o3",
+      "text": "Explain dust thermal emission, grain alignment, and starlight polarization."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "Phases of the ISM & Dust Extinction",
+      "paragraphs": [
+        "The ISM spans cold molecular clouds (~10 K) to million-kelvin supernova-heated HIM. Interstellar dust dims starlight ($A_V$) and reddens colors ($E(B-V) = A_B - A_V$) with Milky Way average $R_V = A_V / E(B-V) \\approx 3.1$."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "R_V = \\frac{A_V}{E(B-V)} \\approx 3.1",
+      "display": true,
+      "alt": "Phases of the ISM & Dust Extinction",
+      "caption": "Phases of the ISM & Dust Extinction"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "numeric",
+          "id": "q-1",
+          "prompt": "If a star suffers color excess $E(B-V) = 0.50\\text{ mag}$ with $R_V = 3.1$, what is its visual extinction $A_V$ in magnitudes?",
+          "answer": 1.55,
+          "tolerance": 0.05,
+          "toleranceMode": "absolute",
+          "unit": "mag",
+          "explanation": "Applying the relation gives 1.55 mag.",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "Phases of the ISM & Dust Extinction",
+          "back": "Key relation: $R_V = \\frac{A_V}{E(B-V)} \\approx 3.1$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for Phases of the ISM & Dust Extinction: $R_V = \\frac{A_V}{E(B-V)} \\approx 3.1$."
+  ]
+}

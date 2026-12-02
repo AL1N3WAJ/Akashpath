@@ -1,0 +1,93 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L3-26",
+  "title": "Astronomical Data Formats (FITS) & WCS Coordinates",
+  "level": 3,
+  "module": "3.6",
+  "estimatedMinutes": 70,
+  "practiceHours": 3.5,
+  "prerequisites": [
+    "L1-03",
+    "L1-29",
+    "L1-32",
+    "L2-13"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Inspect FITS headers, image extensions, and binary tables programmatically."
+    },
+    {
+      "id": "o2",
+      "text": "Convert between pixel $(x, y)$ coordinates and sky $(\\text{RA}, \\text{Dec})$ using World Coordinate System (WCS) keywords."
+    },
+    {
+      "id": "o3",
+      "text": "Query public astronomical archives (Gaia, SIMBAD, VizieR) via cone searches."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "core",
+      "heading": "FITS Data Formats & WCS Coordinates",
+      "paragraphs": [
+        "**FITS** (Flexible Image Transport System) stores astronomical images and tables with ASCII keyword headers. **WCS** (World Coordinate System) keywords (`CRVAL`, `CRPIX`, `CDELT`/`CD`) map pixel $(x,y)$ to sky $(\\text{RA}, \\text{Dec})$."
+      ]
+    },
+    {
+      "type": "equation",
+      "id": "eq-main",
+      "tex": "(\\alpha, \\delta) \\leftrightarrow (x, y)",
+      "display": true,
+      "alt": "FITS Data Formats & WCS Coordinates",
+      "caption": "FITS Data Formats & WCS Coordinates"
+    },
+    {
+      "type": "quiz",
+      "id": "quiz",
+      "title": "Concept & Calculation Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-1",
+          "prompt": "Which FITS header keyword family maps pixel coordinates to sky coordinates?",
+          "options": [
+            {
+              "id": "a",
+              "text": "WCS (World Coordinate System)"
+            },
+            {
+              "id": "b",
+              "text": "None of the above / opposite scaling"
+            },
+            {
+              "id": "c",
+              "text": "Independent of physical parameters"
+            }
+          ],
+          "correct": "a",
+          "explanation": "Correct: WCS (World Coordinate System).",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc",
+      "cards": [
+        {
+          "id": "key",
+          "front": "FITS Data Formats & WCS Coordinates",
+          "back": "Key relation: $(\\alpha, \\delta) \\leftrightarrow (x, y)$"
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Mastered core relation for FITS Data Formats & WCS Coordinates: $(\\alpha, \\delta) \\leftrightarrow (x, y)$."
+  ]
+}
