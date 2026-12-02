@@ -1,0 +1,84 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L1-11",
+  "title": "Gas Giants, Ice Giants & Ring Systems",
+  "level": 1,
+  "module": "1.3",
+  "estimatedMinutes": 35,
+  "practiceHours": 0.5,
+  "prerequisites": [
+    "L1-09"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Contrast the internal compositions of Jupiter/Saturn with Uranus/Neptune."
+    },
+    {
+      "id": "o2",
+      "text": "Explain how planetary rings form and stay inside the Roche limit."
+    },
+    {
+      "id": "o3",
+      "text": "Identify key giant-planet moons (Io, Europa, Titan, Enceladus) and their energy sources."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "giants",
+      "heading": "Gas Giants, Ice Giants & Ring Systems",
+      "paragraphs": [
+        "Jupiter and Saturn are **gas giants** dominated by hydrogen and helium (with deep metallic hydrogen layers). Uranus and Neptune are **ice giants** richer in water, ammonia, and methane ices.",
+        "Planetary rings sit inside the **Roche limit**, where tidal forces prevent debris from coalescing into a moon. Meanwhile, moons like **Io** (volcanism) and **Europa/Enceladus** (subsurface oceans) are heated by **tidal flexing**."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "quiz-1-11",
+      "title": "Giants & Rings Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-roche",
+          "prompt": "Why do Saturn's rings remain a disk of particles instead of forming a single large moon?",
+          "options": [
+            {
+              "id": "a",
+              "text": "They lie inside Saturn's Roche limit, where tidal forces tear apart self-gravitating bodies."
+            },
+            {
+              "id": "b",
+              "text": "Saturn's magnetic field repels ice."
+            },
+            {
+              "id": "c",
+              "text": "Sunlight vaporizes any large moon."
+            }
+          ],
+          "correct": "a",
+          "explanation": "Within the Roche limit, Saturn's differential gravity exceeds a moon's own self-gravity.",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc-1-11",
+      "cards": [
+        {
+          "id": "io-heat",
+          "front": "What powers Io's extreme volcanism?",
+          "back": "Tidal heating from its eccentric orbit in orbital resonance with Europa and Ganymede."
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Gas giants are H/He-dominated; ice giants are richer in volatile ices.",
+    "Rings persist inside the Roche limit; tidal heating powers ocean worlds."
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L1-12",
+  "title": "Small Bodies: Asteroids, Comets, Kuiper Belt & Oort Cloud",
+  "level": 1,
+  "module": "1.3",
+  "estimatedMinutes": 30,
+  "practiceHours": 0.5,
+  "prerequisites": [
+    "L1-09"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Distinguish asteroids, Kuiper Belt objects, and Oort Cloud comets by orbit and composition."
+    },
+    {
+      "id": "o2",
+      "text": "Explain why comets form separate dust and ion tails pointing away from the Sun."
+    },
+    {
+      "id": "o3",
+      "text": "Relate meteoroid streams from comets to annual meteor showers."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "small-bodies",
+      "heading": "Asteroids, Comets, Kuiper Belt & Oort Cloud",
+      "paragraphs": [
+        "**Asteroids** are rocky/metallic leftovers mostly between Mars and Jupiter. **Comets** are icy bodies from the **Kuiper Belt** (short-period) or the spherical **Oort Cloud** (long-period).",
+        "Near the Sun, comet ices sublimate to form a coma and **two tails**: a straight **ion tail** pushed directly away from the Sun by the solar wind, and a curved **dust tail** pushed by radiation pressure. Debris along comet orbits causes annual **meteor showers**."
+      ]
+    },
+    {
+      "type": "quiz",
+      "id": "quiz-1-12",
+      "title": "Small Bodies Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-tail",
+          "prompt": "Which direction does a comet's ion tail always point?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Directly away from the Sun"
+            },
+            {
+              "id": "b",
+              "text": "Directly behind the comet's direction of motion"
+            },
+            {
+              "id": "c",
+              "text": "Toward Jupiter"
+            }
+          ],
+          "correct": "a",
+          "explanation": "The solar wind streams radially outward from the Sun, sweeping ionized gas straight away from the Sun.",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc-1-12",
+      "cards": [
+        {
+          "id": "shower",
+          "front": "What causes annual meteor showers like the Perseids?",
+          "back": "Earth passing through dust streams left behind by comets."
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Comets develop separate dust and ion tails pointing away from the Sun.",
+    "Meteor showers occur when Earth crosses a comet's debris trail."
+  ]
+}

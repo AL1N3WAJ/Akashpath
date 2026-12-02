@@ -1,0 +1,96 @@
+{
+  "$schema": "../../lesson.schema.json",
+  "schemaVersion": 1,
+  "id": "L1-09",
+  "title": "Architecture of the Solar System & Planetary Motion",
+  "level": 1,
+  "module": "1.3",
+  "estimatedMinutes": 30,
+  "practiceHours": 0.5,
+  "prerequisites": [
+    "L1-04"
+  ],
+  "outcomes": [
+    {
+      "id": "o1",
+      "text": "Contrast the inner terrestrial planets with the outer gas and ice giants."
+    },
+    {
+      "id": "o2",
+      "text": "Explain apparent retrograde motion of superior planets geometrically."
+    },
+    {
+      "id": "o3",
+      "text": "Distinguish inferior vs. superior planetary configurations (elongation, opposition, conjunction)."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "id": "arch",
+      "heading": "Solar System Architecture & Retrograde Motion",
+      "paragraphs": [
+        "The eight planets orbit the Sun in nearly the same plane in the same direction: four compact rocky **terrestrial planets** (Mercury–Mars), two **gas giants** (Jupiter, Saturn), and two **ice giants** (Uranus, Neptune).",
+        "When Earth overtakes an outer (**superior**) planet like Mars, Mars appears to loop backward (**apparent retrograde motion**) against the background stars—a natural geometric consequence of the heliocentric model."
+      ]
+    },
+    {
+      "type": "simulation",
+      "id": "orrery",
+      "kind": "simulation",
+      "src": "sims/orrery/index.html",
+      "title": "Solar System Orrery",
+      "description": "Observe planetary periods, eccentricities, and configurations in a live top-down Solar System.",
+      "tasks": [
+        "Switch between Compressed and True AU scale to see how vast the outer Solar System is."
+      ],
+      "aspectRatio": 1.25
+    },
+    {
+      "type": "quiz",
+      "id": "quiz-1-09",
+      "title": "Planetary Motion Check",
+      "questions": [
+        {
+          "type": "mcq",
+          "id": "q-retro",
+          "prompt": "What causes the apparent retrograde motion of Mars?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Earth overtakes Mars on an inner, faster orbit."
+            },
+            {
+              "id": "b",
+              "text": "Mars physically reverses its orbital direction."
+            },
+            {
+              "id": "c",
+              "text": "Earth's axial tilt flips every two years."
+            }
+          ],
+          "correct": "a",
+          "explanation": "Inner planets orbit faster; as Earth passes Mars, our line of sight temporarily sweeps backward.",
+          "outcomes": [
+            "o2"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "flashcards",
+      "id": "fc-1-09",
+      "cards": [
+        {
+          "id": "opp",
+          "front": "What is opposition for a superior planet?",
+          "back": "When the planet lies directly opposite the Sun in Earth's sky (closest and brightest)."
+        }
+      ]
+    }
+  ],
+  "keyTakeaways": [
+    "Terrestrial planets sit inside the asteroid belt; gas and ice giants orbit beyond.",
+    "Apparent retrograde motion arises naturally when Earth overtakes outer planets."
+  ]
+}
