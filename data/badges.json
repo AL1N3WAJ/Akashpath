@@ -1,0 +1,98 @@
+[
+  {
+    "id": "first-light",
+    "title": "First Light",
+    "titleBn": "প্রথম আলো",
+    "icon": "✦",
+    "description": "Complete your very first lesson on Akashpath.",
+    "criteria": { "type": "lessons_completed", "count": 1 }
+  },
+  {
+    "id": "sky-watcher",
+    "title": "Sky Watcher",
+    "titleBn": "আকাশ পর্যবেক্ষক",
+    "icon": "☽",
+    "description": "Complete 5 lessons in the pathway.",
+    "criteria": { "type": "lessons_completed", "count": 5 }
+  },
+  {
+    "id": "foundations-graduate",
+    "title": "Foundations Graduate",
+    "titleBn": "ভিত্তি স্নাতক",
+    "icon": "★",
+    "description": "Complete all 34 lessons in Level 1 (Foundations).",
+    "criteria": { "type": "level_complete", "level": 1 }
+  },
+  {
+    "id": "intermediate-scholar",
+    "title": "Intermediate Scholar",
+    "titleBn": "মধ্যবর্তী গবেষক",
+    "icon": "☉",
+    "description": "Complete all 30 lessons in Level 2 (Intermediate).",
+    "criteria": { "type": "level_complete", "level": 2 }
+  },
+  {
+    "id": "advanced-astrophysicist",
+    "title": "Advanced Astrophysicist",
+    "titleBn": "উচ্চতর জ্যোতির্পদার্থবিজ্ঞানী",
+    "icon": "✺",
+    "description": "Complete all 43 lessons in Level 3 (Advanced).",
+    "criteria": { "type": "level_complete", "level": 3 }
+  },
+  {
+    "id": "masters-ready",
+    "title": "Master's Ready",
+    "titleBn": "মাস্টার্স প্রস্তুত",
+    "icon": "◈",
+    "description": "Complete all 63 lessons in Level 4 (Masters-prep).",
+    "criteria": { "type": "level_complete", "level": 4 }
+  },
+  {
+    "id": "quiz-ace",
+    "title": "Precision Calculator",
+    "titleBn": "নির্ভুল গণনাকারী",
+    "icon": "✓",
+    "description": "Earn a 100% score on any lesson quiz.",
+    "criteria": { "type": "perfect_quiz", "count": 1 }
+  },
+  {
+    "id": "sim-explorer",
+    "title": "Lab Explorer",
+    "titleBn": "ল্যাব অভিযাত্রী",
+    "icon": "◎",
+    "description": "Complete an interactive simulation challenge.",
+    "criteria": { "type": "sims_completed", "count": 1 }
+  },
+  {
+    "id": "streak-3",
+    "title": "3-Day Orbit",
+    "titleBn": "৩-দিনের কক্ষপথ",
+    "icon": "☄",
+    "description": "Maintain a 3-day learning streak.",
+    "criteria": { "type": "streak_longest", "days": 3 }
+  },
+  {
+    "id": "streak-7",
+    "title": "7-Day Sidereal Week",
+    "titleBn": "৭-দিনের নাক্ষত্র সপ্তাহ",
+    "icon": "❂",
+    "description": "Maintain a 7-day learning streak.",
+    "criteria": { "type": "streak_longest", "days": 7 }
+  },
+  {
+    "id": "streak-30",
+    "title": "Synodic Month Master",
+    "titleBn": "চান্দ্রমাস সাধক",
+    "icon": "◐",
+    "description": "Maintain a 30-day learning streak.",
+    "criteria": { "type": "streak_longest", "days": 30 }
+  },
+  {
+    "id": "xp-1000",
+    "title": "1,000 XP Luminosity",
+    "titleBn": "১,০০০ XP দীপ্তি",
+    "icon": "✧",
+    "description": "Accumulate 1,000 XP across lessons, quizzes, and simulations.",
+    "criteria": { "type": "xp_total", "xp": 1000 }
+  }
+]

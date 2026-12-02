@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design system · Astronomy Pathway</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="css/design-system.css">
+  <!-- Apply a saved theme before first paint (avoids a flash). Moves to js/core/theme.js later. -->
+  <script>
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <style>
+    /* Demo-page-only helpers. Real pages use the design system as is. */
+    .swatches { display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); }
+    .swatch { display: flex; align-items: center; gap: var(--space-2); font-size: var(--fs-sm); }
+    .swatch i { flex: none; inline-size: 1.75rem; block-size: 1.75rem; border-radius: var(--radius-sm); border: 1px solid var(--color-border-strong); }
+    .space-bar { block-size: 0.75rem; background: var(--color-accent); border-radius: var(--radius-sm); }
+    section { padding-block: var(--space-6); border-block-end: 1px solid var(--color-border); }
+    header.top { padding-block: var(--space-5); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="top container cluster" style="justify-content: space-between">
+    <div>
+      <h1>Design system</h1>
+      <p class="text-muted">Deep-space navy, warm amber. Follows your OS theme unless you override it.</p>
+    </div>
+    <button class="btn btn--secondary" id="theme-toggle" type="button">Theme: auto</button>
+  </header>
+
+  <main id="main" class="container">
+
+    <!-- COLOUR -->
+    <section class="stack" aria-labelledby="h-color">
+      <h2 id="h-color">Colour tokens</h2>
+      <div class="swatches">
+        <div class="swatch"><i style="background:var(--color-bg)"></i>bg</div>
+        <div class="swatch"><i style="background:var(--color-surface)"></i>surface</div>
+        <div class="swatch"><i style="background:var(--color-surface-2)"></i>surface-2</div>
+        <div class="swatch"><i style="background:var(--color-border)"></i>border</div>
+        <div class="swatch"><i style="background:var(--color-border-strong)"></i>border-strong</div>
+        <div class="swatch"><i style="background:var(--color-text)"></i>text</div>
+        <div class="swatch"><i style="background:var(--color-text-muted)"></i>text-muted</div>
+        <div class="swatch"><i style="background:var(--color-accent)"></i>accent</div>
+        <div class="swatch"><i style="background:var(--color-focus)"></i>focus</div>
+        <div class="swatch"><i style="background:var(--hue-info)"></i>hue-info</div>
+        <div class="swatch"><i style="background:var(--hue-success)"></i>hue-success</div>
+        <div class="swatch"><i style="background:var(--hue-violet)"></i>hue-violet</div>
+        <div class="swatch"><i style="background:var(--hue-warn)"></i>hue-warn</div>
+        <div class="swatch"><i style="background:var(--hue-danger)"></i>hue-danger</div>
+      </div>
+    </section>
+
+    <!-- TYPE + SPACING -->
+    <section class="stack" aria-labelledby="h-type">
+      <h2 id="h-type">Type scale &amp; spacing</h2>
+      <p class="fs-2xl" style="font-family:var(--font-display)">2xl · Why do we see Moon phases?</p>
+      <p class="fs-xl"  style="font-family:var(--font-display)">xl · The eight-phase cycle</p>
+      <p class="fs-lg"  style="font-family:var(--font-display)">lg · Elongation and the lit fraction</p>
+      <p class="fs-md">md · Lead paragraph text sits here.</p>
+      <p class="fs-base measure">base · Body text. Half of the Moon is always lit by the Sun; we see more or less of that half as the Moon orbits Earth. Inline <code>code</code> and <kbd>Tab</kbd> look like this, and <a href="#main">links</a> keep their underline.</p>
+      <p class="fs-sm text-muted">sm · Captions, metadata and labels.</p>
+      <div class="stack" style="--stack: var(--space-1)">
+        <div class="cluster"><span class="fs-sm" style="inline-size:6rem">space-1</span><div class="space-bar" style="inline-size:var(--space-1)"></div></div>
+        <div class="cluster"><span class="fs-sm" style="inline-size:6rem">space-2</span><div class="space-bar" style="inline-size:var(--space-2)"></div></div>
+        <div class="cluster"><span class="fs-sm" style="inline-size:6rem">space-3</span><div class="space-bar" style="inline-size:var(--space-3)"></div></div>
+        <div class="cluster"><span class="fs-sm" style="inline-size:6rem">space-4</span><div class="space-bar" style="inline-size:var(--space-4)"></div></div>
+        <div class="cluster"><span class="fs-sm" style="inline-size:6rem">space-5</span><div class="space-bar" style="inline-size:var(--space-5)"></div></div>
+        <div class="cluster"><span class="fs-sm" style="inline-size:6rem">space-6</span><div class="space-bar" style="inline-size:var(--space-6)"></div></div>
+        <div class="cluster"><span class="fs-sm" style="inline-size:6rem">space-7</span><div class="space-bar" style="inline-size:var(--space-7)"></div></div>
+        <div class="cluster"><span class="fs-sm" style="inline-size:6rem">space-8</span><div class="space-bar" style="inline-size:var(--space-8)"></div></div>
+      </div>
+    </section>
+
+    <!-- BUTTONS -->
+    <section class="stack" aria-labelledby="h-btn">
+      <h2 id="h-btn">Buttons</h2>
+      <div class="cluster">
+        <button class="btn btn--primary" type="button">Start lesson</button>
+        <button class="btn btn--secondary" type="button">Review</button>
+        <button class="btn btn--ghost" type="button">Skip</button>
+        <a class="btn btn--primary" href="#main">Link styled as button</a>
+      </div>
+      <div class="cluster">
+        <button class="btn btn--primary btn--sm" type="button">Small</button>
+        <button class="btn btn--secondary btn--sm" type="button">Small</button>
+        <button class="btn btn--primary" type="button" disabled>Disabled</button>
+        <button class="btn btn--secondary" type="button" aria-disabled="true">Locked</button>
+      </div>
+    </section>
+
+    <!-- BADGES, CARDS, PROGRESS -->
+    <section class="stack" aria-labelledby="h-card">
+      <h2 id="h-card">Cards, badges &amp; progress</h2>
+      <div class="grid">
+        <article class="card card--interactive">
+          <div class="cluster"><span class="badge">Level 1</span><span class="badge">30 min</span></div>
+          <h3 class="card__title"><a class="card__link" href="#main">Phases of the Moon</a></h3>
+          <p class="card__meta">Module 1.2 · Earth, Moon &amp; Eclipses</p>
+          <div class="card__footer progress-field">
+            <label for="p-card1">Progress</label>
+            <progress id="p-card1" class="progress" value="62" max="100">62%</progress>
+            <span class="progress-field__value">62%</span>
+          </div>
+        </article>
+        <article class="card card--interactive">
+          <div class="cluster"><span class="badge">Level 1</span><span class="badge">30 min</span></div>
+          <h3 class="card__title"><a class="card__link" href="#main">Solar &amp; Lunar Eclipses</a></h3>
+          <p class="card__meta">Module 1.2 · Earth, Moon &amp; Eclipses</p>
+          <div class="card__footer progress-field">
+            <label for="p-card2">Progress</label>
+            <progress id="p-card2" class="progress" value="0" max="100">0%</progress>
+            <span class="progress-field__value">0%</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3 class="card__title">Static card</h3>
+          <p>No link, no hover. Use for grouped information.</p>
+          <div class="cluster"><button class="btn btn--secondary btn--sm" type="button">Action</button></div>
+        </article>
+      </div>
+      <div class="stack measure">
+        <div class="progress-field"><label for="p1">Level 1 complete</label><progress id="p1" class="progress" value="100" max="100">100%</progress><span class="progress-field__value">100%</span></div>
+        <div class="progress-field"><label for="p2">Level 2</label><progress id="p2" class="progress" value="35" max="100">35%</progress><span class="progress-field__value">35%</span></div>
+      </div>
+    </section>
+
+    <!-- CALLOUTS -->
+    <section class="stack" aria-labelledby="h-callout">
+      <h2 id="h-callout">Callouts</h2>
+      <aside class="callout" data-variant="note"><strong class="callout__label">Note</strong><p>The Moon spins once per orbit, so one hemisphere always faces Earth.</p></aside>
+      <aside class="callout" data-variant="tip"><strong class="callout__label">Tip</strong><p>Think of the Moon as a ball lit from one side, viewed from a moving camera.</p></aside>
+      <aside class="callout" data-variant="definition"><strong class="callout__label">Definition</strong><p><strong>Elongation</strong> is the angle between the Moon and the Sun as seen from Earth.</p></aside>
+      <aside class="callout" data-variant="example"><strong class="callout__label">Example</strong><p>At an elongation of 60°, about 25% of the disc is lit.</p></aside>
+      <aside class="callout" data-variant="misconception"><strong class="callout__label">Misconception</strong><p>Phases are not caused by Earth's shadow; that is a lunar eclipse.</p></aside>
+      <aside class="callout" data-variant="warning"><strong class="callout__label">Warning</strong><p>Never look at the Sun through binoculars or a telescope.</p></aside>
+      <aside class="callout" data-variant="uncertainty"><strong class="callout__label">Uncertainty</strong><p>This formula ignores the Sun's finite distance; the error is about 0.15°.</p></aside>
+    </section>
+
+    <!-- QUIZ OPTIONS -->
+    <section class="stack" aria-labelledby="h-quiz">
+      <h2 id="h-quiz">Quiz option states</h2>
+
+      <h3>Interactive (pick one, then check)</h3>
+      <form id="demo-quiz" class="stack measure">
+        <fieldset class="quiz-question">
+          <legend class="quiz-question__prompt">Which statement best explains the phases of the Moon?</legend>
+          <div class="quiz-options">
+            <label class="option"><input class="option__input" type="radio" name="dq" value="a"><span class="option__marker" aria-hidden="true"></span><span class="option__text">Earth's shadow covers different parts of the Moon.</span><span class="option__status"></span></label>
+            <label class="option"><input class="option__input" type="radio" name="dq" value="b"><span class="option__marker" aria-hidden="true"></span><span class="option__text">We see different fractions of the Moon's sunlit half as it orbits Earth.</span><span class="option__status"></span></label>
+            <label class="option"><input class="option__input" type="radio" name="dq" value="c"><span class="option__marker" aria-hidden="true"></span><span class="option__text">The Moon's distance from Earth changes through the month.</span><span class="option__status"></span></label>
+          </div>
+        </fieldset>
+        <div class="cluster">
+          <button class="btn btn--primary" type="submit">Check answer</button>
+          <button class="btn btn--ghost" type="reset">Try again</button>
+        </div>
+        <p id="demo-result" class="fs-sm text-muted" role="status" aria-live="polite"></p>
+      </form>
+
+      <h3>All states, side by side</h3>
+      <div class="quiz-options measure">
+        <label class="option"><input class="option__input" type="radio" name="g1" disabled><span class="option__marker" aria-hidden="true"></span><span class="option__text">Idle (not chosen)</span><span class="option__status"></span></label>
+        <label class="option"><input class="option__input" type="radio" name="g2" checked><span class="option__marker" aria-hidden="true"></span><span class="option__text">Selected, before checking</span><span class="option__status"></span></label>
+        <label class="option" data-state="correct"><input class="option__input" type="radio" name="g3" checked disabled><span class="option__marker" aria-hidden="true"></span><span class="option__text">Chosen and right</span><span class="option__status">Correct</span></label>
+        <label class="option" data-state="incorrect"><input class="option__input" type="radio" name="g4" checked disabled><span class="option__marker" aria-hidden="true"></span><span class="option__text">Chosen and wrong</span><span class="option__status">Not quite</span></label>
+        <label class="option" data-state="missed"><input class="option__input" type="radio" name="g5" disabled><span class="option__marker" aria-hidden="true"></span><span class="option__text">Right answer you did not choose</span><span class="option__status">Correct answer</span></label>
+      </div>
+      <p class="fs-sm text-muted">Multi-select uses <code>type="checkbox"</code> and <code>.option--multi</code> (square marker).</p>
+    </section>
+
+    <!-- EQUATION + SIM FRAME -->
+    <section class="stack" aria-labelledby="h-misc">
+      <h2 id="h-misc">Equation &amp; simulation frames</h2>
+      <figure class="stack">
+        <div class="equation" role="math" aria-label="k equals one minus cosine psi, all divided by two">k = (1 − cos ψ) / 2</div>
+        <figcaption class="equation__caption">Placeholder text; KaTeX output drops into the same wrapper.</figcaption>
+      </figure>
+      <div class="sim-frame" style="--ar: 16 / 9" role="img" aria-label="Placeholder for an interactive simulation">
+        <svg viewBox="0 0 160 90" aria-hidden="true"><circle cx="80" cy="45" r="20" fill="var(--color-accent)"/><circle cx="125" cy="45" r="6" fill="var(--color-text-muted)"/></svg>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container" style="padding-block: var(--space-6)">
+    <p class="fs-sm text-muted">Tab through this page to check focus rings; toggle the theme to check both palettes.</p>
+  </footer>
+
+  <script>
+    /* Theme toggle: auto -> light -> dark. Moves to js/core/theme.js later. */
+    (function () {
+      var root = document.documentElement, btn = document.getElementById("theme-toggle");
+      var order = ["auto", "light", "dark"];
+      function current() { return root.dataset.theme || "auto"; }
+      function render() { btn.textContent = "Theme: " + current(); }
+      btn.addEventListener("click", function () {
+        var next = order[(order.indexOf(current()) + 1) % order.length];
+        if (next === "auto") delete root.dataset.theme; else root.dataset.theme = next;
+        try { next === "auto" ? localStorage.removeItem("theme") : localStorage.setItem("theme", next); } catch (e) {}
+        render();
+      });
+      render();
+    })();
+
+    /* Quiz demo: sets data-state + status text, then locks the inputs. */
+    (function () {
+      var form = document.getElementById("demo-quiz"), out = document.getElementById("demo-result");
+      var CORRECT = "b";
+      var LABEL = { correct: "Correct", incorrect: "Not quite", missed: "Correct answer", idle: "" };
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var picked = form.querySelector("input:checked");
+        if (!picked) { out.textContent = "Choose an answer first."; return; }
+        form.querySelectorAll(".option").forEach(function (opt) {
+          var input = opt.querySelector("input");
+          var isRight = input.value === CORRECT, isPicked = input.checked;
+          var state = isPicked ? (isRight ? "correct" : "incorrect") : (isRight ? "missed" : "idle");
+          opt.dataset.state = state;
+          opt.querySelector(".option__status").textContent = LABEL[state];
+          input.disabled = true;
+        });
+        out.textContent = picked.value === CORRECT ? "Correct." : "Not quite. The correct answer is marked.";
+      });
+      form.addEventListener("reset", function () {
+        form.querySelectorAll(".option").forEach(function (opt) {
+          opt.removeAttribute("data-state");
+          opt.querySelector(".option__status").textContent = "";
+          opt.querySelector("input").disabled = false;
+        });
+        out.textContent = "";
+      });
+    })();
+  </script>
+</body>
+</html>

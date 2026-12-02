@@ -1,0 +1,545 @@
+/* ============================================================================
+   design-system.css  ·  Astronomy Pathway
+   ----------------------------------------------------------------------------
+   Mood: deep-space navy surfaces, warm amber accent, calm and legible.
+   Mobile-first. No external fonts or libraries. WCAG 2.2 AA.
+
+   HOW THEMING WORKS
+   - Every colour token is defined once with light-dark(LIGHT, DARK).
+   - By default the page follows the OS setting (color-scheme: light dark).
+   - <html data-theme="light"> or <html data-theme="dark"> forces a theme.
+   - Requires light-dark() support (Chrome 123+, Firefox 120+, Safari 17.5+).
+
+   CONTRAST (checked numerically, both themes)
+   - Body, muted and link text: >= 4.5:1 on bg, surface and surface-2.
+   - UI outlines (--color-border-strong), focus ring, progress fill: >= 3:1.
+   - Callout/quiz hue text: >= 4.5:1 on its own tinted background.
+   - State is never colour-only: every state also has a text label and/or a
+     shape cue (icon, dashed border, filled marker).
+
+   CONTENTS
+   1 Tokens   2 Base   3 Layout helpers   4 Buttons   5 Badges   6 Cards
+   7 Progress   8 Callouts   9 Quiz options   10 Equation & sim frames
+   11 Accessibility modes (reduced motion, forced colours)
+   ========================================================================== */
+
+
+/* ============================== 1. TOKENS =============================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* ---- Colour: surfaces ---- */
+  --color-bg:            light-dark(#f6f4ee, #0a1128); /* page: warm paper / deep-space navy */
+  --color-surface:       light-dark(#ffffff, #111a38); /* cards, inputs */
+  --color-surface-2:     light-dark(#ecedf5, #1a2548); /* raised/inset: hover, tracks */
+  --color-border:        light-dark(#cdd2e6, #2c3a68); /* decorative dividers only */
+  --color-border-strong: light-dark(#68729a, #7384bd); /* UI outlines (>= 3:1) */
+
+  /* ---- Colour: text ---- */
+  --color-text:          light-dark(#0d1530, #eaeefb);
+  --color-text-muted:    light-dark(#475173, #a9b4d6);
+
+  /* ---- Colour: accent (links, primary button, progress fill) ---- */
+  --color-accent:        light-dark(#a35200, #ffb347);
+  --color-accent-hover:  light-dark(#8a4400, #ffc46b);
+  --color-on-accent:     light-dark(#ffffff, #1c1200); /* text ON an accent fill */
+
+  /* ---- Colour: focus ring (distinct from accent so it shows on buttons) ---- */
+  --color-focus:         light-dark(#1a4fd6, #8cc8ff);
+
+  /* ---- Colour: semantic hues (used as text/border; tinted for backgrounds) ---- */
+  --hue-info:    light-dark(#1b4fb5, #8ab8ff);
+  --hue-success: light-dark(#11693f, #6fdcaa);
+  --hue-violet:  light-dark(#5b32b0, #c3a5ff);
+  --hue-warn:    light-dark(#8a4a00, #ffc35c);
+  --hue-danger:  light-dark(#b3261e, #ff9a9a);
+
+  --shadow-color: light-dark(rgb(13 21 48 / 0.14), rgb(0 0 0 / 0.5));
+  --shadow-1: 0 1px 3px var(--shadow-color);
+
+  /* ---- Typography ---- */
+  --font-body:    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-mono:    ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Type scale (~1.2 ratio). Fluid between a 360px and a ~1200px viewport. */
+  --fs-sm:   0.875rem;
+  --fs-base: clamp(1rem,    0.96rem + 0.20vw, 1.0625rem);
+  --fs-md:   clamp(1.125rem, 1.07rem + 0.28vw, 1.25rem);
+  --fs-lg:   clamp(1.3rem,  1.2rem  + 0.50vw, 1.563rem);
+  --fs-xl:   clamp(1.6rem,  1.35rem + 1.20vw, 2.1rem);
+  --fs-2xl:  clamp(2rem,    1.5rem  + 2.40vw, 3rem);
+
+  --lh-tight: 1.2;
+  --lh-body:  1.6;
+  --fw-regular: 400;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* ---- Spacing scale (4px base, in rem) ---- */
+  --space-1: 0.25rem;  /*  4 */
+  --space-2: 0.5rem;   /*  8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.5rem;   /* 24 */
+  --space-6: 2rem;     /* 32 */
+  --space-7: 3rem;     /* 48 */
+  --space-8: 4rem;     /* 64 */
+  --space-9: 6rem;     /* 96 */
+
+  /* ---- Shape, layout, motion ---- */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1rem;
+  --radius-full: 999px;
+
+  --tap:      2.75rem;  /* minimum comfortable touch target (44px) */
+  --page-max: 72rem;
+  --measure:  68ch;     /* readable line length */
+
+  --dur: 150ms;
+  --ease: ease-out;
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+
+
+/* ================================ 2. BASE ================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: var(--space-6);
+}
+
+body {
+  margin: 0;
+  min-block-size: 100vh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(h1, h2, h3, h4) {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  margin: 0;
+  text-wrap: balance;
+}
+:where(h1) { font-size: var(--fs-2xl); }
+:where(h2) { font-size: var(--fs-xl); }
+:where(h3) { font-size: var(--fs-lg); }
+:where(h4) { font-size: var(--fs-md); }
+
+:where(p, ul, ol, dl, figure, blockquote, fieldset) { margin: 0; }
+:where(p) { text-wrap: pretty; }
+:where(ul, ol) { padding-inline-start: 1.25em; }
+
+:where(a) {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+:where(a:hover) { color: var(--color-accent-hover); text-decoration-thickness: 0.14em; }
+
+:where(code, kbd, samp) {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  background: var(--color-surface-2);
+  padding: 0.1em 0.35em;
+  border-radius: var(--radius-sm);
+}
+
+:where(img, svg, canvas, video) { max-inline-size: 100%; block-size: auto; }
+:where(hr) { border: 0; border-block-start: 1px solid var(--color-border); margin: var(--space-6) 0; }
+
+/* One focus style for everything focusable. Never remove it without replacing it. */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute !important;
+  inline-size: 1px; block-size: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  border-radius: var(--radius-md);
+  font-weight: var(--fw-semibold);
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
+/* Type utilities */
+.fs-sm   { font-size: var(--fs-sm); }
+.fs-base { font-size: var(--fs-base); }
+.fs-md   { font-size: var(--fs-md); }
+.fs-lg   { font-size: var(--fs-lg); }
+.fs-xl   { font-size: var(--fs-xl); }
+.fs-2xl  { font-size: var(--fs-2xl); }
+.text-muted { color: var(--color-text-muted); }
+
+
+/* ============================ 3. LAYOUT HELPERS ========================== */
+
+.container {
+  inline-size: min(100% - var(--space-5), var(--page-max));
+  margin-inline: auto;
+}
+.measure { max-inline-size: var(--measure); }
+
+/* Vertical rhythm: space between direct children. Override with --stack. */
+.stack > * + * { margin-block-start: var(--stack, var(--space-4)); }
+
+/* Horizontal wrapping row. */
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap, var(--space-3));
+  align-items: center;
+}
+
+/* Responsive grid: as many columns as fit, min 16rem each. */
+.grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+}
+
+
+/* ============================== 4. BUTTONS =============================== */
+/* Use on <button> or <a>. Variants: --primary, --secondary, --ghost.        */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-block-size: var(--tap);
+  padding: var(--space-2) var(--space-5);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.btn--primary { background: var(--color-accent); color: var(--color-on-accent); }
+.btn--primary:hover { background: var(--color-accent-hover); color: var(--color-on-accent); }
+
+.btn--secondary { border-color: var(--color-border-strong); color: var(--color-text); }
+.btn--secondary:hover { background: var(--color-surface-2); color: var(--color-text); }
+
+.btn--ghost { color: var(--color-accent); }
+.btn--ghost:hover { background: var(--color-surface-2); color: var(--color-accent-hover); }
+
+.btn--sm { min-block-size: 2.25rem; padding: var(--space-1) var(--space-4); font-size: var(--fs-sm); }
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  background: var(--color-surface-2);
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+
+/* ============================== 5. BADGES ================================ */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.1rem var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+
+/* ================================ 6. CARDS =============================== */
+/* .card is a static container. Add .card--interactive plus ONE .card__link  */
+/* (an <a> inside the title) to make the whole card clickable.               */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+}
+.card__title { font-size: var(--fs-md); }
+.card__meta  { color: var(--color-text-muted); font-size: var(--fs-sm); }
+.card__footer { margin-block-start: auto; }
+
+.card--interactive { transition: border-color var(--dur) var(--ease); }
+.card--interactive:hover { border-color: var(--color-border-strong); }
+
+.card__link { color: inherit; text-decoration: none; }
+.card__link:hover { color: var(--color-accent); text-decoration: underline; }
+.card__link::after {           /* stretch the link over the whole card */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.card__link:focus-visible { outline: none; }
+.card__link:focus-visible::after {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+
+/* ============================== 7. PROGRESS ============================== */
+/* Native <progress> keeps correct semantics for free. Always show the value */
+/* as text as well (.progress-field__value).                                 */
+
+.progress-field {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: var(--space-3);
+  row-gap: var(--space-1);
+  align-items: center;
+}
+.progress-field > label { grid-column: 1 / -1; font-size: var(--fs-sm); font-weight: var(--fw-semibold); }
+.progress-field__value { font-size: var(--fs-sm); font-variant-numeric: tabular-nums; color: var(--color-text-muted); }
+
+.progress {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  inline-size: 100%;
+  block-size: 0.75rem;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-2);
+  overflow: hidden;
+  color: var(--color-accent);           /* fallback for old engines */
+}
+.progress::-webkit-progress-bar   { background: var(--color-surface-2); border-radius: var(--radius-full); }
+.progress::-webkit-progress-value { background: var(--color-accent); border-radius: var(--radius-full); transition: inline-size var(--dur) var(--ease); }
+.progress::-moz-progress-bar      { background: var(--color-accent); border-radius: var(--radius-full); }
+
+
+/* =============================== 8. CALLOUTS ============================= */
+/* Markup:                                                                   */
+/*   <aside class="callout" data-variant="misconception">                    */
+/*     <strong class="callout__label">Misconception</strong> <p>…</p>        */
+/* data-variant matches the lesson JSON: note | tip | definition | example | */
+/* misconception | warning | uncertainty. The label is real text, so meaning */
+/* never relies on colour alone; each variant also has its own icon shape.   */
+
+.callout {
+  --_hue: var(--color-text-muted);
+  --_icon: "●";
+  padding: var(--space-4) var(--space-5);
+  background: color-mix(in srgb, var(--_hue) 12%, var(--color-surface));
+  border: 1px solid color-mix(in srgb, var(--_hue) 45%, transparent);
+  border-inline-start: 0.3rem solid var(--_hue);
+  border-radius: var(--radius-md);
+}
+.callout > * + * { margin-block-start: var(--space-3); }
+
+.callout__label {
+  display: block;
+  color: var(--_hue);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.callout__label::before {
+  content: var(--_icon) / "";       /* empty alt text: icon is decorative */
+  margin-inline-end: 0.5em;
+}
+
+.callout[data-variant="note"]          { --_hue: var(--color-text-muted); --_icon: "●"; }
+.callout[data-variant="tip"]           { --_hue: var(--hue-success);      --_icon: "✦"; }
+.callout[data-variant="definition"]    { --_hue: var(--hue-violet);       --_icon: "≡"; }
+.callout[data-variant="example"]       { --_hue: var(--hue-info);         --_icon: "▶"; }
+.callout[data-variant="misconception"] { --_hue: var(--hue-danger);       --_icon: "✗"; }
+.callout[data-variant="warning"]       { --_hue: var(--hue-warn);         --_icon: "▲"; }
+.callout[data-variant="uncertainty"] {                                     /* dashed = "this is approximate" */
+  --_hue: var(--hue-warn);
+  --_icon: "≈";
+  border: 2px dashed var(--_hue);
+  border-inline-start: 0.3rem solid var(--_hue);
+}
+
+
+/* ============================ 9. QUIZ OPTIONS ============================ */
+/* Markup (radio shown; use type="checkbox" + .option--multi for multi):     */
+/*   <fieldset class="quiz-question">                                        */
+/*     <legend class="quiz-question__prompt">…</legend>                      */
+/*     <div class="quiz-options">                                            */
+/*       <label class="option" data-state="idle">                            */
+/*         <input class="option__input" type="radio" name="q1" value="a">    */
+/*         <span class="option__marker" aria-hidden="true"></span>           */
+/*         <span class="option__text">…</span>                               */
+/*         <span class="option__status"></span>   <- JS fills with text      */
+/*       </label> …                                                          */
+/* data-state (set by JS after checking): idle | correct | incorrect | missed*/
+/* "selected" needs no attribute: it comes from :checked.                    */
+/*  correct   = you chose it and it is right      (solid green, "✓ Correct") */
+/*  incorrect = you chose it and it is wrong      (solid red, "✗ Not quite") */
+/*  missed    = right answer you did not choose   (dashed green, "✓ …")     */
+
+.quiz-question { border: 0; padding: 0; min-inline-size: 0; }
+.quiz-question__prompt { padding: 0; margin-block-end: var(--space-3); font-weight: var(--fw-semibold); font-size: var(--fs-md); }
+.quiz-options { display: grid; gap: var(--space-2); }
+
+.option {
+  --_bg: var(--color-surface);
+  --_border: var(--color-border-strong);
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-block-size: var(--tap);
+  padding: var(--space-3) var(--space-4);
+  background: var(--_bg);
+  border: 2px solid var(--_border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+/* The real input stays in the accessibility tree and keeps keyboard behaviour. */
+.option__input {
+  position: absolute;
+  opacity: 0;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: 0;
+  pointer-events: none;
+}
+
+.option__marker {
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin-block-start: 0.2rem;
+  border: 2px solid var(--_border);
+  border-radius: var(--radius-full);
+  background: var(--_bg);
+}
+.option--multi .option__marker { border-radius: var(--radius-sm); }
+
+.option__text { flex: 1; min-inline-size: 0; }
+
+.option__status {
+  flex: none;
+  align-self: center;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  color: var(--_border);
+}
+.option__status:empty { display: none; }
+
+/* hover (only while still answerable) */
+.option:hover:not([data-state="correct"], [data-state="incorrect"], [data-state="missed"]):not(:has(.option__input:disabled)) {
+  --_bg: var(--color-surface-2);
+}
+
+/* focus: ring around the whole option */
+.option:has(.option__input:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* selected: accent border + filled marker (dot in a ring).
+   :where() keeps this LOW specificity so the answered states below override it. */
+.option:where(:has(.option__input:checked)) { --_border: var(--color-accent); --_bg: var(--color-surface-2); }
+.option__input:checked + .option__marker {
+  background: var(--color-accent);
+  box-shadow: inset 0 0 0 0.2rem var(--_bg);
+}
+
+/* answered states */
+.option[data-state="correct"]   { --_border: var(--hue-success); --_bg: color-mix(in srgb, var(--hue-success) 14%, var(--color-surface)); }
+.option[data-state="incorrect"] { --_border: var(--hue-danger);  --_bg: color-mix(in srgb, var(--hue-danger)  14%, var(--color-surface)); }
+.option[data-state="missed"]    { --_border: var(--hue-success); --_bg: color-mix(in srgb, var(--hue-success) 14%, var(--color-surface)); border-style: dashed; }
+.option[data-state="correct"] .option__marker,
+.option[data-state="incorrect"] .option__marker { background: var(--_border); box-shadow: inset 0 0 0 0.2rem var(--_bg); }
+
+.option[data-state="correct"] .option__status::before,
+.option[data-state="missed"]  .option__status::before { content: "✓ "; content: "✓ " / ""; }
+.option[data-state="incorrect"] .option__status::before { content: "✗ "; content: "✗ " / ""; }
+
+/* locked after answering: stay fully legible, just not clickable */
+.option:has(.option__input:disabled) { cursor: default; }
+
+
+/* ===================== 10. EQUATION & SIMULATION FRAMES ================== */
+
+.equation {
+  overflow-x: auto;                 /* wide equations scroll instead of breaking the page */
+  padding: var(--space-3) var(--space-2);
+  text-align: center;
+  font-size: var(--fs-md);
+}
+.equation__caption { text-align: center; color: var(--color-text-muted); font-size: var(--fs-sm); }
+
+.sim-frame {
+  position: relative;
+  aspect-ratio: var(--ar, 16 / 10);
+  overflow: hidden;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+.sim-frame > canvas, .sim-frame > svg { display: block; inline-size: 100%; block-size: 100%; }
+
+
+/* ====================== 11. ACCESSIBILITY MODES ========================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Windows High Contrast etc.: keep shapes visible using system colours. */
+@media (forced-colors: active) {
+  .progress::-webkit-progress-value { background: Highlight; }
+  .progress::-moz-progress-bar      { background: Highlight; }
+  .option__input:checked + .option__marker { forced-color-adjust: none; background: Highlight; box-shadow: inset 0 0 0 0.2rem Canvas; }
+  .callout { border-inline-start-color: CanvasText; }
+}

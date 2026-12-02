@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbital Mission Planner · Akashpath</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a1128; --surface: #111a38; --surface-2: #1a2548;
+      --border: #2c3a68; --text: #eaeefb; --muted: #a9b4d6;
+      --accent: #ffb347; --success: #6fdcaa; --danger: #ff9a9a;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 12px; background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; font-size: 14px; }
+    .wrap { max-width: 900px; margin: 0 auto; display: grid; gap: 10px; }
+    .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 10px; align-items: start; }
+    @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+    canvas { width: 100%; height: auto; display: block; background: #060a18; border: 1px solid var(--border); border-radius: 10px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: grid; gap: 8px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    input[type="range"] { flex: 1; min-width: 120px; accent-color: var(--accent); }
+    button, select { min-height: 34px; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+    button.primary { background: var(--accent); color: #1c1200; border-color: var(--accent); }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .stat { background: var(--surface-2); border-radius: 8px; padding: 6px 8px; }
+    .stat span { font-size: 11px; color: var(--muted); display: block; }
+    .stat strong { color: var(--accent); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <h1 style="font-size:16px;margin:0;">10-Level Orbital Mechanics &amp; Tsiolkovsky Mission Planner</h1>
+      <span id="lvl-badge" style="color:var(--accent);font-weight:700;">Level 1 / 10</span>
+    </div>
+
+    <div class="grid">
+      <canvas id="traj" width="420" height="340" aria-label="Transfer orbit visualization"></canvas>
+
+      <div class="panel">
+        <div id="m-title" style="font-weight:700;color:var(--accent);">Level 1: Low Earth Orbit (LEO) Insertion</div>
+        <div id="m-desc" style="color:var(--muted);font-size:13px;">Required Δv: 9.40 km/s · Payload + Dry Mass: 2,000 kg. Configure engine Isp and propellant mass!</div>
+
+        <label>Propulsion System ($I_{\text{sp}}$):
+          <select id="isp">
+            <option value="300">Solid / Hypergolic (Isp = 300 s)</option>
+            <option value="350">RP-1 / LOX (Isp = 350 s)</option>
+            <option value="450">LH2 / LOX Cryogenic (Isp = 450 s)</option>
+            <option value="3000">Xenon Ion Thruster (Isp = 3000 s · Deep Space)</option>
+          </select>
+        </label>
+
+        <div class="row">
+          <label for="fuel">Propellant Mass ($m_{\text{fuel}}$):</label>
+          <input id="fuel" type="range" min="200" max="60000" step="200" value="15000">
+          <span id="fuel-val" style="min-width:75px;text-align:right;">15,000 kg</span>
+        </div>
+
+        <div class="stats" aria-live="polite">
+          <div class="stat"><span>Rocket Δv</span><strong id="out-dv">8.77 km/s</strong></div>
+          <div class="stat"><span>Required Δv</span><strong id="out-req">9.40 km/s</strong></div>
+          <div class="stat"><span>Mass Ratio (m₀/mf)</span><strong id="out-mr">8.50</strong></div>
+          <div class="stat"><span>Launch Mass (m₀)</span><strong id="out-m0">17,000 kg</strong></div>
+        </div>
+
+        <div class="row">
+          <button id="launch-btn" class="primary" type="button">Launch Mission</button>
+          <span id="msg" style="font-weight:600;"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LEVELS = [
+      { name: 'Level 1: LEO Insertion', reqDv: 9.40, dry: 2000, r1: 0.25, r2: 0.28, desc: 'Reach Low Earth Orbit from surface (~9.40 km/s including gravity/drag losses).' },
+      { name: 'Level 2: Geostationary Transfer (GTO)', reqDv: 3.85, dry: 1500, r1: 0.25, r2: 0.45, desc: 'Boost from LEO to GEO via Hohmann transfer + circularization (3.85 km/s).' },
+      { name: 'Level 3: Trans-Lunar Injection + Capture', reqDv: 4.10, dry: 2000, r1: 0.25, r2: 0.55, desc: 'Send a 2,000 kg orbiter to lunar orbit (4.10 km/s from LEO).' },
+      { name: 'Level 4: Sun–Earth L2 (JWST Halo)', reqDv: 3.40, dry: 6200, r1: 0.25, r2: 0.62, desc: 'Deliver a 6,200 kg space telescope to L2 (~3.40 km/s from LEO).' },
+      { name: 'Level 5: Mars Hohmann Transfer + Capture', reqDv: 5.70, dry: 2500, r1: 0.35, r2: 0.54, desc: '1.00 AU → 1.52 AU Hohmann transfer and Mars orbit insertion (5.70 km/s).' },
+      { name: 'Level 6: Venus Aerocapture Transfer', reqDv: 4.20, dry: 1800, r1: 0.35, r2: 0.26, desc: 'Inward Hohmann transfer 1.00 AU → 0.72 AU (4.20 km/s).' },
+      { name: 'Level 7: Ceres Main-Belt Rendezvous', reqDv: 7.50, dry: 1200, r1: 0.30, r2: 0.72, desc: 'Transfer to 2.77 AU in the asteroid belt (7.50 km/s; try high Isp!).' },
+      { name: 'Level 8: Jupiter Orbit Insertion', reqDv: 8.80, dry: 2200, r1: 0.25, r2: 0.85, desc: '5.20 AU Hohmann transfer + Jovian capture (8.80 km/s).' },
+      { name: 'Level 9: Saturn / Titan Tour', reqDv: 10.50, dry: 1600, r1: 0.22, r2: 0.90, desc: '9.58 AU outer-planet insertion (10.50 km/s).' },
+      { name: 'Level 10: Solar System Escape (Voyager)', reqDv: 12.40, dry: 800, r1: 0.20, r2: 0.98, desc: 'Achieve hyperbolic excess speed to escape the Sun (12.40 km/s from LEO).' }
+    ];
+
+    const canvas = document.getElementById('traj'), ctx = canvas.getContext('2d');
+    const ispIn = document.getElementById('isp'), fuelIn = document.getElementById('fuel');
+    let idx = 0, animT = 0, done = false;
+    const g0 = 0.00980665; // km/s^2
+
+    function calc() {
+      const lvl = LEVELS[idx];
+      const isp = Number(ispIn.value), fuel = Number(fuelIn.value);
+      const m0 = lvl.dry + fuel;
+      const dv = isp * g0 * Math.log(m0 / lvl.dry);
+      return { lvl, isp, fuel, m0, mr: m0 / lvl.dry, dv };
+    }
+
+    function draw() {
+      const m = calc();
+      document.getElementById('lvl-badge').textContent = `Level ${idx + 1} / ${LEVELS.length}`;
+      document.getElementById('m-title').textContent = m.lvl.name;
+      document.getElementById('m-desc').textContent = `${m.lvl.desc} Dry mass: ${m.lvl.dry.toLocaleString()} kg.`;
+      document.getElementById('fuel-val').textContent = `${m.fuel.toLocaleString()} kg`;
+      document.getElementById('out-dv').textContent = `${m.dv.toFixed(2)} km/s`;
+      document.getElementById('out-req').textContent = `${m.lvl.reqDv.toFixed(2)} km/s`;
+      document.getElementById('out-mr').textContent = m.mr.toFixed(2);
+      document.getElementById('out-m0').textContent = `${m.m0.toLocaleString()} kg`;
+
+      const w = canvas.width, h = canvas.height, cx = w / 2, cy = h / 2, R = 145;
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.fillStyle = '#ffd166'; ctx.beginPath(); ctx.arc(cx, cy, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(138, 184, 255, 0.4)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(cx, cy, m.lvl.r1 * R, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = 'rgba(111, 220, 170, 0.4)';
+      ctx.beginPath(); ctx.arc(cx, cy, m.lvl.r2 * R, 0, Math.PI * 2); ctx.stroke();
+
+      // Hohmann transfer half-ellipse
+      const aT = (m.lvl.r1 + m.lvl.r2) * R / 2;
+      const cT = (m.lvl.r2 - m.lvl.r1) * R / 2;
+      const bT = Math.sqrt(Math.max(1, aT * aT - cT * cT));
+      ctx.strokeStyle = '#ffb347'; ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.ellipse(cx - cT, cy, aT, bT, 0, 0, Math.PI);
+      ctx.stroke(); ctx.setLineDash([]);
+
+      // Spacecraft dot
+      const ang = animT * Math.PI;
+      const sx = (cx - cT) + aT * Math.cos(ang), sy = cy + bT * Math.sin(ang);
+      ctx.fillStyle = '#eaeefb'; ctx.beginPath(); ctx.arc(sx, sy, 4.5, 0, Math.PI * 2); ctx.fill();
+    }
+
+    function tick() {
+      if (document.hidden) { requestAnimationFrame(tick); return; }
+      animT = (animT + 0.008) % 1;
+      draw();
+      requestAnimationFrame(tick);
+    }
+
+    [ispIn, fuelIn].forEach(el => el.addEventListener('input', draw));
+    document.getElementById('launch-btn').addEventListener('click', () => {
+      if (done) return;
+      const m = calc();
+      const msg = document.getElementById('msg');
+      if (m.dv >= m.lvl.reqDv) {
+        idx++;
+        if (idx >= LEVELS.length) {
+          done = true;
+          idx = LEVELS.length - 1;
+          msg.textContent = '✓ All 10 Missions Completed!'; msg.style.color = 'var(--success)';
+          window.parent.postMessage({ type: 'sim-complete', simId: 'mission' }, '*');
+        } else {
+          msg.textContent = `✓ Launch success (${m.dv.toFixed(2)} km/s)! Advancing to Level ${idx + 1}.`;
+          msg.style.color = 'var(--success)';
+          draw();
+        }
+      } else {
+        msg.textContent = `✗ Insufficient Δv (${m.dv.toFixed(2)} < ${m.lvl.reqDv.toFixed(2)} km/s). Add fuel or raise Isp!`;
+        msg.style.color = 'var(--danger)';
+      }
+    });
+
+    requestAnimationFrame(tick);
+  
+    // Pause background animation when tab/iframe is hidden
+    document.addEventListener('visibilitychange', () => {
+      if (typeof lastTs !== 'undefined') lastTs = 0;
+    });
+  </script>
+</body>
+</html>

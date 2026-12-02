@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cosmic Scale Zoom · Akashpath</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a1128;
+      --surface: #111a38;
+      --surface-2: #1a2548;
+      --border: #2c3a68;
+      --text: #eaeefb;
+      --muted: #a9b4d6;
+      --accent: #ffb347;
+      --success: #6fdcaa;
+      --danger: #ff9a9a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 12px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; display: grid; gap: 10px; }
+    .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    canvas {
+      width: 100%; height: auto; display: block;
+      background: radial-gradient(circle at center, #111a38 0%, #060a18 100%);
+      border: 1px solid var(--border); border-radius: 10px;
+    }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; display: grid; gap: 8px;
+    }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    input[type="range"] { flex: 1; min-width: 160px; accent-color: var(--accent); height: 28px; }
+    button {
+      min-height: 34px; padding: 5px 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); font: inherit; font-weight: 600; cursor: pointer;
+    }
+    button.primary { background: var(--accent); color: #1c1200; border-color: var(--accent); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { font-size: 12px; padding: 4px 8px; min-height: 28px; }
+    .challenge-box {
+      border: 1px solid var(--accent); background: rgba(255, 179, 71, 0.08);
+      border-radius: 10px; padding: 10px 12px; display: none; gap: 8px;
+    }
+    .challenge-box.active { display: grid; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <h1 style="font-size:16px;margin:0;">Powers-of-Ten Cosmic Scale Zoom</h1>
+      <button id="ch-btn" class="primary" type="button">Challenge Mode</button>
+    </div>
+
+    <canvas id="scene" width="840" height="320" aria-label="Logarithmic scale visualization from proton to observable universe"></canvas>
+
+    <div class="panel">
+      <div class="controls">
+        <label for="log-slider"><strong>Scale ($\log_{10}\text{ m}$):</strong></label>
+        <input id="log-slider" type="range" min="-15" max="27" step="0.05" value="7.1">
+        <span id="scale-val" style="min-width:110px;text-align:right;font-variant-numeric:tabular-nums;">10⁷·¹ m</span>
+      </div>
+      <div id="info-line" style="color:var(--muted);">Nearest object: <strong style="color:var(--text);">Earth</strong></div>
+      <div class="chips" id="presets"></div>
+    </div>
+
+    <div id="ch-box" class="challenge-box" aria-live="polite">
+      <div class="top-bar">
+        <strong id="ch-prompt">Challenge 1/4: Zoom to the Milky Way Galaxy (~10²¹ m).</strong>
+        <span id="ch-score" style="color:var(--muted);">0 / 4</span>
+      </div>
+      <div class="controls">
+        <button id="ch-check" class="primary" type="button">Lock In Scale</button>
+        <span id="ch-msg"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const OBJECTS = [
+      { name: 'Proton', logM: -15.07, color: '#ff9a9a', note: '0.84 fm — atomic nucleus scale' },
+      { name: 'Hydrogen Atom', logM: -9.98, color: '#c3a5ff', note: '1.06 × 10⁻¹⁰ m (Bohr diameter)' },
+      { name: 'DNA Helix Width', logM: -8.6, color: '#8ab8ff', note: '2.5 nm' },
+      { name: 'Visible Light Wavelength', logM: -6.26, color: '#6fdcaa', note: '550 nm (green light)' },
+      { name: 'Human Red Blood Cell', logM: -5.1, color: '#ff9a9a', note: '8 μm' },
+      { name: 'Grain of Sand', logM: -3.3, color: '#ffb347', note: '0.5 mm' },
+      { name: 'Human Height', logM: 0.23, color: '#eaeefb', note: '1.7 m' },
+      { name: 'Mount Everest', logM: 3.95, color: '#a9b4d6', note: '8.85 km' },
+      { name: 'Neutron Star', logM: 4.3, color: '#8ab8ff', note: '~20 km diameter' },
+      { name: 'Bangladesh (N–S span)', logM: 5.8, color: '#6fdcaa', note: '~650 km' },
+      { name: 'The Moon', logM: 6.54, color: '#d8dcf0', note: '3,474 km diameter' },
+      { name: 'Earth', logM: 7.11, color: '#4da6ff', note: '12,742 km diameter' },
+      { name: 'Jupiter', logM: 8.15, color: '#ffb347', note: '139,820 km diameter' },
+      { name: 'The Sun', logM: 9.14, color: '#ffd166', note: '1.39 × 10⁹ m diameter' },
+      { name: 'Red Giant (Betelgeuse)', logM: 12.0, color: '#ff7b7b', note: '~10¹² m diameter' },
+      { name: '1 Astronomical Unit (AU)', logM: 11.17, color: '#8ab8ff', note: '1.496 × 10¹¹ m' },
+      { name: 'Solar System (Neptune orbit)', logM: 12.95, color: '#ffb347', note: '60 AU diameter' },
+      { name: 'Oort Cloud', logM: 16.0, color: '#a9b4d6', note: '~10¹⁶ m' },
+      { name: '1 Light-Year', logM: 15.98, color: '#6fdcaa', note: '9.46 × 10¹⁵ m' },
+      { name: '1 Parsec', logM: 16.49, color: '#c3a5ff', note: '3.086 × 10¹⁶ m' },
+      { name: 'Orion Nebula', logM: 17.35, color: '#ff9a9a', note: '~24 ly across' },
+      { name: 'Globular Cluster (M13)', logM: 18.14, color: '#ffd166', note: '~145 ly across' },
+      { name: 'Milky Way Galaxy', logM: 21.0, color: '#8ab8ff', note: '~10⁵ ly (10²¹ m)' },
+      { name: 'Local Group of Galaxies', logM: 22.95, color: '#c3a5ff', note: '~10⁷ ly across' },
+      { name: 'Virgo Supercluster', logM: 24.0, color: '#ffb347', note: '~1.1 × 10⁸ ly' },
+      { name: 'Laniakea Supercluster', logM: 24.7, color: '#6fdcaa', note: '~5.2 × 10⁸ ly' },
+      { name: 'Sloan Great Wall', logM: 25.1, color: '#a9b4d6', note: '~1.4 × 10⁹ ly' },
+      { name: 'Observable Universe', logM: 26.94, color: '#eaeefb', note: '8.8 × 10²⁶ m (93 Gly)' }
+    ];
+
+    const PRESETS = [
+      { label: 'Proton (10⁻¹⁵)', v: -15.07 },
+      { label: 'Human (10⁰)', v: 0.23 },
+      { label: 'Earth (10⁷)', v: 7.11 },
+      { label: 'Sun (10⁹)', v: 9.14 },
+      { label: '1 AU (10¹¹)', v: 11.17 },
+      { label: '1 pc (10¹⁶)', v: 16.49 },
+      { label: 'Milky Way (10²¹)', v: 21.0 },
+      { label: 'Universe (10²⁷)', v: 26.94 }
+    ];
+
+    const canvas = document.getElementById('scene');
+    const ctx = canvas.getContext('2d');
+    const slider = document.getElementById('log-slider');
+    const scaleVal = document.getElementById('scale-val');
+    const infoLine = document.getElementById('info-line');
+    const presetsEl = document.getElementById('presets');
+
+    PRESETS.forEach(p => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.textContent = p.label;
+      b.addEventListener('click', () => { slider.value = p.v; render(); });
+      presetsEl.appendChild(b);
+    });
+
+    function render() {
+      const viewLog = Number(slider.value);
+      const meters = Math.pow(10, viewLog);
+      scaleVal.textContent = `${meters.toExponential(2)} m (10^${viewLog.toFixed(1)})`;
+
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Draw concentric reference rings
+      const cx = w / 2, cy = h / 2;
+      ctx.strokeStyle = 'rgba(115, 132, 189, 0.2)';
+      ctx.lineWidth = 1;
+      for (const r of [40, 90, 140]) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Draw objects whose logM is within +-2.2 of viewLog
+      let nearest = OBJECTS[0], minDiff = Infinity;
+      OBJECTS.forEach(o => {
+        const d = Math.abs(o.logM - viewLog);
+        if (d < minDiff) { minDiff = d; nearest = o; }
+      });
+
+      OBJECTS.forEach(o => {
+        const rel = o.logM - viewLog;
+        if (rel < -2.2 || rel > 2.2) return;
+        const radius = Math.pow(10, rel) * 110;
+        const alpha = Math.max(0.12, 1 - Math.abs(rel) / 2.3);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.strokeStyle = o.color;
+        ctx.fillStyle = o.color;
+        ctx.lineWidth = o === nearest ? 2.5 : 1.5;
+        ctx.beginPath();
+        ctx.arc(cx, cy, Math.max(3, Math.min(radius, 340)), 0, Math.PI * 2);
+        ctx.stroke();
+        if (radius < 12) ctx.fill();
+
+        if (radius > 10 && radius < 260) {
+          ctx.font = o === nearest ? 'bold 13px sans-serif' : '11px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`${o.name} (10^${o.logM.toFixed(1)} m)`, cx, cy - radius - 6);
+        }
+        ctx.restore();
+      });
+
+      const ratio = Math.pow(10, viewLog - 0.23);
+      infoLine.innerHTML = `Nearest: <strong style="color:var(--text);">${nearest.name}</strong> — ${nearest.note} · Scale vs. human: <strong>${ratio.toExponential(1)}×</strong>`;
+    }
+
+    slider.addEventListener('input', render);
+
+    const CHALLENGES = [
+      { prompt: 'Zoom to the Hydrogen Atom (~10⁻¹⁰ m)', target: -10.0, tol: 1.0 },
+      { prompt: 'Zoom to Earth (~10⁷·¹ m)', target: 7.11, tol: 0.9 },
+      { prompt: 'Zoom to 1 Parsec (~10¹⁶·⁵ m)', target: 16.49, tol: 0.9 },
+      { prompt: 'Zoom to the Observable Universe (~10²⁶·⁹ m)', target: 26.94, tol: 1.0 }
+    ];
+    let chIdx = 0, chDone = false;
+    const chBtn = document.getElementById('ch-btn');
+    const chBox = document.getElementById('ch-box');
+    const chPrompt = document.getElementById('ch-prompt');
+    const chScore = document.getElementById('ch-score');
+    const chCheck = document.getElementById('ch-check');
+    const chMsg = document.getElementById('ch-msg');
+
+    chBtn.addEventListener('click', () => {
+      chBox.classList.toggle('active');
+      chIdx = 0; chDone = false;
+      chScore.textContent = `0 / ${CHALLENGES.length}`;
+      chPrompt.textContent = `Challenge 1/${CHALLENGES.length}: ${CHALLENGES[0].prompt}`;
+      chMsg.textContent = '';
+    });
+
+    chCheck.addEventListener('click', () => {
+      if (chDone) return;
+      const cur = CHALLENGES[chIdx];
+      const diff = Math.abs(Number(slider.value) - cur.target);
+      if (diff <= cur.tol) {
+        chIdx++;
+        chScore.textContent = `${chIdx} / ${CHALLENGES.length}`;
+        if (chIdx >= CHALLENGES.length) {
+          chDone = true;
+          chPrompt.textContent = 'Cosmic Scale Mastered!';
+          chMsg.textContent = '✓ All 4 scales matched!';
+          chMsg.style.color = 'var(--success)';
+          window.parent.postMessage({ type: 'sim-complete', simId: 'scale-zoom' }, '*');
+        } else {
+          chMsg.textContent = '✓ Correct!';
+          chMsg.style.color = 'var(--success)';
+          chPrompt.textContent = `Challenge ${chIdx + 1}/${CHALLENGES.length}: ${CHALLENGES[chIdx].prompt}`;
+        }
+      } else {
+        chMsg.textContent = `✗ Off by ${diff.toFixed(1)} orders of magnitude.`;
+        chMsg.style.color = 'var(--danger)';
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

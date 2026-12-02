@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile &amp; Badges · Akashpath (আকাশপথ)</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/design.css">
+  <script>
+    try {
+      var raw = localStorage.getItem('akashpath_v1');
+      if (raw) {
+        var st = JSON.parse(raw);
+        if (st?.preferences?.theme && st.preferences.theme !== 'auto') document.documentElement.dataset.theme = st.preferences.theme;
+        if (st?.preferences?.lang) document.documentElement.lang = st.preferences.lang;
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main" class="container stack" style="--stack: var(--space-7);">
+    <section class="card">
+      <div class="cluster" style="--gap: var(--space-5);">
+        <div class="ring-wrap" aria-label="Rank progress">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ring-track" cx="60" cy="60" r="50"></circle>
+            <circle id="rank-ring" class="ring-fill" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+          </svg>
+          <div class="ring-label">
+            <strong id="rank-level" class="fs-lg">Lvl 1</strong>
+            <div id="rank-xp" class="fs-sm text-muted">0 XP</div>
+          </div>
+        </div>
+        <div class="stack" style="--stack: var(--space-2); flex: 1; min-inline-size: 14rem;">
+          <span class="badge badge--accent" style="align-self: flex-start;">Astronomer Rank</span>
+          <h1 id="rank-title" class="fs-xl">Stargazer</h1>
+          <p id="rank-next" class="text-muted">Earn XP by completing lessons, quizzes, and simulations.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="stat-strip" id="profile-stats"></section>
+
+    <section class="stack" aria-labelledby="h-streak">
+      <h2 id="h-streak">28-Day Streak Calendar</h2>
+      <p id="streak-note" class="text-muted">Includes a 1-day grace period so a single missed day does not break your orbit.</p>
+      <div id="streak-calendar" class="streak-grid" role="list" aria-label="Last 28 days of activity"></div>
+    </section>
+
+    <section class="stack" aria-labelledby="h-levels">
+      <h2 id="h-levels">Level Progress</h2>
+      <div id="level-breakdown" class="grid"></div>
+    </section>
+
+    <section class="stack" aria-labelledby="h-badges">
+      <h2 id="h-badges">Unlockable Badges (12)</h2>
+      <div id="badges-grid" class="grid"></div>
+    </section>
+
+    <section class="card stack" aria-labelledby="h-backup">
+      <h2 id="h-backup" class="fs-lg">Offline Backup &amp; Restore</h2>
+      <p class="text-muted">Your progress is stored locally in this browser. Export a JSON backup to move between devices or keep a safe copy.</p>
+      <div class="cluster">
+        <button type="button" id="export-btn" class="btn btn--primary">Export JSON Backup</button>
+        <label class="btn btn--secondary" for="import-input">Import JSON Backup</label>
+        <input id="import-input" type="file" accept="application/json,.json" class="sr-only">
+      </div>
+      <p id="backup-status" class="fs-sm text-muted" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { initNav } from './js/nav.js';
+    import { loadState, getEffectiveStreak, exportBackupJSON, importBackupJSON } from './js/store.js';
+    import { getRankInfo, getLevelStats, evaluateBadges } from './js/progress.js';
+
+    initNav('profile');
+
+    async function renderProfile() {
+      const [curRes, badgeRes] = await Promise.all([
+        fetch('data/curriculum.json'),
+        fetch('data/badges.json')
+      ]);
+      const curriculum = await curRes.json();
+      const badgesList = await badgeRes.json();
+      const state = loadState();
+
+      const rank = getRankInfo(state.xp);
+      const streak = getEffectiveStreak(state);
+      const levelStats = getLevelStats(curriculum, state);
+      const { badges } = evaluateBadges(badgesList, curriculum, state);
+
+      const circumference = 2 * Math.PI * 50;
+      const ring = document.getElementById('rank-ring');
+      if (ring) {
+        ring.style.strokeDashoffset = String(circumference * (1 - rank.fraction));
+      }
+      document.getElementById('rank-level').textContent = `Lvl ${rank.current.level}`;
+      document.getElementById('rank-xp').textContent = `${state.xp} XP`;
+      document.getElementById('rank-title').textContent = `${rank.current.title} · ${rank.current.titleBn}`;
+      document.getElementById('rank-next').textContent = rank.next
+        ? `${rank.next.minXp - state.xp} XP to reach ${rank.next.title}`
+        : 'Maximum rank reached!';
+
+      const completedCount = Object.keys(state.completedLessons).length;
+      const simsCount = Object.keys(state.simCompleted).length;
+      const unlockedCount = badges.filter(b => b.unlocked).length;
+
+      document.getElementById('profile-stats').innerHTML = `
+        <div class="stat-box"><span class="stat-box__val">${completedCount} / ${curriculum.lessons.length}</span><span class="stat-box__label">Lessons Completed</span></div>
+        <div class="stat-box"><span class="stat-box__val">${streak.current} d</span><span class="stat-box__label">Current Streak (Best: ${streak.longest} d)</span></div>
+        <div class="stat-box"><span class="stat-box__val">${simsCount}</span><span class="stat-box__label">Simulations Completed</span></div>
+        <div class="stat-box"><span class="stat-box__val">${unlockedCount} / ${badges.length}</span><span class="stat-box__label">Badges Unlocked</span></div>
+      `;
+
+      // 28-day calendar
+      const activeSet = new Set(state.streak?.activeDates || []);
+      const cal = document.getElementById('streak-calendar');
+      const cells = [];
+      for (let i = 27; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        const active = activeSet.has(key);
+        cells.push(`<div class="streak-day" role="listitem" data-active="${active}" title="${key}${active ? ' (active)' : ''}">${d.getDate()}</div>`);
+      }
+      cal.innerHTML = cells.join('');
+
+      document.getElementById('level-breakdown').innerHTML = levelStats.map(lvl => `
+        <article class="card">
+          <div class="cluster"><span class="badge badge--accent">Level ${lvl.id}</span><span class="badge">${lvl.completed}/${lvl.total}</span></div>
+          <h3 class="card__title">${lvl.name}</h3>
+          <div class="progress-field">
+            <progress class="progress" value="${lvl.pct}" max="100">${lvl.pct}%</progress>
+            <span class="progress-field__value">${lvl.pct}%</span>
+          </div>
+        </article>
+      `).join('');
+
+      document.getElementById('badges-grid').innerHTML = badges.map(b => `
+        <article class="card badge-card" data-unlocked="${b.unlocked}">
+          <div class="cluster">
+            <span class="badge ${b.unlocked ? 'badge--success' : ''}">${b.unlocked ? '✓ Unlocked' : 'Locked'}</span>
+            <span class="fs-lg" aria-hidden="true">${b.icon}</span>
+          </div>
+          <h3 class="card__title">${b.title} <span class="text-muted fs-sm">(${b.titleBn})</span></h3>
+          <p class="card__meta">${b.description}</p>
+        </article>
+      `).join('');
+    }
+
+    document.getElementById('export-btn')?.addEventListener('click', () => {
+      const json = exportBackupJSON();
+      const blob = new Blob([json], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `akashpath-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      document.getElementById('backup-status').textContent = 'Backup downloaded.';
+    });
+
+    document.getElementById('import-input')?.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const text = await file.text();
+      const res = importBackupJSON(text);
+      const status = document.getElementById('backup-status');
+      if (res.ok) {
+        status.textContent = 'Backup restored successfully!';
+        renderProfile();
+      } else {
+        status.textContent = `Import failed: ${res.error}`;
+      }
+      e.target.value = '';
+    });
+
+    renderProfile().catch(err => console.error(err));
+  </script>
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive Planisphere &amp; Sky View · Akashpath</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a1128;
+      --surface: #111a38;
+      --surface-2: #1a2548;
+      --border: #2c3a68;
+      --text: #eaeefb;
+      --muted: #a9b4d6;
+      --accent: #ffb347;
+      --success: #6fdcaa;
+      --danger: #ff9a9a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 12px; background: var(--bg); color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 14px;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; display: grid; gap: 10px; }
+    .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .main-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 10px; align-items: start; }
+    @media (max-width: 680px) { .main-grid { grid-template-columns: 1fr; } }
+    canvas {
+      width: 100%; height: auto; display: block;
+      background: radial-gradient(circle at center, #0e193b 0%, #050914 100%);
+      border: 1px solid var(--border); border-radius: 50%; cursor: crosshair; touch-action: none;
+    }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; display: grid; gap: 8px;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    label { font-size: 12px; color: var(--muted); display: grid; gap: 2px; flex: 1; min-width: 95px; }
+    input, select {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 5px 7px; font: inherit; min-height: 32px;
+    }
+    button {
+      min-height: 34px; padding: 5px 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); font: inherit; font-weight: 600; cursor: pointer;
+    }
+    button.primary { background: var(--accent); color: #1c1200; border-color: var(--accent); }
+    .challenge-box {
+      border: 1px solid var(--accent); background: rgba(255,179,71,0.08);
+      border-radius: 10px; padding: 10px; display: none; gap: 6px;
+    }
+    .challenge-box.active { display: grid; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <h1 style="font-size:16px;margin:0;">Interactive Planisphere (30 Brightest Stars · J2000)</h1>
+      <div class="row">
+        <button id="rot-btn" type="button">▶ Rotate Earth</button>
+        <button id="ch-btn" class="primary" type="button">Challenge Mode</button>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <canvas id="sky" width="460" height="460" aria-label="Interactive horizon sky dome showing stars, constellations, and ecliptic"></canvas>
+
+      <div class="panel">
+        <div class="row">
+          <button type="button" class="preset" data-lat="23.81" data-lon="90.41">Dhaka (23.8°N)</button>
+          <button type="button" class="preset" data-lat="22.36" data-lon="91.78">Chattogram (22.4°N)</button>
+          <button type="button" class="preset" data-lat="51.48" data-lon="0">London (51.5°N)</button>
+          <button type="button" class="preset" data-lat="-33.87" data-lon="151.21">Sydney (33.9°S)</button>
+        </div>
+        <div class="row">
+          <label>Latitude (°)<input id="lat" type="number" step="0.1" min="-90" max="90" value="23.81"></label>
+          <label>Longitude (°E)<input id="lon" type="number" step="0.1" min="-180" max="180" value="90.41"></label>
+        </div>
+        <div class="row">
+          <label>UTC Date<input id="date-in" type="date"></label>
+          <label>UTC Time<input id="time-in" type="time" value="15:00"></label>
+        </div>
+        <div id="lst-readout" style="font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums;">LST: --:--</div>
+        <div id="star-info" style="background:var(--surface-2);padding:8px;border-radius:8px;font-size:13px;">
+          Click any star on the sky dome to inspect its RA/Dec, Alt/Az, and magnitude.
+        </div>
+
+        <div id="ch-box" class="challenge-box" aria-live="polite">
+          <strong id="ch-prompt">Challenge 1/3: Click Sirius on the sky dome (adjust time/date if below horizon).</strong>
+          <div class="row" style="justify-content:space-between;">
+            <span id="ch-msg"></span>
+            <span id="ch-score" style="color:var(--muted);">0 / 3</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 30 brightest stars (J2000 RA in hours, Dec in degrees, Vmag, color)
+    const STARS = [
+      { name: 'Sirius', ra: 6.7525, dec: -16.716, mag: -1.46, col: '#cad8ff' },
+      { name: 'Canopus', ra: 6.3992, dec: -52.696, mag: -0.74, col: '#fff4e8' },
+      { name: 'Alpha Centauri', ra: 14.660, dec: -60.834, mag: -0.27, col: '#fff1d6' },
+      { name: 'Arcturus', ra: 14.261, dec: 19.182, mag: -0.05, col: '#ffd2a1' },
+      { name: 'Vega', ra: 18.6156, dec: 38.784, mag: 0.03, col: '#cad8ff' },
+      { name: 'Capella', ra: 5.2782, dec: 45.998, mag: 0.08, col: '#fff1d6' },
+      { name: 'Rigel', ra: 5.2423, dec: -8.202, mag: 0.13, col: '#b5cdff' },
+      { name: 'Procyon', ra: 7.6550, dec: 5.225, mag: 0.34, col: '#fff4e8' },
+      { name: 'Achernar', ra: 1.6286, dec: -57.237, mag: 0.46, col: '#b5cdff' },
+      { name: 'Betelgeuse', ra: 5.9195, dec: 7.407, mag: 0.50, col: '#ffad75' },
+      { name: 'Hadar', ra: 14.0637, dec: -60.373, mag: 0.61, col: '#b5cdff' },
+      { name: 'Altair', ra: 19.8464, dec: 8.868, mag: 0.76, col: '#eaeefb' },
+      { name: 'Acrux', ra: 12.4433, dec: -63.099, mag: 0.76, col: '#b5cdff' },
+      { name: 'Aldebaran', ra: 4.5987, dec: 16.509, mag: 0.86, col: '#ffbe82' },
+      { name: 'Antares', ra: 16.4901, dec: -26.432, mag: 0.96, col: '#ff9d6e' },
+      { name: 'Spica', ra: 13.4199, dec: -11.161, mag: 0.97, col: '#b5cdff' },
+      { name: 'Pollux', ra: 7.7553, dec: 28.026, mag: 1.14, col: '#ffd2a1' },
+      { name: 'Fomalhaut', ra: 22.9608, dec: -29.622, mag: 1.16, col: '#eaeefb' },
+      { name: 'Deneb', ra: 20.6905, dec: 45.280, mag: 1.25, col: '#dce6ff' },
+      { name: 'Mimosa', ra: 12.7953, dec: -59.689, mag: 1.25, col: '#b5cdff' },
+      { name: 'Regulus', ra: 10.1395, dec: 11.967, mag: 1.35, col: '#cad8ff' },
+      { name: 'Adhara', ra: 6.9771, dec: -28.972, mag: 1.50, col: '#b5cdff' },
+      { name: 'Castor', ra: 7.5767, dec: 31.888, mag: 1.58, col: '#eaeefb' },
+      { name: 'Gacrux', ra: 12.5194, dec: -57.113, mag: 1.63, col: '#ffad75' },
+      { name: 'Shaula', ra: 17.5601, dec: -37.104, mag: 1.63, col: '#b5cdff' },
+      { name: 'Bellatrix', ra: 5.4188, dec: 6.350, mag: 1.64, col: '#b5cdff' },
+      { name: 'Elnath', ra: 5.4382, dec: 28.608, mag: 1.65, col: '#cad8ff' },
+      { name: 'Miaplacidus', ra: 9.2200, dec: -69.717, mag: 1.68, col: '#eaeefb' },
+      { name: 'Alnilam', ra: 5.6036, dec: -1.202, mag: 1.69, col: '#b5cdff' },
+      { name: 'Polaris', ra: 2.5303, dec: 89.264, mag: 1.98, col: '#fff4e8' }
+    ];
+
+    // Stick lines by star name pairs
+    const LINES = [
+      ['Betelgeuse', 'Bellatrix'], ['Betelgeuse', 'Alnilam'], ['Bellatrix', 'Alnilam'], ['Alnilam', 'Rigel'],
+      ['Acrux', 'Gacrux'], ['Mimosa', 'Alpha Centauri'],
+      ['Vega', 'Deneb'], ['Deneb', 'Altair'], ['Altair', 'Vega'], // Summer Triangle
+      ['Sirius', 'Procyon'], ['Procyon', 'Betelgeuse'], ['Betelgeuse', 'Sirius'], // Winter Triangle
+      ['Castor', 'Pollux']
+    ];
+
+    const canvas = document.getElementById('sky');
+    const ctx = canvas.getContext('2d');
+    const latIn = document.getElementById('lat');
+    const lonIn = document.getElementById('lon');
+    const dateIn = document.getElementById('date-in');
+    const timeIn = document.getElementById('time-in');
+    const lstOut = document.getElementById('lst-readout');
+    const starInfo = document.getElementById('star-info');
+    const rotBtn = document.getElementById('rot-btn');
+
+    const now = new Date();
+    dateIn.value = now.toISOString().slice(0, 10);
+    timeIn.value = '15:00'; // 21:00 Dhaka local time (UTC+6)
+
+    let rotating = false, rafId = null, lastTs = 0;
+    let projectedStars = [];
+
+    const CHALLENGES = ['Sirius', 'Polaris', 'Vega'];
+    let chIdx = 0, chActive = false, chDone = false;
+
+    function julianDate(dateStr, timeStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const [hh, mm] = timeStr.split(':').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d, hh || 0, mm || 0, 0));
+      return dt.getTime() / 86400000 + 2440587.5;
+    }
+
+    function getLSTHours(jd, lonDeg) {
+      const D = jd - 2451545.0;
+      const gmst = (18.697374558 + 24.06570982441908 * D) % 24;
+      return ((gmst + lonDeg / 15) % 24 + 24) % 24;
+    }
+
+    function raDecToAltAz(raH, decDeg, lstH, latDeg) {
+      const ha = ((lstH - raH) * 15 * Math.PI) / 180;
+      const dec = (decDeg * Math.PI) / 180;
+      const lat = (latDeg * Math.PI) / 180;
+      const sinAlt = Math.sin(dec) * Math.sin(lat) + Math.cos(dec) * Math.cos(lat) * Math.cos(ha);
+      const alt = Math.asin(Math.max(-1, Math.min(1, sinAlt)));
+      const cosAz = (Math.sin(dec) - Math.sin(alt) * Math.sin(lat)) / (Math.cos(alt) * Math.cos(lat) || 1e-9);
+      let az = Math.acos(Math.max(-1, Math.min(1, cosAz)));
+      if (Math.sin(ha) > 0) az = 2 * Math.PI - az;
+      return { altDeg: (alt * 180) / Math.PI, azDeg: (az * 180) / Math.PI };
+    }
+
+    function project(altDeg, azDeg, cx, cy, R) {
+      const r = ((90 - altDeg) / 90) * R;
+      // N at top, E at left (looking up at sky!)
+      const theta = ((azDeg - 90) * Math.PI) / 180;
+      return { x: cx - r * Math.cos(theta), y: cy + r * Math.sin(theta) };
+    }
+
+    function render() {
+      const lat = Number(latIn.value) || 0;
+      const lon = Number(lonIn.value) || 0;
+      const jd = julianDate(dateIn.value || '2026-01-15', timeIn.value || '15:00');
+      const lst = getLSTHours(jd, lon);
+      const lstH = Math.floor(lst), lstM = Math.floor((lst - lstH) * 60);
+      lstOut.textContent = `Local Sidereal Time (LST): ${String(lstH).padStart(2, '0')}h ${String(lstM).padStart(2, '0')}m`;
+
+      const w = canvas.width, h = canvas.height;
+      const cx = w / 2, cy = h / 2, R = w * 0.44;
+      ctx.clearRect(0, 0, w, h);
+
+      // Horizon & altitude rings
+      ctx.strokeStyle = '#2c3a68';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = 'rgba(44, 58, 104, 0.45)';
+      ctx.beginPath(); ctx.arc(cx, cy, R * 0.66, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, R * 0.33, 0, Math.PI * 2); ctx.stroke();
+
+      // Cardinal labels
+      ctx.fillStyle = '#ffb347'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('N', cx, cy - R - 8);
+      ctx.fillText('S', cx, cy + R + 16);
+      ctx.fillText('E', cx - R - 12, cy + 4);
+      ctx.fillText('W', cx + R + 12, cy + 4);
+
+      // Ecliptic curve (obliquity 23.44 deg)
+      ctx.strokeStyle = 'rgba(255, 179, 71, 0.35)';
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      let started = false;
+      for (let ra = 0; ra <= 24; ra += 0.5) {
+        const dec = 23.44 * Math.sin((ra / 24) * Math.PI * 2);
+        const { altDeg, azDeg } = raDecToAltAz(ra, dec, lst, lat);
+        if (altDeg >= 0) {
+          const p = project(altDeg, azDeg, cx, cy, R);
+          if (!started) { ctx.moveTo(p.x, p.y); started = true; } else ctx.lineTo(p.x, p.y);
+        } else started = false;
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Project stars
+      const posMap = {};
+      projectedStars = [];
+      STARS.forEach(s => {
+        const { altDeg, azDeg } = raDecToAltAz(s.ra, s.dec, lst, lat);
+        if (altDeg >= 0) {
+          const p = project(altDeg, azDeg, cx, cy, R);
+          posMap[s.name] = p;
+          projectedStars.push({ ...s, ...p, altDeg, azDeg });
+        }
+      });
+
+      // Asterism lines
+      ctx.strokeStyle = 'rgba(138, 184, 255, 0.35)';
+      ctx.lineWidth = 1;
+      LINES.forEach(([a, b]) => {
+        if (posMap[a] && posMap[b]) {
+          ctx.beginPath(); ctx.moveTo(posMap[a].x, posMap[a].y); ctx.lineTo(posMap[b].x, posMap[b].y); ctx.stroke();
+        }
+      });
+
+      // Draw stars
+      projectedStars.forEach(s => {
+        const rad = Math.max(2, 4.6 - s.mag * 1.1);
+        ctx.fillStyle = s.col;
+        ctx.beginPath(); ctx.arc(s.x, s.y, rad, 0, Math.PI * 2); ctx.fill();
+        if (s.mag < 1.2 || s.name === 'Polaris') {
+          ctx.fillStyle = '#a9b4d6'; ctx.font = '11px sans-serif'; ctx.textAlign = 'left';
+          ctx.fillText(s.name, s.x + rad + 4, s.y + 3);
+        }
+      });
+    }
+
+    canvas.addEventListener('click', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * canvas.width;
+      const y = ((e.clientY - rect.top) / rect.height) * canvas.height;
+      let hit = null, best = 20;
+      for (const s of projectedStars) {
+        const d = Math.hypot(s.x - x, s.y - y);
+        if (d < best) { best = d; hit = s; }
+      }
+      if (!hit) return;
+      starInfo.innerHTML = `<strong>${hit.name}</strong> (V = ${hit.mag})<br>RA ${hit.ra.toFixed(2)}h · Dec ${hit.dec.toFixed(1)}°<br>Alt ${hit.altDeg.toFixed(1)}° · Az ${hit.azDeg.toFixed(1)}°`;
+
+      if (chActive && !chDone) {
+        const msg = document.getElementById('ch-msg');
+        if (hit.name === CHALLENGES[chIdx]) {
+          chIdx++;
+          document.getElementById('ch-score').textContent = `${chIdx} / ${CHALLENGES.length}`;
+          if (chIdx >= CHALLENGES.length) {
+            chDone = true;
+            document.getElementById('ch-prompt').textContent = 'Sky Navigation Complete!';
+            msg.textContent = '✓ All target stars found!';
+            msg.style.color = 'var(--success)';
+            window.parent.postMessage({ type: 'sim-complete', simId: 'sky-view' }, '*');
+          } else {
+            msg.textContent = '✓ Found!';
+            msg.style.color = 'var(--success)';
+            document.getElementById('ch-prompt').textContent = `Challenge ${chIdx + 1}/${CHALLENGES.length}: Click ${CHALLENGES[chIdx]} on the sky dome.`;
+          }
+        } else {
+          msg.textContent = `That was ${hit.name}. Look for ${CHALLENGES[chIdx]}.`;
+          msg.style.color = 'var(--danger)';
+        }
+      }
+    });
+
+    document.querySelectorAll('.preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        latIn.value = btn.dataset.lat;
+        lonIn.value = btn.dataset.lon;
+        render();
+      });
+    });
+    [latIn, lonIn, dateIn, timeIn].forEach(inp => inp.addEventListener('input', render));
+
+    function tick(ts) {
+      if (document.hidden) { lastTs = 0; requestAnimationFrame(tick); return; }
+      if (!rotating) return;
+      if (lastTs) {
+        const [hh, mm] = (timeIn.value || '15:00').split(':').map(Number);
+        const totalMin = (hh * 60 + mm + Math.max(1, Math.round((ts - lastTs) / 30))) % 1440;
+        timeIn.value = `${String(Math.floor(totalMin / 60)).padStart(2, '0')}:${String(totalMin % 60).padStart(2, '0')}`;
+        render();
+      }
+      lastTs = ts;
+      rafId = requestAnimationFrame(tick);
+    }
+    rotBtn.addEventListener('click', () => {
+      rotating = !rotating;
+      rotBtn.textContent = rotating ? '⏸ Pause' : '▶ Rotate Earth';
+      lastTs = 0;
+      if (rotating) rafId = requestAnimationFrame(tick);
+      else if (rafId) cancelAnimationFrame(rafId);
+    });
+
+    document.getElementById('ch-btn').addEventListener('click', () => {
+      chActive = !chActive;
+      document.getElementById('ch-box').classList.toggle('active', chActive);
+      chIdx = 0; chDone = false;
+      document.getElementById('ch-score').textContent = `0 / ${CHALLENGES.length}`;
+      document.getElementById('ch-prompt').textContent = `Challenge 1/${CHALLENGES.length}: Click ${CHALLENGES[0]} on the sky dome.`;
+      document.getElementById('ch-msg').textContent = '';
+    });
+
+    render();
+  
+    // Pause background animation when tab/iframe is hidden
+    document.addEventListener('visibilitychange', () => {
+      if (typeof lastTs !== 'undefined') lastTs = 0;
+    });
+  </script>
+</body>
+</html>

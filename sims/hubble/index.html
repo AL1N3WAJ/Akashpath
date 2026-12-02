@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hubble Expansion &amp; Cosmology Lab · Akashpath</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a1128; --surface: #111a38; --surface-2: #1a2548;
+      --border: #2c3a68; --text: #eaeefb; --muted: #a9b4d6;
+      --accent: #ffb347; --success: #6fdcaa; --danger: #ff9a9a;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 12px; background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; font-size: 14px; }
+    .wrap { max-width: 900px; margin: 0 auto; display: grid; gap: 10px; }
+    .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .canvases { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 640px) { .canvases { grid-template-columns: 1fr; } }
+    canvas { width: 100%; height: auto; display: block; background: #060a18; border: 1px solid var(--border); border-radius: 10px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: grid; gap: 8px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    input[type="range"] { flex: 1; min-width: 120px; accent-color: var(--accent); }
+    button { min-height: 34px; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+    button.primary { background: var(--accent); color: #1c1200; border-color: var(--accent); }
+    .challenge-box { border: 1px solid var(--accent); background: rgba(255,179,71,0.08); border-radius: 10px; padding: 10px; display: none; gap: 8px; }
+    .challenge-box.active { display: grid; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <h1 style="font-size:16px;margin:0;">Hubble–Lemaître Expansion &amp; Scale-Factor $a(t)$ Lab</h1>
+      <button id="ch-btn" class="primary" type="button">Fit H₀ Challenge</button>
+    </div>
+
+    <div class="canvases">
+      <canvas id="hub" width="400" height="270" aria-label="Hubble diagram: recession velocity vs distance"></canvas>
+      <canvas id="cos" width="400" height="270" aria-label="Scale factor a(t) cosmic history"></canvas>
+    </div>
+
+    <div class="panel">
+      <div class="row">
+        <label for="h0">Fit Slope $H_0$ (km/s/Mpc):</label>
+        <input id="h0" type="range" min="40" max="110" step="1" value="60">
+        <span id="h0-val" style="min-width:95px;text-align:right;">60 km/s/Mpc</span>
+      </div>
+      <div class="row">
+        <label for="om">Matter Density $\Omega_m$:</label>
+        <input id="om" type="range" min="0.05" max="1.2" step="0.05" value="0.30">
+        <span id="om-val" style="min-width:55px;text-align:right;">0.30</span>
+      </div>
+      <div class="row">
+        <label for="ol">Dark Energy $\Omega_\Lambda$:</label>
+        <input id="ol" type="range" min="0" max="1.0" step="0.05" value="0.70">
+        <span id="ol-val" style="min-width:55px;text-align:right;">0.70</span>
+      </div>
+      <div id="cos-out" style="color:var(--accent);font-size:13px;">Hubble Time $1/H_0 \approx 16.3\text{ Gyr}$ · Flat ΛCDM ($\Omega_m + \Omega_\Lambda = 1.00$)</div>
+    </div>
+
+    <div id="ch-box" class="challenge-box" aria-live="polite">
+      <strong>Challenge: Drag the $H_0$ slider to fit the observed galaxy data points (gold dots) on the Hubble diagram!</strong>
+      <div class="row" style="justify-content:space-between;">
+        <button id="ch-check" class="primary" type="button">Check Fit</button>
+        <span id="ch-msg"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const hubC = document.getElementById('hub'), hCtx = hubC.getContext('2d');
+    const cosC = document.getElementById('cos'), cCtx = cosC.getContext('2d');
+    const h0In = document.getElementById('h0'), omIn = document.getElementById('om'), olIn = document.getElementById('ol');
+
+    // Synthetic galaxy observations around H0 = 70 km/s/Mpc
+    const GALAXIES = [
+      [15, 1120], [32, 2150], [48, 3420], [65, 4490], [82, 5810], [105, 7280], [128, 9020], [142, 9850]
+    ];
+
+    function render() {
+      const H0 = Number(h0In.value), Om = Number(omIn.value), Ol = Number(olIn.value);
+      const hTimeGyr = 977.8 / H0;
+      document.getElementById('h0-val').textContent = `${H0} km/s/Mpc`;
+      document.getElementById('om-val').textContent = Om.toFixed(2);
+      document.getElementById('ol-val').textContent = Ol.toFixed(2);
+      document.getElementById('cos-out').textContent = `Hubble Time 1/H₀ = ${hTimeGyr.toFixed(1)} Gyr · Ω_tot = ${(Om + Ol).toFixed(2)}`;
+
+      // 1. Hubble Diagram
+      const hw = hubC.width, hh = hubC.height;
+      hCtx.clearRect(0, 0, hw, hh);
+      hCtx.strokeStyle = '#2c3a68'; hCtx.strokeRect(48, 22, hw - 65, hh - 52);
+      const mapHX = (d) => 48 + (d / 160) * (hw - 65);
+      const mapHY = (v) => hh - 30 - (v / 14000) * (hh - 52);
+
+      hCtx.fillStyle = '#a9b4d6'; hCtx.font = '11px sans-serif'; hCtx.textAlign = 'center';
+      hCtx.fillText('Hubble Diagram: v = H₀ d', hw / 2, 14);
+      hCtx.fillText('Distance d (Mpc)', hw / 2, hh - 8);
+
+      // Galaxies
+      hCtx.fillStyle = '#ffb347';
+      GALAXIES.forEach(([d, v]) => {
+        hCtx.beginPath(); hCtx.arc(mapHX(d), mapHY(v), 4, 0, Math.PI * 2); hCtx.fill();
+      });
+
+      // Fit line
+      hCtx.strokeStyle = '#6fdcaa'; hCtx.lineWidth = 2;
+      hCtx.beginPath();
+      hCtx.moveTo(mapHX(0), mapHY(0));
+      hCtx.lineTo(mapHX(160), mapHY(H0 * 160));
+      hCtx.stroke();
+
+      // 2. Scale factor a(t)
+      const cw = cosC.width, ch = cosC.height;
+      cCtx.clearRect(0, 0, cw, ch);
+      cCtx.strokeStyle = '#2c3a68'; cCtx.strokeRect(42, 22, cw - 60, ch - 52);
+      cCtx.fillStyle = '#a9b4d6'; cCtx.font = '11px sans-serif'; cCtx.textAlign = 'center';
+      cCtx.fillText('Cosmic Scale Factor a(t)', cw / 2, 14);
+      cCtx.fillText('Cosmic Time (relative to t₀)', cw / 2, ch - 8);
+
+      // Integrate Friedmann forward & backward from a=1 at tau=0
+      const Ok = 1 - Om - Ol;
+      const step = (a, dir) => {
+        const H = Math.sqrt(Math.max(1e-6, Om / Math.pow(a, 3) + Ok / (a * a) + Ol));
+        return a * H * dir;
+      };
+      const pts = [[0, 1]];
+      let a = 1;
+      for (let t = 0; t > -1.2; t -= 0.02) {
+        a -= step(a, 1) * 0.02;
+        if (a <= 0.02) { pts.unshift([t, 0]); break; }
+        pts.unshift([t, a]);
+      }
+      a = 1;
+      for (let t = 0.02; t <= 1.2; t += 0.02) {
+        a += step(a, 1) * 0.02;
+        if (a > 2.5 || a <= 0.02) break;
+        pts.push([t, a]);
+      }
+
+      const mapCX = (t) => 42 + ((t + 1.2) / 2.4) * (cw - 60);
+      const mapCY = (av) => ch - 30 - (av / 2.4) * (ch - 52);
+      cCtx.strokeStyle = '#8ab8ff'; cCtx.lineWidth = 2.2;
+      cCtx.beginPath();
+      pts.forEach(([t, av], i) => {
+        const px = mapCX(t), py = mapCY(av);
+        if (i === 0) cCtx.moveTo(px, py); else cCtx.lineTo(px, py);
+      });
+      cCtx.stroke();
+      cCtx.fillStyle = '#6fdcaa';
+      cCtx.beginPath(); cCtx.arc(mapCX(0), mapCY(1), 4.5, 0, Math.PI * 2); cCtx.fill();
+    }
+
+    [h0In, omIn, olIn].forEach(el => el.addEventListener('input', render));
+    document.getElementById('ch-btn').addEventListener('click', () => {
+      document.getElementById('ch-box').classList.toggle('active');
+      document.getElementById('ch-msg').textContent = '';
+    });
+    document.getElementById('ch-check').addEventListener('click', () => {
+      const H0 = Number(h0In.value);
+      const msg = document.getElementById('ch-msg');
+      if (Math.abs(H0 - 70) <= 3) {
+        msg.textContent = `✓ Spot on! H₀ ≈ ${H0} km/s/Mpc`;
+        msg.style.color = 'var(--success)';
+        window.parent.postMessage({ type: 'sim-complete', simId: 'hubble' }, '*');
+      } else {
+        msg.textContent = `✗ ${H0} km/s/Mpc is slightly off — align the green line with the gold dots!`;
+        msg.style.color = 'var(--danger)';
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

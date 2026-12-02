@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Akashpath (আকাশপথ) · Free Astronomy &amp; Astrophysics Pathway</title>
+  <meta name="description" content="Akashpath (আকাশপথ) is a free, bilingual (English & Bangla), offline-first astronomy and astrophysics learning pathway from zero to Master's-level readiness.">
+  <meta name="theme-color" content="#0a1128">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Akashpath (আকাশপথ) · Free Astronomy & Astrophysics Pathway">
+  <meta property="og:description" content="170 interactive lessons, 11 physics simulations, spaced-repetition flashcards, and Master's readiness capstone — free, bilingual (EN/বাংলা), and offline-first.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="bn_BD">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "Akashpath (আকাশপথ) — Astronomy & Astrophysics Pathway",
+    "description": "Free, bilingual (English & Bangla), offline-first 4-level astronomy and astrophysics curriculum taking learners from zero to Master's-level readiness.",
+    "provider": {
+      "@type": "Organization",
+      "name": "Akashpath (আকাশপথ)"
+    },
+    "isAccessibleForFree": true,
+    "inLanguage": ["en", "bn"],
+    "educationalLevel": "Beginner to Master's Preparation",
+    "numberOfCredits": 24
+  }
+  </script>
+  <meta name="color-scheme" content="light dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/design.css">
+  <script>
+    try {
+      var raw = localStorage.getItem('akashpath_v1');
+      if (raw) {
+        var st = JSON.parse(raw);
+        if (st?.preferences?.theme && st.preferences.theme !== 'auto') document.documentElement.dataset.theme = st.preferences.theme;
+        if (st?.preferences?.lang) document.documentElement.lang = st.preferences.lang;
+      } else {
+        var t = localStorage.getItem('theme');
+        if (t) document.documentElement.dataset.theme = t;
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main" class="container stack" style="--stack: var(--space-7);">
+    <section class="hero stack" style="--stack: var(--space-4);">
+      <span class="hero__eyebrow" data-i18n="hero.eyebrow">✦ Open-Access Astrophysics Curriculum</span>
+      <h1>Akashpath <span style="color: var(--color-accent);">আকাশপথ</span></h1>
+      <p class="fs-lg measure text-muted" data-i18n="hero.subtitle">
+        A free, bilingual (English &amp; বাংলা), offline-first learning pathway taking curious beginners from naked-eye stargazing to Master's-level astrophysics readiness.
+      </p>
+      <div class="cluster" style="--gap: var(--space-3);">
+        <a id="primary-cta" class="btn btn--primary" href="lesson.html?id=L1-23" data-i18n="hero.cta.start">Start Learning</a>
+        <a class="btn btn--secondary" href="map.html" data-i18n="hero.cta.map">Explore 170-Lesson Map</a>
+      </div>
+      <div id="hero-stats" class="stat-strip" aria-live="polite"></div>
+    </section>
+
+    <section class="stack" aria-labelledby="h-stages">
+      <div class="stack" style="--stack: var(--space-2);">
+        <h2 id="h-stages">The 4-Stage Pathway</h2>
+        <p class="text-muted measure">31 structured modules and 170 lessons (~178 guided hours + 531 practice hours) benchmarked against MIT, Caltech, UC Berkeley, Cambridge, and graduate entrance exams.</p>
+      </div>
+      <div id="stages-grid" class="grid"></div>
+    </section>
+
+    <section class="stack" aria-labelledby="h-features">
+      <h2 id="h-features">Built for Deep Understanding</h2>
+      <div class="grid">
+        <article class="card">
+          <h3 class="card__title">Interactive Physics Labs</h3>
+          <p class="text-muted">Hands-on Canvas 2D &amp; SVG simulations for Moon phases, orbital mechanics, H-R diagrams, blackbody spectra, and cosmology.</p>
+        </article>
+        <article class="card">
+          <h3 class="card__title">Rigorous Math &amp; KaTeX</h3>
+          <p class="text-muted">Every equation from $k = (1-\cos\psi)/2$ to the Friedmann and TOV equations, paired with numeric-tolerance checks.</p>
+        </article>
+        <article class="card">
+          <h3 class="card__title">Offline-First &amp; Private</h3>
+          <p class="text-muted">No accounts, ads, or paywalls. Progress, streaks, and XP live locally in your browser with one-click JSON backup.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { initNav } from './js/nav.js';
+    import { loadState, getEffectiveStreak } from './js/store.js';
+    import { getLevelStats, getNextRecommendedLesson, getRankInfo } from './js/progress.js';
+
+    initNav('home');
+
+    async function renderHome() {
+      const res = await fetch('data/curriculum.json');
+      const curriculum = await res.json();
+      const state = loadState();
+      const levelStats = getLevelStats(curriculum, state);
+      const nextLesson = getNextRecommendedLesson(curriculum, state);
+      const completedCount = Object.keys(state.completedLessons).length;
+      const streak = getEffectiveStreak(state);
+      const rank = getRankInfo(state.xp);
+
+      const cta = document.getElementById('primary-cta');
+      if (cta && nextLesson) {
+        cta.href = `lesson.html?id=${encodeURIComponent(nextLesson.id)}`;
+        cta.textContent = completedCount > 0
+          ? `Continue Learning (${nextLesson.id})`
+          : `Start Learning (${nextLesson.id})`;
+      }
+
+      const statsHost = document.getElementById('hero-stats');
+      if (statsHost) {
+        statsHost.innerHTML = `
+          <div class="stat-box"><span class="stat-box__val">${completedCount} / ${curriculum.lessons.length}</span><span class="stat-box__label">Lessons Completed</span></div>
+          <div class="stat-box"><span class="stat-box__val">${state.xp} XP</span><span class="stat-box__label">Rank: ${rank.current.title}</span></div>
+          <div class="stat-box"><span class="stat-box__val">${streak.current} day${streak.current === 1 ? '' : 's'}</span><span class="stat-box__label">Current Streak${streak.inGrace ? ' (grace active)' : ''}</span></div>
+          <div class="stat-box"><span class="stat-box__val">${curriculum.modules.length}</span><span class="stat-box__label">Curriculum Modules</span></div>
+        `;
+      }
+
+      const stagesGrid = document.getElementById('stages-grid');
+      if (stagesGrid) {
+        stagesGrid.innerHTML = levelStats.map(lvl => `
+          <article class="card card--interactive">
+            <div class="cluster">
+              <span class="badge badge--accent">Level ${lvl.id}</span>
+              <span class="badge">${lvl.total} lessons</span>
+              <span class="badge">${lvl.guidedHours} h</span>
+            </div>
+            <h3 class="card__title">
+              <a class="card__link" href="map.html?level=${lvl.id}">${lvl.name} · ${lvl.nameBn}</a>
+            </h3>
+            <p class="card__meta">${lvl.description}</p>
+            <div class="card__footer progress-field">
+              <label for="prog-l${lvl.id}">Level progress</label>
+              <progress id="prog-l${lvl.id}" class="progress" value="${lvl.pct}" max="100">${lvl.pct}%</progress>
+              <span class="progress-field__value">${lvl.completed}/${lvl.total} (${lvl.pct}%)</span>
+            </div>
+          </article>
+        `).join('');
+      }
+    }
+
+    renderHome().catch(err => console.error('Failed to load home data:', err));
+  </script>
+</body>
+</html>

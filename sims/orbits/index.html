@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two-Body Orbital Sandbox · Akashpath</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a1128; --surface: #111a38; --surface-2: #1a2548;
+      --border: #2c3a68; --text: #eaeefb; --muted: #a9b4d6;
+      --accent: #ffb347; --success: #6fdcaa; --danger: #ff9a9a;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 12px; background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; font-size: 14px; }
+    .wrap { max-width: 900px; margin: 0 auto; display: grid; gap: 10px; }
+    .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; align-items: start; }
+    @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } }
+    canvas { width: 100%; height: auto; display: block; background: #060a18; border: 1px solid var(--border); border-radius: 10px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: grid; gap: 8px; }
+    .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    button { min-height: 34px; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+    button.primary { background: var(--accent); color: #1c1200; border-color: var(--accent); }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .stat { background: var(--surface-2); border-radius: 8px; padding: 6px 8px; }
+    .stat span { font-size: 11px; color: var(--muted); display: block; }
+    .stat strong { color: var(--accent); font-size: 13px; font-variant-numeric: tabular-nums; }
+    .challenge-box { border: 1px solid var(--accent); background: rgba(255,179,71,0.08); border-radius: 10px; padding: 10px; display: none; gap: 6px; }
+    .challenge-box.active { display: grid; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <h1 style="font-size:16px;margin:0;">Two-Body Orbital Sandbox (Velocity-Verlet)</h1>
+      <div class="row">
+        <button id="play-btn" type="button">⏸ Pause</button>
+        <button id="wedge-btn" type="button">Swept Areas: ON</button>
+        <button id="ch-btn" class="primary" type="button">Challenge Mode</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <canvas id="orb" width="500" height="400" aria-label="Two-body Velocity-Verlet orbital integrator"></canvas>
+      <div class="panel">
+        <div class="row">
+          <button type="button" id="preset-circ">Circular (1 AU)</button>
+          <button type="button" id="preset-ell">Elliptical (e=0.5)</button>
+          <button type="button" id="preset-hoh">Transfer Orbit</button>
+        </div>
+        <div class="row">
+          <button type="button" id="dv-minus">−5% Δv</button>
+          <button type="button" id="dv-plus">+5% Δv</button>
+          <button type="button" id="reset-btn">Reset</button>
+        </div>
+        <div class="stats" aria-live="polite">
+          <div class="stat"><span>Eccentricity (e)</span><strong id="st-e">0.000</strong></div>
+          <div class="stat"><span>Semi-major axis (a)</span><strong id="st-a">1.00 AU</strong></div>
+          <div class="stat"><span>Period (T)</span><strong id="st-t">1.00 yr</strong></div>
+          <div class="stat"><span>Specific Energy (E)</span><strong id="st-en">-19.7 AU²/yr²</strong></div>
+          <div class="stat"><span>Ang. Momentum (L)</span><strong id="st-l">6.28 AU²/yr</strong></div>
+          <div class="stat"><span>Radius (r)</span><strong id="st-r">1.00 AU</strong></div>
+        </div>
+        <div id="ch-box" class="challenge-box" aria-live="polite">
+          <strong id="ch-prompt">Challenge 1/2: Circularize the elliptical orbit (reach e &lt; 0.08 using Δv burns).</strong>
+          <div class="row" style="justify-content:space-between;">
+            <button id="ch-check" class="primary" type="button">Verify Orbit</button>
+            <span id="ch-msg"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Units: AU, years, solar masses => G*M = 4*pi^2 AU^3 / yr^2
+    const GM = 4 * Math.PI * Math.PI;
+    const canvas = document.getElementById('orb');
+    const ctx = canvas.getContext('2d');
+
+    let x = 1.0, y = 0.0, vx = 0.0, vy = 2 * Math.PI;
+    let trail = [], wedges = [], wedgePts = [], wedgeTimer = 0;
+    let playing = true, showWedges = true, lastTs = 0;
+
+    let chActive = false, chStep = 0, chDone = false;
+
+    function setState(nx, ny, nvx, nvy) {
+      x = nx; y = ny; vx = nvx; vy = nvy;
+      trail = []; wedges = []; wedgePts = []; wedgeTimer = 0;
+    }
+
+    function stepVerlet(dt) {
+      const r2 = x * x + y * y;
+      const r3 = r2 * Math.sqrt(r2);
+      const ax = -GM * x / r3;
+      const ay = -GM * y / r3;
+
+      const nx = x + vx * dt + 0.5 * ax * dt * dt;
+      const ny = y + vy * dt + 0.5 * ay * dt * dt;
+
+      const nr2 = nx * nx + ny * ny;
+      const nr3 = nr2 * Math.sqrt(nr2);
+      const nax = -GM * nx / nr3;
+      const nay = -GM * ny / nr3;
+
+      vx += 0.5 * (ax + nax) * dt;
+      vy += 0.5 * (ay + nay) * dt;
+      x = nx; y = ny;
+    }
+
+    function computeElements() {
+      const r = Math.hypot(x, y);
+      const v2 = vx * vx + vy * vy;
+      const E = 0.5 * v2 - GM / r;
+      const L = x * vy - y * vx;
+      const a = E < 0 ? -GM / (2 * E) : Infinity;
+      const ex = (vy * L) / GM - x / r;
+      const ey = (-vx * L) / GM - y / r;
+      const e = Math.hypot(ex, ey);
+      const T = a > 0 && isFinite(a) ? Math.pow(a, 1.5) : Infinity;
+      return { r, E, L, a, e, T };
+    }
+
+    function draw() {
+      const w = canvas.width, h = canvas.height, cx = w / 2, cy = h / 2;
+      const scale = 95; // px per AU
+      ctx.clearRect(0, 0, w, h);
+
+      // Reference 1 AU & 1.52 AU (Mars) rings
+      ctx.strokeStyle = 'rgba(115, 132, 189, 0.2)';
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.arc(cx, cy, 1.0 * scale, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, 1.52 * scale, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Swept-area wedges (Kepler's 2nd law)
+      if (showWedges) {
+        wedges.forEach((pts, i) => {
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(111, 220, 170, 0.16)' : 'rgba(138, 184, 255, 0.16)';
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          pts.forEach(p => ctx.lineTo(cx + p[0] * scale, cy - p[1] * scale));
+          ctx.closePath();
+          ctx.fill();
+        });
+      }
+
+      // Trail
+      if (trail.length > 1) {
+        ctx.strokeStyle = '#ffb347';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        trail.forEach((p, i) => {
+          const px = cx + p[0] * scale, py = cy - p[1] * scale;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+      }
+
+      // Star
+      ctx.fillStyle = '#ffd166';
+      ctx.beginPath(); ctx.arc(cx, cy, 9, 0, Math.PI * 2); ctx.fill();
+
+      // Planet
+      const px = cx + x * scale, py = cy - y * scale;
+      ctx.fillStyle = '#4da6ff';
+      ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
+
+      const el = computeElements();
+      document.getElementById('st-e').textContent = el.e.toFixed(3);
+      document.getElementById('st-a').textContent = isFinite(el.a) ? `${el.a.toFixed(2)} AU` : 'Unbound';
+      document.getElementById('st-t').textContent = isFinite(el.T) ? `${el.T.toFixed(2)} yr` : '∞';
+      document.getElementById('st-en').textContent = `${el.E.toFixed(1)}`;
+      document.getElementById('st-l').textContent = `${el.L.toFixed(2)}`;
+      document.getElementById('st-r').textContent = `${el.r.toFixed(2)} AU`;
+    }
+
+    function tick(ts) {
+      if (document.hidden) { lastTs = 0; requestAnimationFrame(tick); return; }
+      if (playing && lastTs) {
+        const dtTotal = Math.min(0.02, (ts - lastTs) / 1000) * 0.25; // yr
+        const sub = 8, h = dtTotal / sub;
+        for (let i = 0; i < sub; i++) stepVerlet(h);
+        trail.push([x, y]);
+        if (trail.length > 420) trail.shift();
+
+        wedgeTimer += dtTotal;
+        wedgePts.push([x, y]);
+        if (wedgeTimer >= 0.1) {
+          wedges.push(wedgePts);
+          if (wedges.length > 6) wedges.shift();
+          wedgePts = [[x, y]];
+          wedgeTimer = 0;
+        }
+        draw();
+      }
+      lastTs = ts;
+      requestAnimationFrame(tick);
+    }
+
+    document.getElementById('preset-circ').addEventListener('click', () => setState(1.0, 0, 0, 2 * Math.PI));
+    document.getElementById('preset-ell').addEventListener('click', () => setState(0.5, 0, 0, Math.sqrt(GM * 3)));
+    document.getElementById('preset-hoh').addEventListener('click', () => {
+      // Hohmann from 1 AU to 1.52 AU
+      const vH = Math.sqrt(GM * (2 / 1.0 - 1 / 1.26));
+      setState(1.0, 0, 0, vH);
+    });
+    document.getElementById('reset-btn').addEventListener('click', () => setState(1.0, 0, 0, 2 * Math.PI));
+    document.getElementById('dv-plus').addEventListener('click', () => { vx *= 1.05; vy *= 1.05; draw(); });
+    document.getElementById('dv-minus').addEventListener('click', () => { vx *= 0.95; vy *= 0.95; draw(); });
+    document.getElementById('play-btn').addEventListener('click', (e) => { playing = !playing; e.target.textContent = playing ? '⏸ Pause' : '▶ Play'; });
+    document.getElementById('wedge-btn').addEventListener('click', (e) => { showWedges = !showWedges; e.target.textContent = `Swept Areas: ${showWedges ? 'ON' : 'OFF'}`; draw(); });
+
+    document.getElementById('ch-btn').addEventListener('click', () => {
+      chActive = !chActive;
+      document.getElementById('ch-box').classList.toggle('active', chActive);
+      chStep = 0; chDone = false;
+      setState(0.5, 0, 0, Math.sqrt(GM * 3)); // start elliptical
+      document.getElementById('ch-prompt').textContent = 'Challenge 1/2: Circularize the orbit (reach e < 0.10 using ±5% Δv burns).';
+      document.getElementById('ch-msg').textContent = '';
+    });
+
+    document.getElementById('ch-check').addEventListener('click', () => {
+      if (chDone) return;
+      const el = computeElements();
+      const msg = document.getElementById('ch-msg');
+      if (chStep === 0) {
+        if (el.e < 0.10) {
+          chStep = 1;
+          setState(1.0, 0, 0, 2 * Math.PI);
+          document.getElementById('ch-prompt').textContent = 'Challenge 2/2: Boost from 1 AU into an outer transfer orbit with a ≥ 1.25 AU!';
+          msg.textContent = '✓ Circularized!'; msg.style.color = 'var(--success)';
+        } else {
+          msg.textContent = `e = ${el.e.toFixed(2)} (need < 0.10)`; msg.style.color = 'var(--danger)';
+        }
+      } else {
+        if (isFinite(el.a) && el.a >= 1.25) {
+          chDone = true;
+          document.getElementById('ch-prompt').textContent = 'Orbital Mechanics Challenges Complete!';
+          msg.textContent = '✓ Transfer achieved!'; msg.style.color = 'var(--success)';
+          window.parent.postMessage({ type: 'sim-complete', simId: 'orbit-sim' }, '*');
+        } else {
+          msg.textContent = `a = ${isFinite(el.a) ? el.a.toFixed(2) : '∞'} AU (need ≥ 1.25 AU)`; msg.style.color = 'var(--danger)';
+        }
+      }
+    });
+
+    draw();
+    requestAnimationFrame(tick);
+  
+    // Pause background animation when tab/iframe is hidden
+    document.addEventListener('visibilitychange', () => {
+      if (typeof lastTs !== 'undefined') lastTs = 0;
+    });
+  </script>
+</body>
+</html>

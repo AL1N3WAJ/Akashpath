@@ -1,0 +1,3334 @@
+{
+  "version": 2,
+  "title": "Akashpath (আকাশপথ) — Astronomy & Astrophysics Pathway",
+  "levels": [
+    {
+      "id": 1,
+      "slug": "foundations",
+      "name": "Foundations",
+      "nameBn": "ভিত্তি",
+      "description": "Night-sky fluency, solar system & cosmic literacy, quantitative toolkit, and math/physics/Python on-ramps."
+    },
+    {
+      "id": 2,
+      "slug": "intermediate",
+      "name": "Intermediate",
+      "nameBn": "মধ্যবর্তী",
+      "description": "Scaling-based astrophysics with calculus-aware derivations, E&M, and modern-physics bridge."
+    },
+    {
+      "id": 3,
+      "slug": "advanced",
+      "name": "Advanced",
+      "nameBn": "উচ্চতর",
+      "description": "Vector calculus/ODE bridge, upper-division astrophysics, and Python data analysis portfolio."
+    },
+    {
+      "id": 4,
+      "slug": "masters-prep",
+      "name": "Masters-prep",
+      "nameBn": "মাস্টার্স প্রস্তুতি",
+      "description": "Graduate-assumed math & physics core, fluids, GR, cosmology, and research capstone."
+    }
+  ],
+  "modules": [
+    {
+      "id": "1.0",
+      "level": 1,
+      "name": "Quantitative Toolkit for Beginners"
+    },
+    {
+      "id": "1.1",
+      "level": 1,
+      "name": "The Sky & Celestial Coordinates"
+    },
+    {
+      "id": "1.2",
+      "level": 1,
+      "name": "Earth, Moon & Eclipses"
+    },
+    {
+      "id": "1.3",
+      "level": 1,
+      "name": "The Solar System & Planetary Diversity"
+    },
+    {
+      "id": "1.4",
+      "level": 1,
+      "name": "Light, Telescopes & Observing Tools"
+    },
+    {
+      "id": "1.5",
+      "level": 1,
+      "name": "Stars, Galaxies & Cosmic Scale"
+    },
+    {
+      "id": "1.6",
+      "level": 1,
+      "name": "Math, Mechanics & Programming On-Ramp"
+    },
+    {
+      "id": "2.1",
+      "level": 2,
+      "name": "Gravity & Orbital Mechanics"
+    },
+    {
+      "id": "2.2",
+      "level": 2,
+      "name": "Radiation, Blackbodies & Spectroscopy"
+    },
+    {
+      "id": "2.3",
+      "level": 2,
+      "name": "Telescopes, Detectors & Photometry"
+    },
+    {
+      "id": "2.4",
+      "level": 2,
+      "name": "Stellar Properties, Binaries & the H-R Diagram"
+    },
+    {
+      "id": "2.5",
+      "level": 2,
+      "name": "Exoplanets & Planetary Atmospheres"
+    },
+    {
+      "id": "2.6",
+      "level": 2,
+      "name": "Milky Way, Galaxies & Expanding Universe"
+    },
+    {
+      "id": "2.7",
+      "level": 2,
+      "name": "Bridge to Level 3: E&M & Modern Physics"
+    },
+    {
+      "id": "3.0",
+      "level": 3,
+      "name": "Mathematical Methods Bridge: Vector Calculus & ODEs"
+    },
+    {
+      "id": "3.1",
+      "level": 3,
+      "name": "Radiative Transfer & Stellar Atmospheres"
+    },
+    {
+      "id": "3.2",
+      "level": 3,
+      "name": "Stellar Structure, Degeneracy, Nucleosynthesis & Evolution"
+    },
+    {
+      "id": "3.3",
+      "level": 3,
+      "name": "Compact Objects & High-Energy Astrophysics"
+    },
+    {
+      "id": "3.4",
+      "level": 3,
+      "name": "Interstellar Medium, Star & Planet Formation"
+    },
+    {
+      "id": "3.5",
+      "level": 3,
+      "name": "Galactic Dynamics & Active Galactic Nuclei"
+    },
+    {
+      "id": "3.6",
+      "level": 3,
+      "name": "Observational Techniques, Statistics & Python Astro Lab"
+    },
+    {
+      "id": "4.1",
+      "level": 4,
+      "name": "Mathematical Methods: Linear Algebra, Complex Analysis & Transforms"
+    },
+    {
+      "id": "4.2",
+      "level": 4,
+      "name": "Mathematical Methods: Sturm–Liouville, PDEs & Special Functions"
+    },
+    {
+      "id": "4.3",
+      "level": 4,
+      "name": "Classical Mechanics & Special Relativity"
+    },
+    {
+      "id": "4.4",
+      "level": 4,
+      "name": "Electromagnetism & Radiative Processes"
+    },
+    {
+      "id": "4.5",
+      "level": 4,
+      "name": "Thermodynamics & Classical Statistical Mechanics"
+    },
+    {
+      "id": "4.6",
+      "level": 4,
+      "name": "Quantum Mechanics & Atomic/Nuclear/Particle Physics"
+    },
+    {
+      "id": "4.6b",
+      "level": 4,
+      "name": "Quantum Statistics, Degenerate Matter & Detectors"
+    },
+    {
+      "id": "4.7",
+      "level": 4,
+      "name": "Astrophysical Fluid Dynamics & MHD"
+    },
+    {
+      "id": "4.8",
+      "level": 4,
+      "name": "General Relativity, Relativistic Astrophysics & Cosmology"
+    },
+    {
+      "id": "4.9",
+      "level": 4,
+      "name": "Graduate Readiness & Entrance-Exam Capstones"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "L1-23",
+      "level": 1,
+      "module": "1.0",
+      "title": "Scientific Notation, Astronomical Units & Estimation",
+      "outcomes": [
+        "Convert between meters, AU, light-years, and parsecs fluently.",
+        "Perform order-of-magnitude (Fermi) estimates using powers of ten.",
+        "Check physical formulas using dimensional analysis."
+      ],
+      "prerequisites": [],
+      "estimatedMinutes": 40,
+      "practiceHours": 0.5,
+      "interactive": "**Quiz**: Cosmic Fermi-Estimation & Unit-Conversion Drill"
+    },
+    {
+      "id": "L1-24",
+      "level": 1,
+      "module": "1.0",
+      "title": "Angular Measure, Small Angles & Angular Size",
+      "outcomes": [
+        "Convert fluently between degrees, arcminutes, arcseconds, and radians.",
+        "Apply the small-angle formula to relate angular size, physical size, and distance.",
+        "Use angular size to estimate the sizes of the Moon, Sun, and planets and to reason about angular resolution."
+      ],
+      "prerequisites": [
+        "L1-23"
+      ],
+      "estimatedMinutes": 30,
+      "practiceHours": 0.5,
+      "interactive": "**Simulation**: Small-Angle & Angular-Size Calculator"
+    },
+    {
+      "id": "L1-24a",
+      "level": 1,
+      "module": "1.0",
+      "title": "Parallax, Parsecs & Logarithmic Scales",
+      "outcomes": [
+        "Compute stellar distance in parsecs from annual parallax in arcseconds.",
+        "Interpret logarithmic plots and base-10 scales used throughout astronomy.",
+        "Explain how a logarithmic brightness scale maps flux ratios to differences qualitatively."
+      ],
+      "prerequisites": [
+        "L1-24"
+      ],
+      "estimatedMinutes": 35,
+      "practiceHours": 0.5,
+      "interactive": "**Simulation**: Stellar Parallax Baseline & Log-Scale Explorer"
+    },
+    {
+      "id": "L1-01",
+      "level": 1,
+      "module": "1.1",
+      "title": "Mapping the Night Sky: Constellations & Asterisms",
+      "outcomes": [
+        "Distinguish official IAU constellations from informal asterisms.",
+        "Locate bright guide stars using star-hopping patterns.",
+        "Explain why different constellations appear in northern vs. southern hemispheres."
+      ],
+      "prerequisites": [],
+      "estimatedMinutes": 25,
+      "practiceHours": 0.5,
+      "interactive": "**Game**: Star-Hopping Constellation Finder (Canvas 2D sky canvas)"
+    },
+    {
+      "id": "L1-02",
+      "level": 1,
+      "module": "1.1",
+      "title": "The Celestial Sphere: Altitude, Azimuth & Horizon",
+      "outcomes": [
+        "Define zenith, nadir, meridian, altitude, and azimuth.",
+        "Convert a visual sky direction into approximate Alt-Az coordinates.",
+        "Predict how a star's altitude changes with observer latitude."
+      ],
+      "prerequisites": [
+        "L1-01"
+      ],
+      "estimatedMinutes": 30,
+      "practiceHours": 0.5,
+      "interactive": "**Simulation**: Interactive 3D/SVG Horizon & Celestial Dome"
+    },
+    {
+      "id": "L1-03",
+      "level": 1,
+      "module": "1.1",
+      "title": "Equatorial Coordinates: Right Ascension & Declination",
+      "outcomes": [
+        "Explain how RA and Dec mirror terrestrial longitude and latitude.",
+        "Read RA in hours-minutes-seconds and Dec in degrees-arcminutes-arcseconds.",
+        "Identify the vernal equinox as the zero point of Right Ascension."
+      ],
+      "prerequisites": [
+        "L1-02",
+        "L1-24"
+      ],
+      "estimatedMinutes": 30,
+      "practiceHours": 0.5,
+      "interactive": "**Simulation**: Dual-Grid Sky Globe (Alt-Az vs. RA/Dec toggle)"
+    },
+    {
+      "id": "L1-04",
+      "level": 1,
+      "module": "1.1",
+      "title": "Daily & Annual Sky Motion: Solar vs. Sidereal Time",
+      "outcomes": [
+        "Differentiate a 24 h solar day from a 23 h 56 m sidereal day.",
+        "Explain why stars rise ~4 minutes earlier each night.",
+        "Describe Earth's axial precession and its 26,000-year cycle."
+      ],
+      "prerequisites": [
+        "L1-03"
+      ],
+      "estimatedMinutes": 30,
+      "practiceHours": 0.5,
+      "interactive": "**Simulation**: Solar vs. Sidereal Clock & Sky Scrubber"
+    },
+    {
+      "id": "L1-05",
+      "level": 1,
+      "module": "1.2",
+      "title": "Why We Have Seasons: Axial Tilt & Insolation",
+      "outcomes": [
+        "Refute the distance misconception using Earth's perihelion date.",
+        "Relate Earth's 23.4° axial tilt to sun-angle and day length at solstices and equinoxes.",
+        "Compare seasonal sun paths at the equator, mid-latitudes, and poles."
+      ],
+      "prerequisites": [
+        "L1-02"
+      ],
+      "estimatedMinutes": 25,
+      "practiceHours": 0.5,
+      "interactive": "**Simulation**: Earth Orbit & Sun-Angle Insolation Slider"
+    },
+    {
+      "id": "L1-06",
+      "level": 1,
+      "module": "1.2",
+      "title": "Phases of the Moon & Synchronous Rotation",
+      "outcomes": [
+        "Predict the Moon's phase and rise/set times from the Sun–Earth–Moon angle.",
+        "Distinguish synodic (29.5 d) and sidereal (27.3 d) lunar months.",
+        "Explain why the same lunar hemisphere always faces Earth."
+      ],
+      "prerequisites": [
+        "L1-04"
+      ],
+      "estimatedMinutes": 30,
+      "practiceHours": 0.5,
+      "interactive": "**Game**: Lunar Phase & Rise-Time Predictor Challenge"
+    },
+    {
+      "id": "L1-07",
+      "level": 1,
+      "module": "1.2",
+      "title": "Solar & Lunar Eclipses and the Line of Nodes",
+      "outcomes": [
+        "Explain why eclipses do not occur every new and full moon due to the 5.1° orbital inclination.",
+        "Contrast total, annular, and partial solar eclipses using umbra and penumbra geometry.",
+        "Explain why a totally eclipsed Moon appears copper-red."
+      ],
+      "prerequisites": [
+        "L1-06"
+      ],
+      "estimatedMinutes": 30,
+      "practiceHours": 0.5,
+      "interactive": "**Simulation**: Eclipse Geometry & Orbital Node Tilter"
+    },
+    {
+      "id": "L1-08",
+      "level": 1,
+      "module": "1.2",
+      "title": "Tides & Earth–Moon Angular Momentum",
+      "outcomes": [
+        "Explain why there are two tidal bulges on Earth each day.",
+        "Differentiate spring tides from neap tides based on Sun–Moon alignment.",
+        "Describe how tidal friction slows Earth's rotation and causes lunar recession."
+      ],
+      "prerequisites": [
+        "L1-06"
+      ],
+      "estimatedMinutes": 25,
+      "practiceHours": 0.5,
+      "interactive": "**Quiz**: Interactive Tidal-Bulge & Phase Matching Quiz"
+    },
+    {
+      "id": "L1-09",
+      "level": 1,
+      "module": "1.3",
+      "title": "Architecture of the Solar System & Planetary Motion",
+      "outcomes": [
+        "Contrast the inner terrestrial planets with the outer gas and ice giants.",
+        "Explain apparent retrograde motion of superior planets geometrically.",
+        "Distinguish inferior vs. superior planetary configurations (elongation, opposition, conjunction)."
+      ],
+      "prerequisites": [
+        "L1-04"
+      ],
+      "estimatedMinutes": 30,
+      "practiceHours": 0.5,
+      "interactive": "**Simulation**: Heliocentric vs. Geocentric Retrograde Loop Visualizer"
+    },
+    {
+      "id": "L1-10",
+      "level": 1,
+      "module": "1.3",
+      "title": "Terrestrial Worlds: Surfaces, Interiors & Atmospheres",
+      "outcomes": [
+        "Identify the four main geological processes shaping terrestrial planets.",
+        "Compare greenhouse warming on Venus, Earth, and Mars.",
+        "Explain how planetary size governs internal cooling and magnetic fields."
+      ],
+      "prerequisites": [
+        "L1-09"
+      ],
+      "estimatedMinutes": 35,
+      "practiceHours": 0.5,
+      "interactive": "**Quiz**: Planetary Forensics — Identify the World from Clues"
+    },
+    {
+      "id": "L1-11",
+      "level": 1,
+      "module": "1.3",
+      "title": "Gas Giants, Ice Giants & Ring Systems",
+      "outcomes": [
+        "Contrast the internal compositions of Jupiter/Saturn with Uranus/Neptune.",
+        "Explain how planetary rings form and stay inside the Roche limit.",
+        "Identify key giant-planet moons (Io, Europa, Titan, Enceladus) and their energy sources."
+      ],
+      "prerequisites": [
+        "L1-09"
+      ],
+      "estimatedMinutes": 35,
+      "practiceHours": 0.5,
+      "interactive": "**Simulation**: Giant-Planet Cross-Section & Moon Explorer"
+    },
+    {
+      "id": "L1-12",
+      "level": 1,
+      "module": "1.3",
+      "title": "Small Bodies: Asteroids, Comets, Kuiper Belt & Oort Cloud",
+      "outcomes": [
+        "Distinguish asteroids, Kuiper Belt objects, and Oort Cloud comets by orbit and composition.",
+        "Explain why comets form separate dust and ion tails pointing away from the Sun.",
+        "Relate meteoroid streams from comets to annual meteor showers."
+      ],
+      "prerequisites": [
+        "L1-09"
+      ],
+      "estimatedMinutes": 30,
+      "practiceHours": 0.5,
+      "interactive": "**Simulation**: Comet Orbit & Dual-Tail Solar Wind Visualizer"
+    },
+    {
+      "id": "L1-13",
+      "level": 1,
+      "module": "1.3",
+      "title": "Origins of the Solar System: The Nebular Hypothesis",
+      "outcomes": [
+        "Trace how a collapsing molecular cloud flattens into a protoplanetary disk.",
+        "Explain how the frost line divides rocky planetesimals from icy giant cores.",
+        "Cite observational evidence (coplanar orbits, cratering, meteorites) supporting nebular formation."
+      ],
+      "prerequisites": [
+        "L1-10",
+        "L1-11",
+        "L1-12"
+      ],
+      "estimatedMinutes": 30,
+      "practiceHours": 0.5,
+      "interactive": "**Simulation**: Protoplanetary Disk Temperature & Frost-Line Builder"
+    },
+    {
+      "id": "L1-14",
+      "level": 1,
+      "module": "1.4",
+      "title": "The Electromagnetic Spectrum: Light as Cosmic Messenger",
+      "outcomes": [
+        "Order the EM spectrum by wavelength, frequency, and photon energy.",
+        "Identify which bands penetrate Earth's atmosphere (atmospheric windows).",
+        "Match astronomical phenomena to the wavelengths where they shine brightest.",
+        "Explain qualitatively the magnitude scale (smaller number = brighter; 5 magnitudes = 100× in flux; naked-eye limit ≈ 6)."
+      ],
+      "prerequisites": [
+        "L1-01",
+        "L1-24a"
+      ],
+      "estimatedMinutes": 30,
+      "practiceHours": 0.5,
+      "interactive": "**Simulation**: Multi-Wavelength Sky Slider (Radio to Gamma-Ray)"
+    },
+    {
+      "id": "L1-15",
+      "level": 1,
+      "module": "1.4",
+      "title": "How Telescopes Work: Refractors, Reflectors & Aperture",
+      "outcomes": [
+        "Explain why light-gathering power (aperture area) matters more than magnification.",
+        "Compare refracting, Newtonian, and Cassegrain optical designs.",
+        "Describe how focal length and eyepiece choice determine field of view and magnification."
+      ],
+      "prerequisites": [
+        "L1-14"
+      ],
+      "estimatedMinutes": 35,
+      "practiceHours": 0.5,
+      "interactive": "**Simulation**: Virtual Telescope Ray-Tracer & Eyepiece Simulator"
+    },
+    {
+      "id": "L1-16",
+      "level": 1,
+      "module": "1.4",
+      "title": "Seeing, Light Pollution & Space Observatories",
+      "outcomes": [
+        "Explain how atmospheric turbulence causes twinkling (seeing) and limits resolution.",
+        "Use the Bortle scale to evaluate dark-sky observing conditions.",
+        "Justify why infrared, UV, and X-ray observatories must operate from space."
+      ],
+      "prerequisites": [
+        "L1-14",
+        "L1-15"
+      ],
+      "estimatedMinutes": 30,
+      "practiceHours": 0.5,
+      "interactive": "**Game**: Site-Selection Game — Place Your Observatory (Ground vs. Space)"
+    },
+    {
+      "id": "L1-17",
+      "level": 1,
+      "module": "1.4",
+      "title": "Practical Naked-Eye & Binocular Observing",
+      "outcomes": [
+        "Plan an observing session using dark adaptation and red-light preservation.",
+        "Interpret binocular specifications (e.g., 7×50 vs. 10×50) and exit pupil.",
+        "Record basic field observations (time, sky quality, object sketch/notes)."
+      ],
+      "prerequisites": [
+        "L1-02",
+        "L1-15",
+        "L1-16"
+      ],
+      "estimatedMinutes": 30,
+      "practiceHours": 0.5,
+      "interactive": "**Game**: Virtual Binocular Messier Hunt under Varying Bortle Skies"
+    },
+    {
+      "id": "L1-18",
+      "level": 1,
+      "module": "1.5",
+      "title": "Our Sun: Anatomy of an Ordinary Star",
+      "outcomes": [
+        "Label the solar core, radiative zone, convective zone, photosphere, chromosphere, and corona.",
+        "Explain qualitatively how hydrogen fusion powers the Sun.",
+        "Connect sunspots, solar flares, and coronal mass ejections to the 11-year magnetic cycle."
+      ],
+      "prerequisites": [
+        "L1-14"
+      ],
+      "estimatedMinutes": 35,
+      "practiceHours": 0.5,
+      "interactive": "**Simulation**: Interactive Cutaway Sun & Sunspot Cycle Explorer"
+    },
+    {
+      "id": "L1-19",
+      "level": 1,
+      "module": "1.5",
+      "title": "Reading Starlight: Color, Temperature & Spectral Fingerprints",
+      "outcomes": [
+        "Relate a star's color directly to its surface temperature.",
+        "Distinguish continuous, emission, and absorption spectra.",
+        "Explain how absorption lines reveal a star's chemical composition."
+      ],
+      "prerequisites": [
+        "L1-14",
+        "L1-18"
+      ],
+      "estimatedMinutes": 35,
+      "practiceHours": 0.5,
+      "interactive": "**Game**: Spectral Detective — Match Mystery Starlight to Elements"
+    },
+    {
+      "id": "L1-20",
+      "level": 1,
+      "module": "1.5",
+      "title": "Lives & Deaths of Stars: From Nebulae to Remnants",
+      "outcomes": [
+        "Contrast the evolutionary endpoints of low-mass (<8 M☉) and high-mass (>8 M☉) stars.",
+        "Describe red giants, planetary nebulae, white dwarfs, supernovae, neutron stars, and black holes.",
+        "Explain why massive stars live far shorter lives than low-mass stars."
+      ],
+      "prerequisites": [
+        "L1-18",
+        "L1-19"
+      ],
+      "estimatedMinutes": 40,
+      "practiceHours": 0.5,
+      "interactive": "**Simulation**: Stellar Life-Cycle Mass Slider (0.1 M☉ to 40 M☉)"
+    },
+    {
+      "id": "L1-21",
+      "level": 1,
+      "module": "1.5",
+      "title": "The Milky Way & the Zoo of Galaxies",
+      "outcomes": [
+        "Sketch the Milky Way's bulge, thin/thick disk, spiral arms, and halo.",
+        "Classify spiral, elliptical, lenticular, and irregular galaxies using the Hubble sequence.",
+        "Describe how galaxy mergers reshape morphology and trigger starbursts."
+      ],
+      "prerequisites": [
+        "L1-20"
+      ],
+      "estimatedMinutes": 35,
+      "practiceHours": 0.5,
+      "interactive": "**Game**: Galaxy Zoo Classifier Mini-Game"
+    },
+    {
+      "id": "L1-22",
+      "level": 1,
+      "module": "1.5",
+      "title": "The Expanding Universe & Cosmic Scale",
+      "outcomes": [
+        "Order cosmic scales from Earth to the observable universe in powers of ten.",
+        "Explain Hubble's expansion using the stretching-space analogy rather than an explosion in space.",
+        "Identify the Cosmic Microwave Background as relic light from the early universe."
+      ],
+      "prerequisites": [
+        "L1-21"
+      ],
+      "estimatedMinutes": 35,
+      "practiceHours": 0.5,
+      "interactive": "**Simulation**: Powers-of-Ten Cosmic Zoom & Expanding Grid"
+    },
+    {
+      "id": "L1-25",
+      "level": 1,
+      "module": "1.6",
+      "title": "Newtonian Mechanics Essentials: Forces, Energy & Angular Momentum",
+      "outcomes": [
+        "Apply Newton's three laws to one- and two-dimensional force problems, including uniform circular motion.",
+        "Use work–energy and momentum conservation to solve collision and potential-energy problems.",
+        "Relate angular-momentum conservation and simple harmonic motion to orbiting and oscillating systems."
+      ],
+      "prerequisites": [
+        "L1-24a"
+      ],
+      "estimatedMinutes": 60,
+      "practiceHours": 3.0,
+      "interactive": "**Simulation**: Force, Energy & Angular-Momentum Sandbox (Spinning Skater & Orbit Toy)"
+    },
+    {
+      "id": "L1-26",
+      "level": 1,
+      "module": "1.6",
+      "title": "Calculus I for Astrophysics: Derivatives, Series & Approximations",
+      "outcomes": [
+        "Compute derivatives of polynomial, exponential, logarithmic, and trigonometric functions and interpret them as rates of change.",
+        "Use Taylor and binomial expansions to linearize functions (e.g., $(1+x)^n \\approx 1 + nx$).",
+        "Manipulate complex numbers with Euler's formula and use 2×2 matrix and determinant basics."
+      ],
+      "prerequisites": [
+        "L1-24a"
+      ],
+      "estimatedMinutes": 70,
+      "practiceHours": 3.5,
+      "interactive": "**Quiz**: Derivative, Series & Linearization Drill (step-checked; pair with a full external single-variable calculus course)"
+    },
+    {
+      "id": "L1-27",
+      "level": 1,
+      "module": "1.6",
+      "title": "Calculus II for Astrophysics: Integrals & First-Order ODEs",
+      "outcomes": [
+        "Evaluate definite and indefinite integrals, including substitution and integrals of power laws and exponentials.",
+        "Solve separable and linear first-order ODEs (e.g., exponential atmosphere $dP/dz = -P/H$, radioactive decay).",
+        "Interpret an integral as an accumulated quantity (e.g., potential energy from force) and integrate numerically (trapezoid, Simpson)."
+      ],
+      "prerequisites": [
+        "L1-26"
+      ],
+      "estimatedMinutes": 70,
+      "practiceHours": 3.5,
+      "interactive": "**Simulation**: Area-Under-the-Curve & Separable-ODE Explorer"
+    },
+    {
+      "id": "L1-28",
+      "level": 1,
+      "module": "1.6",
+      "title": "Thermal Physics Essentials: Gas Laws, Equipartition & the Boltzmann Factor",
+      "outcomes": [
+        "Apply the ideal gas law $P = nkT$, define mean molecular weight $\\mu$, and relate temperature to mean kinetic energy by equipartition.",
+        "Sketch and use the Maxwell–Boltzmann speed distribution to find typical and most-probable speeds.",
+        "Use the Boltzmann factor to compare populations of two energy levels, and explain adiabatic compression and the adiabatic index $\\gamma$."
+      ],
+      "prerequisites": [
+        "L1-25",
+        "L1-26"
+      ],
+      "estimatedMinutes": 55,
+      "practiceHours": 3.0,
+      "interactive": "**Simulation**: Gas-in-a-Box Maxwell–Boltzmann & Boltzmann-Factor Explorer"
+    },
+    {
+      "id": "L1-29",
+      "level": 1,
+      "module": "1.6",
+      "title": "Galactic & Ecliptic Coordinates, Frame Rotations & Time Systems",
+      "outcomes": [
+        "Define Galactic longitude/latitude and ecliptic longitude/latitude and locate the Galactic centre and poles in RA/Dec.",
+        "Convert between coordinate systems using rotation matrices or library routines.",
+        "Distinguish UTC, Julian Date, and barycentric time (BJD) and explain why light-travel-time corrections matter for timing."
+      ],
+      "prerequisites": [
+        "L1-03",
+        "L1-24",
+        "L1-26"
+      ],
+      "estimatedMinutes": 50,
+      "practiceHours": 2.5,
+      "interactive": "**Simulation**: Multi-Frame Sky Globe (Equatorial / Galactic / Ecliptic) with Time-System Converter"
+    },
+    {
+      "id": "L1-30",
+      "level": 1,
+      "module": "1.6",
+      "title": "Special Relativity Essentials (Algebra Level)",
+      "outcomes": [
+        "Apply time dilation, length contraction, and relativistic velocity addition to simple problems.",
+        "Use $E = mc^2$ and $E^2 = p^2c^2 + m^2c^4$ for mass defects and photon energy.",
+        "Compute relativistic Doppler shift and aberration and identify when $v/c$ makes them non-negligible."
+      ],
+      "prerequisites": [
+        "L1-25",
+        "L1-26"
+      ],
+      "estimatedMinutes": 55,
+      "practiceHours": 3.0,
+      "interactive": "**Simulation**: Lorentz-Factor, Doppler & Aberration Explorer"
+    },
+    {
+      "id": "L1-31",
+      "level": 1,
+      "module": "1.6",
+      "title": "Python & Jupyter Primer: Variables, Loops, Functions & Version Control",
+      "outcomes": [
+        "Write and run Python scripts and Jupyter notebooks using variables, lists, loops, conditionals, and functions.",
+        "Read tracebacks and debug common errors.",
+        "Use git to commit, branch, and push a small project to a public repository."
+      ],
+      "prerequisites": [
+        "L1-24a"
+      ],
+      "estimatedMinutes": 60,
+      "practiceHours": 3.0,
+      "interactive": "**Simulation**: In-Browser Pyodide Coding Sandbox with Auto-Graded Exercises"
+    },
+    {
+      "id": "L1-32",
+      "level": 1,
+      "module": "1.6",
+      "title": "NumPy, Matplotlib & astropy.units: Working with Real Data",
+      "outcomes": [
+        "Manipulate NumPy arrays, vectorized operations, and boolean masks.",
+        "Load a CSV/FITS table of real stellar data and produce labeled Matplotlib plots (log axes, error bars).",
+        "Use astropy.units to carry units through astronomical calculations."
+      ],
+      "prerequisites": [
+        "L1-26",
+        "L1-31"
+      ],
+      "estimatedMinutes": 60,
+      "practiceHours": 3.0,
+      "interactive": "**Simulation**: Pyodide Notebook — Plot a Gaia H-R Diagram from a Catalog Subset"
+    },
+    {
+      "id": "L1-33",
+      "level": 1,
+      "module": "1.6",
+      "title": "Probability & Statistics Essentials: Distributions, Uncertainty & Likelihood",
+      "outcomes": [
+        "Compute mean, variance, and standard error and interpret Gaussian and Poisson distributions.",
+        "Apply the central limit theorem and propagate simple uncertainties by hand.",
+        "Explain likelihood and maximum-likelihood estimation intuitively for a Gaussian mean."
+      ],
+      "prerequisites": [
+        "L1-27",
+        "L1-32"
+      ],
+      "estimatedMinutes": 65,
+      "practiceHours": 3.0,
+      "interactive": "**Simulation**: Random-Sampling, CLT & Poisson-Counts Lab (Pyodide)"
+    },
+    {
+      "id": "L2-01",
+      "level": 2,
+      "module": "2.1",
+      "title": "Kepler's Three Laws of Planetary Motion",
+      "outcomes": [
+        "Compute semi-major axis, eccentricity, perihelion, and aphelion of an ellipse.",
+        "Connect Kepler's second law qualitatively to conservation of angular momentum.",
+        "Apply $P^2 = a^3$ to solar system planets, asteroids, and comets."
+      ],
+      "prerequisites": [
+        "L1-09",
+        "L1-23",
+        "L1-25"
+      ],
+      "estimatedMinutes": 45,
+      "practiceHours": 1.5,
+      "interactive": "**Simulation**: Interactive Keplerian Orbit & Equal-Areas Sweeper"
+    },
+    {
+      "id": "L2-02",
+      "level": 2,
+      "module": "2.1",
+      "title": "Newton's Law of Gravitation & Generalized Kepler's Law",
+      "outcomes": [
+        "Formulate and apply circular orbital velocity and escape velocity using Newtonian energy and force balance.",
+        "Apply Newton's form of Kepler's third law to weigh stars and planets.",
+        "Compute the center of mass (barycenter) of a two-body system."
+      ],
+      "prerequisites": [
+        "L2-01",
+        "L1-25",
+        "L1-27"
+      ],
+      "estimatedMinutes": 50,
+      "practiceHours": 1.5,
+      "interactive": "**Simulation**: Two-Body Barycenter & Orbital Velocity Sandbox"
+    },
+    {
+      "id": "L2-03",
+      "level": 2,
+      "module": "2.1",
+      "title": "Orbital Energy, Conic Sections & Vis-Viva Equation",
+      "outcomes": [
+        "Classify bound (elliptical/circular), parabolic, and hyperbolic trajectories by specific energy.",
+        "Use the vis-viva equation to compute speed anywhere along an orbit.",
+        "Design a Hohmann transfer orbit between two circular planetary orbits."
+      ],
+      "prerequisites": [
+        "L2-02"
+      ],
+      "estimatedMinutes": 50,
+      "practiceHours": 1.5,
+      "interactive": "**Game**: Mission Planner — Launch a Hohmann Transfer to Mars"
+    },
+    {
+      "id": "L2-04",
+      "level": 2,
+      "module": "2.1",
+      "title": "Tidal Forces, Roche Limit & Lagrange Points",
+      "outcomes": [
+        "Verify the inverse-cube scaling of differential tidal acceleration via algebraic expansion and dimensional reasoning.",
+        "Calculate the rigid-body Roche limit for a satellite orbiting a planet.",
+        "Locate the five Lagrange points (L1–L5) and explain why JWST orbits L2."
+      ],
+      "prerequisites": [
+        "L2-02",
+        "L1-26"
+      ],
+      "estimatedMinutes": 45,
+      "practiceHours": 1.5,
+      "interactive": "**Simulation**: Effective Potential Contour Map & Lagrange Point Explorer"
+    },
+    {
+      "id": "L2-06",
+      "level": 2,
+      "module": "2.2",
+      "title": "Electromagnetic Waves, Flux & Inverse-Square Law",
+      "outcomes": [
+        "Relate wavelength, frequency, wave speed, and photon energy ($E = hc/\\lambda$).",
+        "Distinguish luminosity from apparent flux and apply $F = L / (4\\pi d^2)$.",
+        "Compute photon arrival rates from flux and wavelength."
+      ],
+      "prerequisites": [
+        "L1-14",
+        "L1-23"
+      ],
+      "estimatedMinutes": 45,
+      "practiceHours": 1.5,
+      "interactive": "**Quiz**: Flux, Luminosity & Photon-Count Problem Set"
+    },
+    {
+      "id": "L2-07",
+      "level": 2,
+      "module": "2.2",
+      "title": "Blackbody Radiation: Planck, Wien & Stefan–Boltzmann",
+      "outcomes": [
+        "Interpret Planck curves as a function of temperature and wavelength.",
+        "Apply Wien's displacement law to determine stellar effective temperature from peak wavelength.",
+        "Use the Stefan–Boltzmann law ($L = 4\\pi R^2 \\sigma T^4$) to estimate stellar radii."
+      ],
+      "prerequisites": [
+        "L2-06"
+      ],
+      "estimatedMinutes": 50,
+      "practiceHours": 1.5,
+      "interactive": "**Simulation**: Interactive Blackbody Curve & Color-Temperature Lab"
+    },
+    {
+      "id": "L2-08",
+      "level": 2,
+      "module": "2.2",
+      "title": "Atomic Energy Levels, Bohr Model & Kirchhoff's Laws",
+      "outcomes": [
+        "Calculate hydrogen transition wavelengths using the Rydberg/Bohr formula.",
+        "Explain the Balmer, Lyman, and Paschen series in astrophysical spectra.",
+        "Apply Kirchhoff's three laws to diagnose emission nebulae vs. stellar photospheres."
+      ],
+      "prerequisites": [
+        "L1-19",
+        "L2-06"
+      ],
+      "estimatedMinutes": 50,
+      "practiceHours": 1.5,
+      "interactive": "**Simulation**: Hydrogen Energy-Level Jump & Spectrum Generator"
+    },
+    {
+      "id": "L2-09",
+      "level": 2,
+      "module": "2.2",
+      "title": "The Doppler Effect & Astronomical Velocities",
+      "outcomes": [
+        "Compute radial velocity from non-relativistic Doppler wavelength shifts ($\\Delta\\lambda/\\lambda = v/c$).",
+        "Identify the regime where relativistic Doppler shifts become necessary.",
+        "Explain how Doppler broadening reveals gas temperature and stellar rotation."
+      ],
+      "prerequisites": [
+        "L2-08",
+        "L1-30"
+      ],
+      "estimatedMinutes": 45,
+      "practiceHours": 1.5,
+      "interactive": "**Simulation**: Moving-Source Spectral Line Shifter & Broadener"
+    },
+    {
+      "id": "L2-10",
+      "level": 2,
+      "module": "2.2",
+      "title": "Magnitude Systems, Color Indices & Extinction",
+      "outcomes": [
+        "Convert between flux ratios and apparent magnitude differences using Pogson's equation.",
+        "Apply the distance modulus ($m - M = 5 \\log_{10} d - 5 + A$) including interstellar extinction.",
+        "Use $B - V$ color index to estimate stellar temperature and reddening."
+      ],
+      "prerequisites": [
+        "L1-24a",
+        "L2-07"
+      ],
+      "estimatedMinutes": 50,
+      "practiceHours": 1.5,
+      "interactive": "**Quiz**: Magnitude & Distance-Modulus Interactive Calculator Quiz"
+    },
+    {
+      "id": "L2-11",
+      "level": 2,
+      "module": "2.3",
+      "title": "Wave Optics, Diffraction Limit & Interferometry",
+      "outcomes": [
+        "Apply superposition and interference principles to explain double-slit fringes, thin-film coatings, and Airy patterns.",
+        "Calculate diffraction-limited angular resolution using the Rayleigh criterion ($\\theta = 1.22 \\lambda/D$) and identify basic optical aberrations.",
+        "Explain how baseline length in interferometry (e.g., ALMA, EHT) synthesizes high resolution."
+      ],
+      "prerequisites": [
+        "L1-15",
+        "L1-24",
+        "L2-06"
+      ],
+      "estimatedMinutes": 50,
+      "practiceHours": 1.5,
+      "interactive": "**Simulation**: Two-Point Airy Disk & Interferometer Baseline Explorer"
+    },
+    {
+      "id": "L2-12",
+      "level": 2,
+      "module": "2.3",
+      "title": "CCD Detectors, Quantum Efficiency & Signal-to-Noise",
+      "outcomes": [
+        "Explain how CCD pixels convert incident photons into digital counts (ADU).",
+        "Identify photon (Poisson) shot noise, read noise, dark current, and sky background.",
+        "Compute signal-to-noise ratio (SNR) and required exposure time for a target star."
+      ],
+      "prerequisites": [
+        "L2-06",
+        "L2-11",
+        "L1-33"
+      ],
+      "estimatedMinutes": 50,
+      "practiceHours": 1.5,
+      "interactive": "**Simulation**: Virtual CCD Exposure & SNR Calculator"
+    },
+    {
+      "id": "L2-13",
+      "level": 2,
+      "module": "2.3",
+      "title": "Image Calibration: Bias, Dark & Flat-Field Reduction",
+      "outcomes": [
+        "Explain the physical origin of bias frames, dark frames, and flat fields.",
+        "Write and apply the standard CCD reduction equation to raw astronomical frames.",
+        "Diagnose artifacts such as vignetting, dust donuts, hot pixels, and cosmic rays."
+      ],
+      "prerequisites": [
+        "L2-12"
+      ],
+      "estimatedMinutes": 45,
+      "practiceHours": 1.5,
+      "interactive": "**Game**: CCD Calibration Lab — Clean a Raw Telescope Frame"
+    },
+    {
+      "id": "L2-14",
+      "level": 2,
+      "module": "2.3",
+      "title": "Spectrographs, Gratings & Resolving Power",
+      "outcomes": [
+        "Apply the diffraction grating equation to determine spectral dispersion.",
+        "Define spectral resolving power ($R = \\lambda/\\Delta\\lambda$) and choose $R$ for a given science goal.",
+        "Contrast slit spectroscopy, fiber multi-object spectroscopy, and integral-field units (IFUs)."
+      ],
+      "prerequisites": [
+        "L2-08",
+        "L2-11"
+      ],
+      "estimatedMinutes": 45,
+      "practiceHours": 1.5,
+      "interactive": "**Simulation**: Grating Spectrograph & Resolving-Power Tuner"
+    },
+    {
+      "id": "L2-05",
+      "level": 2,
+      "module": "2.4",
+      "title": "Binary Star Orbits & Stellar Mass Measurements",
+      "outcomes": [
+        "Distinguish visual, spectroscopic (SB1/SB2), and eclipsing binary systems.",
+        "Extract radial velocity curves and the mass function from Doppler shifts.",
+        "Combine eclipsing light curves with radial velocities to measure stellar masses and radii."
+      ],
+      "prerequisites": [
+        "L2-02",
+        "L2-03",
+        "L2-07",
+        "L2-09",
+        "L2-10"
+      ],
+      "estimatedMinutes": 50,
+      "practiceHours": 1.5,
+      "interactive": "**Simulation**: Eclipsing & Spectroscopic Binary Light-Curve Lab"
+    },
+    {
+      "id": "L2-15",
+      "level": 2,
+      "module": "2.4",
+      "title": "Spectral Classification (OBAFGKM) & Luminosity Classes",
+      "outcomes": [
+        "Order the Morgan–Keenan spectral sequence (OBAFGKM + LTY) by temperature and key lines.",
+        "Explain why Balmer lines peak at A-type stars rather than O-type stars (qualitative excitation/ionization).",
+        "Distinguish luminosity classes (I through V) via pressure broadening of spectral lines."
+      ],
+      "prerequisites": [
+        "L2-08",
+        "L2-10"
+      ],
+      "estimatedMinutes": 45,
+      "practiceHours": 1.5,
+      "interactive": "**Game**: MK Spectral Classification Challenge"
+    },
+    {
+      "id": "L2-16",
+      "level": 2,
+      "module": "2.4",
+      "title": "The Hertzsprung–Russell Diagram & Mass–Luminosity Relation",
+      "outcomes": [
+        "Plot stars on an H-R diagram using temperature/color vs. luminosity/absolute magnitude.",
+        "Use lines of constant radius on the H-R diagram to compare dwarfs, giants, and supergiants.",
+        "Apply the empirical main-sequence mass–luminosity scaling ($L \\propto M^{3.5}$) to estimate lifetimes."
+      ],
+      "prerequisites": [
+        "L2-07",
+        "L2-15"
+      ],
+      "estimatedMinutes": 50,
+      "practiceHours": 1.5,
+      "interactive": "**Simulation**: Interactive H-R Diagram Builder with Constant-Radius Isobars"
+    },
+    {
+      "id": "L2-17",
+      "level": 2,
+      "module": "2.4",
+      "title": "Star Clusters, Isochrones & Main-Sequence Turnoff",
+      "outcomes": [
+        "Contrast open clusters and globular clusters in age, metallicity, and Galactic location.",
+        "Measure a cluster's distance via main-sequence fitting.",
+        "Estimate cluster age from the main-sequence turnoff point on a color–magnitude diagram."
+      ],
+      "prerequisites": [
+        "L2-10",
+        "L2-16"
+      ],
+      "estimatedMinutes": 50,
+      "practiceHours": 1.5,
+      "interactive": "**Simulation**: Cluster Isochrone Fitter (Age & Distance Sliders)"
+    },
+    {
+      "id": "L2-18",
+      "level": 2,
+      "module": "2.4",
+      "title": "Hydrostatic Equilibrium & the Virial Theorem (Scaling)",
+      "outcomes": [
+        "Formulate hydrostatic force balance on a slab and verify its pressure-gradient scaling relation.",
+        "Estimate the Sun's central pressure and temperature from dimensional scaling.",
+        "Apply the Virial Theorem scaling ($2K + U = 0$) to explain why contracting protostars heat up."
+      ],
+      "prerequisites": [
+        "L2-02",
+        "L2-16",
+        "L1-27",
+        "L1-28"
+      ],
+      "estimatedMinutes": 50,
+      "practiceHours": 1.5,
+      "interactive": "**Simulation**: Hydrostatic Balance Pressure-vs-Gravity Explorer"
+    },
+    {
+      "id": "L2-19",
+      "level": 2,
+      "module": "2.4",
+      "title": "Nuclear Fusion Basics: Proton–Proton Chain & CNO Cycle",
+      "outcomes": [
+        "Calculate energy released per fusion reaction from mass defect ($\\Delta E = \\Delta m c^2$).",
+        "Explain why quantum tunneling is required to overcome the Coulomb barrier in stellar cores.",
+        "Contrast the temperature sensitivity of the pp-chain and CNO cycle across stellar masses."
+      ],
+      "prerequisites": [
+        "L2-18",
+        "L1-30"
+      ],
+      "estimatedMinutes": 50,
+      "practiceHours": 1.5,
+      "interactive": "**Quiz**: Stellar Fusion Pathways & Lifetime Calculation Quiz"
+    },
+    {
+      "id": "L2-20",
+      "level": 2,
+      "module": "2.5",
+      "title": "Exoplanet Detection: Radial Velocity & Transits",
+      "outcomes": [
+        "Calculate transit depth $(R_p/R_*)^2$ and orbital period from a transit light curve.",
+        "Estimate minimum planet mass ($m \\sin i$) from a host star's radial velocity semi-amplitude.",
+        "Compare selection biases of transit, RV, direct imaging, and microlensing surveys."
+      ],
+      "prerequisites": [
+        "L2-05",
+        "L2-09"
+      ],
+      "estimatedMinutes": 50,
+      "practiceHours": 1.5,
+      "interactive": "**Simulation**: Exoplanet Transit & RV Signal Synthesizer"
+    },
+    {
+      "id": "L2-21",
+      "level": 2,
+      "module": "2.5",
+      "title": "Planetary Equilibrium Temperature & Habitable Zones",
+      "outcomes": [
+        "Derive a planet's radiative equilibrium temperature from stellar luminosity, distance, and Bond albedo.",
+        "Explain how greenhouse gases raise surface temperature above equilibrium temperature.",
+        "Compute the inner and outer boundaries of the circumstellar habitable zone."
+      ],
+      "prerequisites": [
+        "L2-07",
+        "L2-20"
+      ],
+      "estimatedMinutes": 45,
+      "practiceHours": 1.5,
+      "interactive": "**Simulation**: Habitable Zone & Planetary Albedo/Greenhouse Simulator"
+    },
+    {
+      "id": "L2-22",
+      "level": 2,
+      "module": "2.5",
+      "title": "Atmospheric Scale Height & Thermal Escape",
+      "outcomes": [
+        "Formulate the isothermal exponential atmosphere and atmospheric scale height ($H = kT/\\mu m g$) from hydrostatic scaling.",
+        "Compare thermal velocities of gas species against planetary escape velocity (Jeans escape).",
+        "Explain why Earth retains $\\text{N}_2/\\text{O}_2$ while losing $\\text{H}_2$ and why the Moon is airless."
+      ],
+      "prerequisites": [
+        "L2-02",
+        "L2-18",
+        "L2-21",
+        "L1-27",
+        "L1-28"
+      ],
+      "estimatedMinutes": 45,
+      "practiceHours": 1.5,
+      "interactive": "**Quiz**: Atmospheric Retention & Scale-Height Interactive Quiz"
+    },
+    {
+      "id": "L2-23",
+      "level": 2,
+      "module": "2.5",
+      "title": "Exoplanet Demographics & Transmission Spectroscopy",
+      "outcomes": [
+        "Interpret mass–radius diagrams to distinguish rocky planets, mini-Neptunes, and hot Jupiters.",
+        "Explain how transit transmission spectroscopy probes exoplanet atmospheric composition.",
+        "Describe the radius valley and planetary migration mechanisms qualitatively."
+      ],
+      "prerequisites": [
+        "L2-20",
+        "L2-22",
+        "L2-08"
+      ],
+      "estimatedMinutes": 45,
+      "practiceHours": 1.5,
+      "interactive": "**Simulation**: Exoplanet Mass–Radius & Transmission Spectrum Explorer"
+    },
+    {
+      "id": "L2-24",
+      "level": 2,
+      "module": "2.6",
+      "title": "Mapping the Milky Way: 21 cm Hydrogen & Rotation Curves",
+      "outcomes": [
+        "Explain the hyperfine spin-flip transition producing the 21 cm radio line of neutral hydrogen.",
+        "Use the tangent-point method conceptually to trace Galactic spiral arms and rotation velocity.",
+        "Explain how flat rotation curves provide evidence for a dark matter halo."
+      ],
+      "prerequisites": [
+        "L1-21",
+        "L2-02",
+        "L2-09",
+        "L1-29"
+      ],
+      "estimatedMinutes": 50,
+      "practiceHours": 1.5,
+      "interactive": "**Simulation**: Milky Way Rotation Curve & Dark-Matter Halo Fitter"
+    },
+    {
+      "id": "L2-25",
+      "level": 2,
+      "module": "2.6",
+      "title": "The Cosmic Distance Ladder",
+      "outcomes": [
+        "Chain parallax, spectroscopic parallax, Cepheid/RR Lyrae variables, and Type Ia supernovae.",
+        "Apply the Cepheid Period–Luminosity relation to determine distances to nearby galaxies.",
+        "Explain how calibration uncertainties propagate up the distance ladder."
+      ],
+      "prerequisites": [
+        "L1-24a",
+        "L2-10",
+        "L2-17"
+      ],
+      "estimatedMinutes": 50,
+      "practiceHours": 1.5,
+      "interactive": "**Game**: Climb the Cosmic Distance Ladder (Multi-Rung Calibration)"
+    },
+    {
+      "id": "L2-26",
+      "level": 2,
+      "module": "2.6",
+      "title": "Galaxy Scaling Relations, Clusters & Gravitational Lensing",
+      "outcomes": [
+        "Apply the Tully–Fisher and Faber–Jackson relations to estimate galaxy distances and masses.",
+        "Estimate galaxy cluster mass via the virial theorem and X-ray hot-gas observations.",
+        "Explain qualitatively how galaxy clusters produce strong and weak gravitational lensing arcs."
+      ],
+      "prerequisites": [
+        "L2-18",
+        "L2-24",
+        "L2-25"
+      ],
+      "estimatedMinutes": 50,
+      "practiceHours": 1.5,
+      "interactive": "**Simulation**: Gravitational Lensing Arc & Einstein-Ring Visualizer"
+    },
+    {
+      "id": "L2-27",
+      "level": 2,
+      "module": "2.6",
+      "title": "Hubble–Lemaître Law & Cosmological Redshift",
+      "outcomes": [
+        "Distinguish cosmological redshift from local Doppler shift and compute lookback time qualitatively.",
+        "Fit $H_0$ from galaxy redshift–distance data and estimate the Hubble time ($1/H_0$).",
+        "Explain Olbers' paradox and how finite cosmic age and expansion resolve it."
+      ],
+      "prerequisites": [
+        "L1-22",
+        "L2-09",
+        "L2-25"
+      ],
+      "estimatedMinutes": 50,
+      "practiceHours": 1.5,
+      "interactive": "**Simulation**: Interactive Hubble Diagram Fitter with Real Galaxy Data"
+    },
+    {
+      "id": "L2-28",
+      "level": 2,
+      "module": "2.6",
+      "title": "Newtonian Cosmology & the Cosmic Microwave Background",
+      "outcomes": [
+        "Construct the Newtonian Friedmann scaling equation from kinetic and gravitational potential energy of an expanding sphere.",
+        "Define critical density ($\\rho_c$) and classify open, flat, and closed expansion histories.",
+        "Connect the 2.725 K CMB blackbody spectrum to recombination at $z \\approx 1100$."
+      ],
+      "prerequisites": [
+        "L2-02",
+        "L2-07",
+        "L2-27",
+        "L1-27"
+      ],
+      "estimatedMinutes": 55,
+      "practiceHours": 2.0,
+      "interactive": "**Simulation**: Expanding Universe Scale-Factor $a(t)$ Toy Model"
+    },
+    {
+      "id": "L2-29",
+      "level": 2,
+      "module": "2.7",
+      "title": "E&M & Circuits Essentials: Fields, Lorentz Force & Radiating Charges",
+      "outcomes": [
+        "Apply Coulomb's law, Gauss's law (symmetric cases), and the Lorentz force to charged-particle motion in E and B fields (cyclotron motion).",
+        "Explain why accelerated charges radiate and connect this to the EM waves of `L2-06`.",
+        "Analyze simple DC, RC, and RLC circuits and diode behavior at the level needed for detector electronics."
+      ],
+      "prerequisites": [
+        "L1-25",
+        "L1-27",
+        "L2-06"
+      ],
+      "estimatedMinutes": 60,
+      "practiceHours": 3.0,
+      "interactive": "**Simulation**: Charged-Particle Motion in E/B Fields & RC-Circuit Lab"
+    },
+    {
+      "id": "L2-30",
+      "level": 2,
+      "module": "2.7",
+      "title": "Modern-Physics Concepts: Photons, Matter Waves, Uncertainty & Pauli Exclusion",
+      "outcomes": [
+        "Explain the photoelectric effect, the de Broglie wavelength, and wave–particle duality quantitatively.",
+        "State the Heisenberg uncertainty principle and use it to estimate confinement energies and qualitative tunneling probabilities.",
+        "Describe quantum numbers and the Pauli exclusion principle and why they set atomic structure and electron degeneracy."
+      ],
+      "prerequisites": [
+        "L2-08",
+        "L2-19"
+      ],
+      "estimatedMinutes": 60,
+      "practiceHours": 3.0,
+      "interactive": "**Simulation**: Double-Slit, Tunneling & Quantum-Number Explorer"
+    },
+    {
+      "id": "L4-01",
+      "level": 3,
+      "module": "3.0",
+      "title": "Multivariable & Vector Calculus for Physics",
+      "outcomes": [
+        "Compute partial derivatives, gradients, directional derivatives, and Jacobians of coordinate transforms.",
+        "Evaluate divergence, curl, and Laplacians of scalar and vector fields.",
+        "Apply Taylor series expansions to linearize physical equations around equilibrium."
+      ],
+      "prerequisites": [
+        "L1-26",
+        "L1-27"
+      ],
+      "estimatedMinutes": 80,
+      "practiceHours": 5.5,
+      "interactive": "**Simulation**: 2D/3D Vector Field Divergence & Curl Visualizer"
+    },
+    {
+      "id": "L4-02",
+      "level": 3,
+      "module": "3.0",
+      "title": "Curvilinear Coordinates & Integral Theorems",
+      "outcomes": [
+        "Express gradient, divergence, curl, and Laplacian in cylindrical and spherical coordinates.",
+        "Apply Gauss's Divergence Theorem and Stokes' Theorem to simplify flux and circulation integrals.",
+        "Use Dirac delta functions to represent point masses and point charges in 3D."
+      ],
+      "prerequisites": [
+        "L4-01"
+      ],
+      "estimatedMinutes": 85,
+      "practiceHours": 5.5,
+      "interactive": "**Quiz**: Vector Integral Theorem & Spherical-Operator Drill"
+    },
+    {
+      "id": "L4-06",
+      "level": 3,
+      "module": "3.0",
+      "title": "First- & Second-Order ODEs, Variation of Parameters & Phase Portraits",
+      "outcomes": [
+        "Solve separable, exact, integrating-factor, and constant-coefficient linear ODEs.",
+        "Solve Cauchy–Euler and inhomogeneous ODEs via undetermined coefficients and variation of parameters.",
+        "Analyze phase portraits and linear stability of ODE systems around equilibria."
+      ],
+      "prerequisites": [
+        "L1-27",
+        "L4-01"
+      ],
+      "estimatedMinutes": 70,
+      "practiceHours": 4.5,
+      "interactive": "**Simulation**: Phase-Portrait & Driven-Oscillator ODE Explorer"
+    },
+    {
+      "id": "L3-01",
+      "level": 3,
+      "module": "3.1",
+      "title": "Specific Intensity & Its Invariance",
+      "outcomes": [
+        "Define specific intensity $I_\\nu$ and prove its invariance along a ray in vacuum using solid-angle geometry.",
+        "Relate $I_\\nu$ to photon flux through a surface and to brightness temperature.",
+        "Explain surface-brightness conservation and the inverse-square law as consequences of geometry."
+      ],
+      "prerequisites": [
+        "L2-07",
+        "L4-01",
+        "L4-02"
+      ],
+      "estimatedMinutes": 40,
+      "practiceHours": 2.0,
+      "interactive": "**Simulation**: Ray-Bundle Solid-Angle & Intensity-Invariance Visualizer"
+    },
+    {
+      "id": "L3-01b",
+      "level": 3,
+      "module": "3.1",
+      "title": "Flux, Mean Intensity, Radiation Pressure & Blackbody Energy Density",
+      "outcomes": [
+        "Compute astrophysical flux $F_\\nu$, mean intensity $J_\\nu$, and radiation pressure $P_\\nu$ via solid-angle integrals over $I_\\nu$.",
+        "Relate isotropic blackbody radiation energy density to $u = aT^4$ and $P = u/3$.",
+        "Evaluate the radiation-field moments for a uniformly bright disk and a stellar surface."
+      ],
+      "prerequisites": [
+        "L3-01"
+      ],
+      "estimatedMinutes": 40,
+      "practiceHours": 2.0,
+      "interactive": "**Simulation**: Angular Moments of Radiation Field Visualizer"
+    },
+    {
+      "id": "L3-02",
+      "level": 3,
+      "module": "3.1",
+      "title": "The Equation of Radiative Transfer & Optical Depth",
+      "outcomes": [
+        "Set up the 1D radiative transfer differential equation with emission ($j_\\nu$) and absorption ($\\alpha_\\nu$) coefficients.",
+        "Define optical depth ($\\tau_\\nu$) and the source function ($S_\\nu = j_\\nu/\\alpha_\\nu$).",
+        "Solve the constant-source-function transfer equation in optically thin ($\\tau \\ll 1$) and optically thick ($\\tau \\gg 1$) limits."
+      ],
+      "prerequisites": [
+        "L3-01b",
+        "L4-06"
+      ],
+      "estimatedMinutes": 75,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: Slab Optical-Depth & Source-Function Solver"
+    },
+    {
+      "id": "L3-03",
+      "level": 3,
+      "module": "3.1",
+      "title": "Local Thermodynamic Equilibrium & Opacity Sources",
+      "outcomes": [
+        "State the conditions for LTE ($S_\\nu = B_\\nu$) and define the Rosseland mean opacity.",
+        "Compare bound–bound, bound–free, free–free (Kramers), and electron-scattering opacities.",
+        "Explain why $\\text{H}^-$ opacity dominates in solar-type stellar photospheres."
+      ],
+      "prerequisites": [
+        "L3-02",
+        "L2-08"
+      ],
+      "estimatedMinutes": 75,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: Stellar Opacity Map ($T$ vs. $\\rho$ Regime Explorer)"
+    },
+    {
+      "id": "L3-04",
+      "level": 3,
+      "module": "3.1",
+      "title": "Boltzmann & Saha Equations in Stellar Atmospheres",
+      "outcomes": [
+        "Apply the phenomenological Boltzmann excitation formula to compute relative atomic level populations.",
+        "Apply the Saha ionization equation to predict ionization fractions vs. temperature and electron density.",
+        "Quantitatively explain the Balmer-line strength peak at $T \\approx 9,500\\text{ K}$ (A0 stars)."
+      ],
+      "prerequisites": [
+        "L2-08",
+        "L2-15",
+        "L3-03",
+        "L1-28"
+      ],
+      "estimatedMinutes": 75,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: Interactive Saha–Boltzmann Ionization & Balmer-Peak Plotter"
+    },
+    {
+      "id": "L3-05",
+      "level": 3,
+      "module": "3.1",
+      "title": "Limb Darkening, the Grey Atmosphere & Eddington–Barbier",
+      "outcomes": [
+        "Derive the Eddington–Barbier relation and explain solar limb darkening quantitatively.",
+        "Derive the grey-atmosphere temperature structure $T^4 = \\tfrac{3}{4}T_{\\rm eff}^4(\\tau + 2/3)$ in the Eddington approximation.",
+        "Contrast scattering and absorption opacity in setting the emergent spectrum."
+      ],
+      "prerequisites": [
+        "L3-02",
+        "L3-04"
+      ],
+      "estimatedMinutes": 55,
+      "practiceHours": 3.0,
+      "interactive": "**Simulation**: Limb-Darkening & Grey-Atmosphere $T(\\tau)$ Explorer"
+    },
+    {
+      "id": "L3-05b",
+      "level": 3,
+      "module": "3.1",
+      "title": "Line Profiles, Broadening & the Curve of Growth",
+      "outcomes": [
+        "Contrast natural, thermal Doppler, and collisional/pressure broadening and construct the Voigt profile.",
+        "Define equivalent width and identify the linear, flat, and damping regimes of the curve of growth.",
+        "Use the curve of growth to measure elemental abundances in stars."
+      ],
+      "prerequisites": [
+        "L3-04",
+        "L3-05"
+      ],
+      "estimatedMinutes": 65,
+      "practiceHours": 3.0,
+      "interactive": "**Simulation**: Voigt Line-Profile & Curve-of-Growth Fitting Lab"
+    },
+    {
+      "id": "L3-05a",
+      "level": 3,
+      "module": "3.2",
+      "title": "Equation of State, Mean Molecular Weight & Gas–Radiation Pressure",
+      "outcomes": [
+        "Write the ideal-gas equation of state in terms of mean molecular weight $\\mu$ for ionized and neutral mixtures ($X$, $Y$, $Z$).",
+        "Combine gas and radiation pressure via Eddington's $\\beta$ and identify where each dominates.",
+        "Identify where electron degeneracy and non-ideal effects invalidate the ideal-gas EOS (preview of `L3-12`)."
+      ],
+      "prerequisites": [
+        "L1-28",
+        "L3-01b"
+      ],
+      "estimatedMinutes": 60,
+      "practiceHours": 3.0,
+      "interactive": "**Simulation**: Stellar EOS Regime Map (Gas / Radiation / Degenerate)"
+    },
+    {
+      "id": "L3-06",
+      "level": 3,
+      "module": "3.2",
+      "title": "The Four Equations of Stellar Structure",
+      "outcomes": [
+        "Write and physically interpret mass continuity, hydrostatic equilibrium, energy generation, and energy transport.",
+        "Formulate the equations in both radial ($r$) and Lagrangian mass ($m$) coordinates.",
+        "Specify the central and surface boundary conditions for a stellar model."
+      ],
+      "prerequisites": [
+        "L2-18",
+        "L3-03",
+        "L3-05a"
+      ],
+      "estimatedMinutes": 75,
+      "practiceHours": 4.0,
+      "interactive": "**Quiz**: Stellar Structure Equations & Boundary-Condition Check"
+    },
+    {
+      "id": "L3-07",
+      "level": 3,
+      "module": "3.2",
+      "title": "Radiative vs. Convective Energy Transport & Schwarzschild Criterion",
+      "outcomes": [
+        "Derive the radiative temperature gradient from the diffusion approximation of radiative transfer.",
+        "Derive the Schwarzschild criterion for convective instability.",
+        "Contrast core/envelope convection structures in low-, solar-, and high-mass main-sequence stars."
+      ],
+      "prerequisites": [
+        "L3-06",
+        "L1-28"
+      ],
+      "estimatedMinutes": 75,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: Stellar Interior Convection-Zone Explorer"
+    },
+    {
+      "id": "L3-08",
+      "level": 3,
+      "module": "3.2",
+      "title": "Polytropic Models & the Lane–Emden Equation",
+      "outcomes": [
+        "Derive the Lane–Emden second-order ODE from hydrostatic equilibrium and a polytropic EOS ($P = K\\rho^{1+1/n}$).",
+        "Verify analytic solutions ($n = 0, 1, 5$) by substitution and interpret numerical integrations for $n = 1.5$ and $n = 3$.",
+        "Apply polytropic scaling to fully convective stars and Eddington's standard model."
+      ],
+      "prerequisites": [
+        "L3-06",
+        "L3-07",
+        "L4-06"
+      ],
+      "estimatedMinutes": 80,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: Interactive Lane–Emden Numerical Integrator ($n = 0$ to $5$)"
+    },
+    {
+      "id": "L3-09",
+      "level": 3,
+      "module": "3.2",
+      "title": "Nuclear Reaction Rates, Gamow Peak & Stellar Burning",
+      "outcomes": [
+        "Formulate the Gamow peak from the Maxwell–Boltzmann tail and barrier penetration factor.",
+        "Compare energy generation rates $\\varepsilon_{\\text{pp}}$ and $\\varepsilon_{\\text{CNO}}$ and their temperature exponents.",
+        "Outline helium burning (triple-alpha) and advanced burning stages (C, Ne, O, Si) up to iron."
+      ],
+      "prerequisites": [
+        "L2-19",
+        "L3-06",
+        "L2-30",
+        "L1-28"
+      ],
+      "estimatedMinutes": 75,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: Gamow Peak Overlap Integrator ($T$ & $Z_1 Z_2$ Sliders)"
+    },
+    {
+      "id": "L3-12",
+      "level": 3,
+      "module": "3.2",
+      "title": "Electron Degeneracy Pressure & White Dwarfs",
+      "outcomes": [
+        "Use Pauli exclusion phase-space packing to obtain non-relativistic ($P \\propto \\rho^{5/3}$) and relativistic ($P \\propto \\rho^{4/3}$) electron degeneracy scaling.",
+        "Combine polytropic scaling with degeneracy pressure to obtain the white dwarf mass–radius relation ($R \\propto M^{-1/3}$) and Chandrasekhar limit ($\\sim 1.4\\,M_\\odot$).",
+        "Compare C/O-core and He-core white-dwarf compositions and relate near-Chandrasekhar white dwarfs to Type Ia progenitors."
+      ],
+      "prerequisites": [
+        "L3-08",
+        "L2-30",
+        "L1-28"
+      ],
+      "estimatedMinutes": 65,
+      "practiceHours": 3.0,
+      "interactive": "**Simulation**: White Dwarf Mass–Radius & Chandrasekhar Limit Lab"
+    },
+    {
+      "id": "L3-12a",
+      "level": 3,
+      "module": "3.2",
+      "title": "White-Dwarf Cooling, Crystallization & Cooling Ages",
+      "outcomes": [
+        "Model white-dwarf cooling tracks using Mestel cooling theory ($L \\propto t^{-7/5}$).",
+        "Explain core crystallization and its effect on cooling.",
+        "Use the white-dwarf luminosity-function cutoff to estimate the age of the Galactic disk or a globular cluster."
+      ],
+      "prerequisites": [
+        "L3-12"
+      ],
+      "estimatedMinutes": 40,
+      "practiceHours": 2.0,
+      "interactive": "**Simulation**: White-Dwarf Cooling-Track & Luminosity-Function Age Dater"
+    },
+    {
+      "id": "L3-10",
+      "level": 3,
+      "module": "3.2",
+      "title": "Post-Main-Sequence Evolution: RGB, Helium Flash & AGB",
+      "outcomes": [
+        "Explain the Schönberg–Chandrasekhar limit and shell hydrogen burning on the red giant branch.",
+        "Describe degenerate helium ignition (helium flash) vs. non-degenerate ignition in massive stars.",
+        "Trace horizontal-branch, AGB thermal pulses, mass loss, and planetary nebula ejection."
+      ],
+      "prerequisites": [
+        "L3-08",
+        "L3-09",
+        "L3-12"
+      ],
+      "estimatedMinutes": 75,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: MESA-Style Evolutionary Track Explorer on the H-R Diagram"
+    },
+    {
+      "id": "L3-11",
+      "level": 3,
+      "module": "3.2",
+      "title": "Stellar Pulsations, Eddington Limit & Mass Loss",
+      "outcomes": [
+        "Derive the dynamical pulsation timescale ($\\Pi \\propto 1/\\sqrt{G\\rho}$) and explain the $\\kappa$-mechanism in Cepheids.",
+        "Derive the Eddington luminosity limit where radiation pressure balances gravity.",
+        "Connect line-driven winds in massive stars to Wolf–Rayet evolution and final remnant mass."
+      ],
+      "prerequisites": [
+        "L3-03",
+        "L3-10"
+      ],
+      "estimatedMinutes": 70,
+      "practiceHours": 3.5,
+      "interactive": "**Simulation**: Cepheid Instability-Strip & $\\kappa$-Mechanism Oscillator"
+    },
+    {
+      "id": "L3-11a",
+      "level": 3,
+      "module": "3.2",
+      "title": "Binary Star Evolution: Mass Transfer, Common Envelope & Interacting Binaries",
+      "outcomes": [
+        "Describe Roche-lobe overflow, mass-transfer stability, and the resulting orbital evolution.",
+        "Explain the common-envelope phase and the formation of close compact binaries.",
+        "Connect binary evolution to novae, cataclysmic variables, Type Ia progenitors, and X-ray binaries."
+      ],
+      "prerequisites": [
+        "L2-04",
+        "L2-05",
+        "L3-10",
+        "L3-12"
+      ],
+      "estimatedMinutes": 70,
+      "practiceHours": 3.5,
+      "interactive": "**Simulation**: Binary Mass-Transfer & Roche-Lobe Evolution Sandbox"
+    },
+    {
+      "id": "L3-13",
+      "level": 3,
+      "module": "3.3",
+      "title": "Core-Collapse & Type Ia Supernovae",
+      "outcomes": [
+        "Trace iron-core photodisintegration, neutronization, core bounce, and neutrino-driven shock revival.",
+        "Contrast Type Ia thermonuclear explosions with Type II/Ib/Ic core-collapse supernovae.",
+        "Explain the r-process and s-process origins of heavy elements in the universe."
+      ],
+      "prerequisites": [
+        "L3-09",
+        "L3-12",
+        "L3-11a"
+      ],
+      "estimatedMinutes": 75,
+      "practiceHours": 4.0,
+      "interactive": "**Quiz**: Supernova Classification & Light-Curve Forensics Quiz"
+    },
+    {
+      "id": "L3-14",
+      "level": 3,
+      "module": "3.3",
+      "title": "Neutron Stars, Pulsars & Magnetars",
+      "outcomes": [
+        "Estimate neutron star radius, density, and the Tolman–Oppenheimer–Volkoff (TOV) mass limit qualitatively.",
+        "Derive pulsar spin-down luminosity, characteristic age ($P/2\\dot{P}$), and surface dipole magnetic field.",
+        "Plot and interpret the $P$–$\\dot{P}$ diagram for normal, millisecond, and magnetar populations."
+      ],
+      "prerequisites": [
+        "L3-12",
+        "L3-13",
+        "L2-29"
+      ],
+      "estimatedMinutes": 75,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: Pulsar Lighthouse & $P$–$\\dot{P}$ Diagram Explorer"
+    },
+    {
+      "id": "L3-15",
+      "level": 3,
+      "module": "3.3",
+      "title": "Black Holes: Event Horizon, ISCO & Accretion Physics",
+      "outcomes": [
+        "Compute the Schwarzschild radius ($R_s = 2GM/c^2$) and gravitational redshift outside a non-rotating black hole.",
+        "Compare radiative efficiency of accretion ($\\eta \\approx 0.06\\text{–}0.42$) against nuclear fusion ($\\eta \\approx 0.007$).",
+        "Explain Roche-lobe overflow, X-ray binaries, and the Eddington accretion rate."
+      ],
+      "prerequisites": [
+        "L2-02",
+        "L2-04",
+        "L3-11",
+        "L3-12",
+        "L3-14",
+        "L1-30"
+      ],
+      "estimatedMinutes": 75,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: Accretion Disk Temperature Profile & Event-Horizon Viewer"
+    },
+    {
+      "id": "L3-16",
+      "level": 3,
+      "module": "3.3",
+      "title": "Continuum Radiation Mechanisms: Bremsstrahlung, Synchrotron & Inverse Compton",
+      "outcomes": [
+        "Distinguish thermal bremsstrahlung (free–free), synchrotron, and Compton/inverse-Compton emission qualitatively and via characteristic spectral shapes.",
+        "Estimate electron cooling timescales and synchrotron peak frequencies from magnetic field strength and Lorentz factor $\\gamma$.",
+        "Identify dominant continuum emission mechanisms across X-ray binaries, supernova remnants, galaxy clusters, and AGN jets."
+      ],
+      "prerequisites": [
+        "L3-01b",
+        "L3-02",
+        "L3-15",
+        "L2-29",
+        "L1-30"
+      ],
+      "estimatedMinutes": 75,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: Astrophysical Continuum SED Mechanism Identifier"
+    },
+    {
+      "id": "L3-17",
+      "level": 3,
+      "module": "3.3",
+      "title": "Gamma-Ray Bursts, Cosmic Rays & Multi-Messenger Astronomy",
+      "outcomes": [
+        "Distinguish short (binary neutron star merger) and long (collapsar) gamma-ray bursts.",
+        "Describe Fermi acceleration of cosmic rays in supernova shocks and the GZK cutoff.",
+        "Synthesize electromagnetic, neutrino, and gravitational-wave signatures (e.g., GW170817)."
+      ],
+      "prerequisites": [
+        "L3-13",
+        "L3-15",
+        "L3-16"
+      ],
+      "estimatedMinutes": 70,
+      "practiceHours": 3.5,
+      "interactive": "**Game**: Multi-Messenger Alert Triage — Identify the Transient"
+    },
+    {
+      "id": "L3-18",
+      "level": 3,
+      "module": "3.4",
+      "title": "Phases of the ISM, Dust Extinction & Reddening",
+      "outcomes": [
+        "Compare temperatures, densities, and filling factors of CNM, WNM, WIM, HIM, and molecular clouds.",
+        "Quantify interstellar extinction ($A_V$), color excess $E(B - V)$, and the $R_V = 3.1$ extinction law.",
+        "Explain dust thermal emission, grain alignment, and starlight polarization."
+      ],
+      "prerequisites": [
+        "L2-10",
+        "L3-02"
+      ],
+      "estimatedMinutes": 70,
+      "practiceHours": 3.5,
+      "interactive": "**Simulation**: Dust-Screen Extinction & SED Reddening Explorer"
+    },
+    {
+      "id": "L3-19",
+      "level": 3,
+      "module": "3.4",
+      "title": "Photoionized Nebulae: H II Regions & Strömgren Spheres",
+      "outcomes": [
+        "Derive the Strömgren radius by balancing photoionization and radiative recombination rates.",
+        "Explain forbidden-line cooling (e.g., $[\\text{O III}]$, $[\\text{N II}]$) and why nebulae stay near $10^4\\text{ K}$.",
+        "Use emission-line ratios (BPT diagram) to separate star-forming regions from AGN."
+      ],
+      "prerequisites": [
+        "L3-04",
+        "L3-18",
+        "L2-30"
+      ],
+      "estimatedMinutes": 75,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: Strömgren Sphere Radius & Nebular Spectrum Calculator"
+    },
+    {
+      "id": "L3-20",
+      "level": 3,
+      "module": "3.4",
+      "title": "Jeans Instability, Molecular Clouds & Star Formation",
+      "outcomes": [
+        "Derive the Jeans mass and Jeans length from virial/perturbation stability of a gas cloud.",
+        "Calculate the free-fall collapse timescale ($t_{\\text{ff}} \\propto 1/\\sqrt{G\\rho}$) and explain cloud fragmentation.",
+        "Interpret the Salpeter/Chabrier Initial Mass Function (IMF) and Hayashi/Henyey pre-MS tracks."
+      ],
+      "prerequisites": [
+        "L2-18",
+        "L3-18",
+        "L4-01"
+      ],
+      "estimatedMinutes": 75,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: Jeans Collapse Threshold & IMF Sampler"
+    },
+    {
+      "id": "L3-20a",
+      "level": 3,
+      "module": "3.4",
+      "title": "Protoplanetary Disks & Planet Formation",
+      "outcomes": [
+        "Describe the structure, dust evolution, and lifetimes of protoplanetary disks, including the minimum-mass solar nebula.",
+        "Compare core accretion, pebble accretion, and gravitational instability as giant-planet formation channels.",
+        "Explain type I/II planetary migration and its imprint on exoplanet architectures (hot Jupiters, resonant chains)."
+      ],
+      "prerequisites": [
+        "L1-13",
+        "L2-23",
+        "L3-18",
+        "L3-20"
+      ],
+      "estimatedMinutes": 75,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: Disk Evolution & Core-Accretion Planet-Growth Explorer"
+    },
+    {
+      "id": "L3-20b",
+      "level": 3,
+      "module": "3.4",
+      "title": "Exoplanet Interiors & Atmospheres: Radiative–Convective Structure",
+      "outcomes": [
+        "Use equations of state to build mass–radius relations for rocky, water-rich, and gaseous planets.",
+        "Construct a radiative–convective temperature–pressure profile including the greenhouse effect.",
+        "Interpret transmission and emission spectra (molecular features, clouds, C/O ratio) with retrieval basics."
+      ],
+      "prerequisites": [
+        "L2-23",
+        "L3-02",
+        "L3-05a",
+        "L3-12"
+      ],
+      "estimatedMinutes": 70,
+      "practiceHours": 3.5,
+      "interactive": "**Simulation**: Planet Interior Builder & T–P Profile / Transmission-Spectrum Lab"
+    },
+    {
+      "id": "L3-21",
+      "level": 3,
+      "module": "3.4",
+      "title": "Supernova Remnants & Sedov–Taylor Blast Waves",
+      "outcomes": [
+        "Distinguish free-expansion, adiabatic Sedov–Taylor, snowplow, and merge phases of an SNR.",
+        "Derive the $R \\propto t^{2/5}$ Sedov–Taylor scaling using dimensional analysis.",
+        "Explain how supernova feedback regulates star formation and enriches the ISM."
+      ],
+      "prerequisites": [
+        "L3-13",
+        "L3-20"
+      ],
+      "estimatedMinutes": 70,
+      "practiceHours": 3.5,
+      "interactive": "**Simulation**: Supernova Remnant Shock-Radius Evolution Plotter"
+    },
+    {
+      "id": "L3-21a",
+      "level": 3,
+      "module": "3.4",
+      "title": "Phase Space, Effective Potentials & Liouville's Theorem (Primer)",
+      "outcomes": [
+        "Describe phase space for one-dimensional and orbital motion and sketch trajectories.",
+        "Use the effective potential to analyze circular, radial, and nearly circular orbits in a galactic potential.",
+        "State Liouville's theorem conceptually and explain why phase-space density is conserved for collisionless systems."
+      ],
+      "prerequisites": [
+        "L2-04",
+        "L4-01"
+      ],
+      "estimatedMinutes": 60,
+      "practiceHours": 3.0,
+      "interactive": "**Simulation**: Phase-Space Flow & Effective-Potential Orbit Explorer"
+    },
+    {
+      "id": "L3-22",
+      "level": 3,
+      "module": "3.5",
+      "title": "Galactic Potentials, Oort Constants & Epicyclic Orbits",
+      "outcomes": [
+        "Derive the Oort constants $A$ and $B$ from differential Galactic rotation.",
+        "Compute radial and vertical epicyclic frequencies ($\\kappa$ and $\\nu$) for nearly circular disk orbits.",
+        "Explain why spiral arms are density waves rather than material arms (winding problem)."
+      ],
+      "prerequisites": [
+        "L2-24",
+        "L1-29",
+        "L3-21a",
+        "L4-01"
+      ],
+      "estimatedMinutes": 80,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: Galactic Disk Orbit & Epicycle Tracer"
+    },
+    {
+      "id": "L3-23",
+      "level": 3,
+      "module": "3.5",
+      "title": "Collisionless Boltzmann Equation & Jeans Equations",
+      "outcomes": [
+        "Estimate the two-body relaxation time to prove galaxies are collisionless stellar systems.",
+        "Interpret the Collisionless Boltzmann Equation as phase-space density conservation along trajectories.",
+        "Apply the spherical Jeans equation and velocity dispersion to infer enclosed mass."
+      ],
+      "prerequisites": [
+        "L3-22",
+        "L3-21a",
+        "L4-02"
+      ],
+      "estimatedMinutes": 80,
+      "practiceHours": 4.0,
+      "interactive": "**Quiz**: Relaxation Time & Spherical Jeans Mass-Inference Quiz"
+    },
+    {
+      "id": "L3-24",
+      "level": 3,
+      "module": "3.5",
+      "title": "Dark Matter Halos, NFW Profiles & Galaxy Evolution",
+      "outcomes": [
+        "Decompose a galaxy rotation curve into bulge, exponential disk, and dark-matter halo (NFW/isothermal).",
+        "Explain dynamical friction and its role in globular cluster inspiral and galaxy mergers.",
+        "Trace cosmic star-formation history (Madau plot) and galaxy quenching mechanisms."
+      ],
+      "prerequisites": [
+        "L2-26",
+        "L3-23"
+      ],
+      "estimatedMinutes": 75,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: Multi-Component Rotation Curve Decomposition Lab"
+    },
+    {
+      "id": "L3-24a",
+      "level": 3,
+      "module": "3.5",
+      "title": "Stellar Populations, SED Modeling & Chemical Evolution",
+      "outcomes": [
+        "Build a simple stellar population (SSP) spectrum from isochrones, IMF, and spectral libraries and interpret mass-to-light ratios.",
+        "Estimate star-formation rates and stellar masses from UV, H$\\alpha$, IR, and SED fitting.",
+        "Apply closed-box and leaky-box chemical-evolution models to explain metallicity gradients and the age–metallicity relation."
+      ],
+      "prerequisites": [
+        "L2-17",
+        "L3-10",
+        "L3-18",
+        "L3-20",
+        "L3-24"
+      ],
+      "estimatedMinutes": 70,
+      "practiceHours": 3.5,
+      "interactive": "**Simulation**: Stellar-Population Synthesis & Galaxy-SED Fitter"
+    },
+    {
+      "id": "L3-25",
+      "level": 3,
+      "module": "3.5",
+      "title": "Active Galactic Nuclei, Quasars & Superluminal Motion",
+      "outcomes": [
+        "Classify Seyferts, quasars, blazars, and radio galaxies within the AGN unification model.",
+        "Derive apparent superluminal motion from a relativistic jet aimed near the line of sight.",
+        "Connect supermassive black hole growth to the $M_{\\text{BH}}\\text{–}\\sigma$ relation and AGN feedback."
+      ],
+      "prerequisites": [
+        "L3-15",
+        "L3-16",
+        "L3-24",
+        "L1-30"
+      ],
+      "estimatedMinutes": 75,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: Relativistic Jet Viewing-Angle & Superluminal Speed Explorer"
+    },
+    {
+      "id": "L3-26",
+      "level": 3,
+      "module": "3.6",
+      "title": "Astronomical Data Formats (FITS) & WCS Coordinates",
+      "outcomes": [
+        "Inspect FITS headers, image extensions, and binary tables programmatically.",
+        "Convert between pixel $(x, y)$ coordinates and sky $(\\text{RA}, \\text{Dec})$ using World Coordinate System (WCS) keywords.",
+        "Query public astronomical archives (Gaia, SIMBAD, VizieR) via cone searches."
+      ],
+      "prerequisites": [
+        "L1-03",
+        "L1-29",
+        "L1-32",
+        "L2-13"
+      ],
+      "estimatedMinutes": 70,
+      "practiceHours": 3.5,
+      "interactive": "**Simulation**: Browser FITS Header & Aperture Inspector (Canvas/Pyodide)"
+    },
+    {
+      "id": "L3-27",
+      "level": 3,
+      "module": "3.6",
+      "title": "Astrometry, Photometric Calibration & PSF vs. Aperture Photometry",
+      "outcomes": [
+        "Compute 3D space velocities from parallax, proper motion ($\\mu_{\\alpha*}, \\mu_\\delta$), and radial velocity, including parallax-inversion bias and Bayesian distance priors.",
+        "Calibrate instrumental magnitudes onto standard photometric systems using zero-points, airmass extinction, and color terms.",
+        "Contrast circular aperture photometry with Point-Spread Function (PSF) fitting in crowded fields."
+      ],
+      "prerequisites": [
+        "L1-24",
+        "L1-24a",
+        "L1-29",
+        "L2-10",
+        "L3-26"
+      ],
+      "estimatedMinutes": 75,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: Gaia Astrometry & PSF vs. Aperture Photometry Lab"
+    },
+    {
+      "id": "L3-29",
+      "level": 3,
+      "module": "3.6",
+      "title": "Error Analysis, Chi-Squared Fitting & Model Selection",
+      "outcomes": [
+        "Propagate correlated and uncorrelated measurement uncertainties analytically and via Monte Carlo.",
+        "Fit physical models to noisy astronomical data using weighted least-squares ($\\chi^2$) minimization.",
+        "Evaluate goodness-of-fit using reduced $\\chi^2$, p-values, and AIC/BIC."
+      ],
+      "prerequisites": [
+        "L2-12",
+        "L1-32",
+        "L1-33"
+      ],
+      "estimatedMinutes": 75,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: Interactive $\\chi^2$ Curve-Fitting & Residual Analyzer"
+    },
+    {
+      "id": "L3-28",
+      "level": 3,
+      "module": "3.6",
+      "title": "Time-Series Analysis & Light-Curve Periodograms",
+      "outcomes": [
+        "Extract differential light curves and propagate Poisson, read, and sky-annulus noise into magnitude error bars.",
+        "Detect periodic signals in unevenly sampled light curves using a Lomb–Scargle periodogram and Box Least Squares (BLS).",
+        "Evaluate false-alarm probability and phase-fold transit or variable-star data."
+      ],
+      "prerequisites": [
+        "L2-12",
+        "L3-27",
+        "L3-29"
+      ],
+      "estimatedMinutes": 75,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: Interactive Light-Curve & Lomb–Scargle Periodogram Lab"
+    },
+    {
+      "id": "L3-30",
+      "level": 3,
+      "module": "3.6",
+      "title": "Multi-Wavelength Instrumentation: Radio, IR & X-Ray Observing",
+      "outcomes": [
+        "Relate antenna temperature, brightness temperature, and Jansky flux density in radio astronomy.",
+        "Explain thermal background limits in infrared observing and grazing-incidence mirrors in X-ray optics.",
+        "Plan an end-to-end observing proposal (target, instrument, exposure time, feasibility)."
+      ],
+      "prerequisites": [
+        "L2-11",
+        "L3-26",
+        "L3-29"
+      ],
+      "estimatedMinutes": 70,
+      "practiceHours": 3.5,
+      "interactive": "**Quiz**: Multi-Wavelength Observing Proposal Feasibility Builder"
+    },
+    {
+      "id": "L3-30b",
+      "level": 3,
+      "module": "3.6",
+      "title": "Portfolio Project I: End-to-End Public-Data Analysis",
+      "outcomes": [
+        "Define a testable question and select public data (Gaia, TESS, SDSS, or archival X-ray/radio) with a documented query.",
+        "Perform calibration, analysis, and uncertainty estimation in a version-controlled notebook.",
+        "Write a 4-page technical report with figures, error budget, and a public repository."
+      ],
+      "prerequisites": [
+        "L1-32",
+        "L3-26",
+        "L3-27",
+        "L3-28",
+        "L3-29",
+        "L3-30"
+      ],
+      "estimatedMinutes": 120,
+      "practiceHours": 20.0,
+      "interactive": "**Project**: Public-Data Analysis Notebook + Git Repository (self-review rubric)"
+    },
+    {
+      "id": "L4-03",
+      "level": 4,
+      "module": "4.1",
+      "title": "Linear Algebra, Eigenvalues & Hermitian Operators",
+      "outcomes": [
+        "Diagonalize symmetric/Hermitian matrices and verify orthogonality of eigenvectors.",
+        "Work with inner-product vector spaces, unitary transformations, and Dirac bra-ket notation.",
+        "Apply singular value decomposition (SVD) and principal components conceptually to data."
+      ],
+      "prerequisites": [
+        "L4-01",
+        "L1-26"
+      ],
+      "estimatedMinutes": 85,
+      "practiceHours": 5.5,
+      "interactive": "**Simulation**: Interactive 2D/3D Eigenvalue & Matrix Transformation Lab"
+    },
+    {
+      "id": "L4-04",
+      "level": 4,
+      "module": "4.1",
+      "title": "Complex Analysis & Contour Integration",
+      "outcomes": [
+        "Manipulate complex functions, branch cuts, and analytic continuation, and verify Cauchy–Riemann conditions.",
+        "Classify poles and essential singularities and compute Laurent series expansions.",
+        "Apply Cauchy's Integral Formula and the Residue Theorem to evaluate real improper and trigonometric integrals."
+      ],
+      "prerequisites": [
+        "L4-01",
+        "L4-02"
+      ],
+      "estimatedMinutes": 80,
+      "practiceHours": 5.5,
+      "interactive": "**Simulation**: Complex Plane Pole-Residue & Contour Integrator"
+    },
+    {
+      "id": "L4-05",
+      "level": 4,
+      "module": "4.1",
+      "title": "Fourier Analysis, Convolutions & Laplace Transforms",
+      "outcomes": [
+        "Compute Fourier series and continuous/discrete Fourier transforms, applying Parseval's theorem and the convolution theorem.",
+        "Connect Fourier transforms to instrumental Point-Spread Functions (PSFs), interferometric visibilities, and power spectra.",
+        "Use Laplace transforms to solve initial-value linear differential equations and damped/driven systems."
+      ],
+      "prerequisites": [
+        "L4-03",
+        "L4-04",
+        "L4-06"
+      ],
+      "estimatedMinutes": 85,
+      "practiceHours": 5.5,
+      "interactive": "**Simulation**: Interactive Fourier Transform & Convolution Playground"
+    },
+    {
+      "id": "L4-06b",
+      "level": 4,
+      "module": "4.2",
+      "title": "Sturm–Liouville Theory, Green's Functions & Eigenfunction Expansions",
+      "outcomes": [
+        "Prove orthogonality of eigenfunctions for self-adjoint Sturm–Liouville problems.",
+        "Expand functions in eigenfunction series (Fourier series as the special case) and apply completeness.",
+        "Construct Green's functions for initial- and boundary-value problems."
+      ],
+      "prerequisites": [
+        "L4-05",
+        "L4-06"
+      ],
+      "estimatedMinutes": 50,
+      "practiceHours": 3.5,
+      "interactive": "**Simulation**: Eigenfunction-Expansion & Sturm–Liouville Mode Explorer"
+    },
+    {
+      "id": "L4-07",
+      "level": 4,
+      "module": "4.2",
+      "title": "PDEs in Physics: Classification & Separation of Variables in Cartesian Coordinates",
+      "outcomes": [
+        "Classify elliptic, parabolic, and hyperbolic second-order linear PDEs.",
+        "Solve Laplace's, heat/diffusion, and wave equations via separation of variables in Cartesian geometry using Fourier series.",
+        "Apply Dirichlet, Neumann, and periodic boundary conditions to select unique physical solutions."
+      ],
+      "prerequisites": [
+        "L4-02",
+        "L4-06b"
+      ],
+      "estimatedMinutes": 70,
+      "practiceHours": 4.5,
+      "interactive": "**Simulation**: Interactive 1D/2D Heat-Diffusion & Wave-Equation Solver"
+    },
+    {
+      "id": "L4-08",
+      "level": 4,
+      "module": "4.2",
+      "title": "Special Functions & Separation of Variables in Cylindrical/Spherical Coordinates",
+      "outcomes": [
+        "Use Frobenius series solutions to derive Legendre polynomials and Bessel functions.",
+        "Solve Laplace's equation by separation of variables in cylindrical and spherical coordinates, expanding in Bessel functions and spherical harmonics $Y_l^m(\\theta, \\phi)$.",
+        "Apply orthogonality and recurrence relations to evaluate integrals and expand angular distributions (multipoles, CMB maps, atomic orbitals)."
+      ],
+      "prerequisites": [
+        "L4-07"
+      ],
+      "estimatedMinutes": 95,
+      "practiceHours": 6.5,
+      "interactive": "**Simulation**: 3D Spherical Harmonics $Y_l^m$ Interactive Viewer"
+    },
+    {
+      "id": "L4-09",
+      "level": 4,
+      "module": "4.3",
+      "title": "Lagrangian Mechanics, Constraints & Noether's Theorem",
+      "outcomes": [
+        "Derive the Euler–Lagrange equations from the calculus of variations (extremal action) and formulate generalized coordinates.",
+        "Handle holonomic constraints using Lagrange multipliers.",
+        "Connect cyclic coordinates and continuous symmetries to conservation laws via Noether's theorem."
+      ],
+      "prerequisites": [
+        "L1-25",
+        "L4-01",
+        "L4-06"
+      ],
+      "estimatedMinutes": 85,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: Action-Integral Path Minimizer & Double-Pendulum Lab"
+    },
+    {
+      "id": "L4-10",
+      "level": 4,
+      "module": "4.3",
+      "title": "Hamiltonian Formalism, Phase Space & Canonical Transforms",
+      "outcomes": [
+        "Perform the Legendre transform from Lagrangian to Hamiltonian and write Hamilton's equations.",
+        "Compute Poisson brackets to test constants of motion and generate canonical transformations.",
+        "State Liouville's theorem and link phase-space conservation to stellar dynamics (`L3-23`) and statistical mechanics."
+      ],
+      "prerequisites": [
+        "L3-23",
+        "L4-09"
+      ],
+      "estimatedMinutes": 85,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: Phase-Space Trajectory & Liouville-Area Conservation Sim"
+    },
+    {
+      "id": "L4-11",
+      "level": 4,
+      "module": "4.3",
+      "title": "Central-Force Problem, Kepler Orbits & Virial Theorem",
+      "outcomes": [
+        "Reduce the two-body problem to an equivalent one-body problem using reduced mass and effective potential.",
+        "Derive the conic-section orbit equation $r(\\theta)$ and test stability of circular orbits (Bertrand's theorem).",
+        "Compute scattering cross sections (Rutherford scattering) and prove the general Virial Theorem."
+      ],
+      "prerequisites": [
+        "L2-03",
+        "L4-09"
+      ],
+      "estimatedMinutes": 85,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: Effective-Potential Well & Orbital Precession Simulator"
+    },
+    {
+      "id": "L4-12",
+      "level": 4,
+      "module": "4.3",
+      "title": "Non-Inertial Frames, Rigid Bodies & Normal Modes",
+      "outcomes": [
+        "Derive Coriolis and centrifugal accelerations in rotating frames (relevant to rotating stars and disks).",
+        "Compute the inertia tensor, principal axes, and Euler's equations for rigid-body rotation and precession.",
+        "Diagonalize coupled-oscillator matrices to find normal-mode frequencies and eigenvectors."
+      ],
+      "prerequisites": [
+        "L4-03",
+        "L4-09"
+      ],
+      "estimatedMinutes": 85,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: Coupled-Oscillator Normal Modes & Coriolis Trajectory Lab"
+    },
+    {
+      "id": "L4-13",
+      "level": 4,
+      "module": "4.3",
+      "title": "Special Relativity, Four-Vectors & Relativistic Kinematics",
+      "outcomes": [
+        "Apply Lorentz transformations, spacetime intervals, time dilation, and length contraction via Minkowski diagrams.",
+        "Formulate four-velocity, four-momentum, and Lorentz-invariant energy–momentum relations ($E^2 = p^2 c^2 + m^2 c^4$).",
+        "Solve relativistic collision, decay, aberration, and Doppler-beaming problems in astrophysics."
+      ],
+      "prerequisites": [
+        "L1-30",
+        "L4-03"
+      ],
+      "estimatedMinutes": 85,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: Interactive Minkowski Spacetime Diagram & Lorentz Booster"
+    },
+    {
+      "id": "L4-13a",
+      "level": 4,
+      "module": "4.3",
+      "title": "Tensors & Index Notation in Minkowski Spacetime",
+      "outcomes": [
+        "Use Einstein summation, the Minkowski metric, and raising/lowering of indices fluently.",
+        "Transform rank-1 and rank-2 tensors under Lorentz transformations and form invariants.",
+        "Write the electromagnetic field tensor $F^{\\mu\\nu}$ and the stress–energy tensor of dust and a perfect fluid in flat space."
+      ],
+      "prerequisites": [
+        "L4-03",
+        "L4-13"
+      ],
+      "estimatedMinutes": 60,
+      "practiceHours": 3.0,
+      "interactive": "**Quiz**: Index-Gymnastics Tensor-Contraction Drill (step-checked)"
+    },
+    {
+      "id": "L4-14",
+      "level": 4,
+      "module": "4.4",
+      "title": "Electrostatics, Boundary-Value Problems & Multipoles",
+      "outcomes": [
+        "Solve Poisson's and Laplace's equations using image charges and separation of variables.",
+        "Compute monopole, dipole, and quadrupole terms in the electrostatic multipole expansion.",
+        "Analyze electric fields, bound charges, and energy density in linear dielectric media."
+      ],
+      "prerequisites": [
+        "L2-29",
+        "L4-02",
+        "L4-07",
+        "L4-08"
+      ],
+      "estimatedMinutes": 85,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: 2D Electrostatic Potential & Multipole Field Visualizer"
+    },
+    {
+      "id": "L4-15",
+      "level": 4,
+      "module": "4.4",
+      "title": "Magnetostatics, Vector Potential & Biot–Savart/Ampère",
+      "outcomes": [
+        "Compute magnetic fields via Biot–Savart and Ampère's law for symmetric current distributions.",
+        "Define the vector potential $\\mathbf{A}$ and the magnetic dipole expansion.",
+        "Compute forces and torques on currents and magnetic dipoles and the magnetic energy."
+      ],
+      "prerequisites": [
+        "L4-02",
+        "L4-14"
+      ],
+      "estimatedMinutes": 60,
+      "practiceHours": 3.0,
+      "interactive": "**Simulation**: Biot–Savart Field & Vector-Potential Visualizer"
+    },
+    {
+      "id": "L4-15b",
+      "level": 4,
+      "module": "4.4",
+      "title": "Induction, Displacement Current & Maxwell's Equations",
+      "outcomes": [
+        "Apply Faraday's and Lenz's laws and compute inductance and motional emf.",
+        "Introduce Maxwell's displacement current and assemble the full Maxwell equations in differential and integral form.",
+        "Derive the wave equation, charge conservation, and the potentials in Lorenz gauge."
+      ],
+      "prerequisites": [
+        "L4-15"
+      ],
+      "estimatedMinutes": 60,
+      "practiceHours": 3.0,
+      "interactive": "**Quiz**: Maxwell's Equations Problem Set (step-checked)"
+    },
+    {
+      "id": "L4-15c",
+      "level": 4,
+      "module": "4.4",
+      "title": "Electromagnetic Energy & Momentum: Poynting Theorem & Maxwell Stress Tensor",
+      "outcomes": [
+        "Derive Poynting's theorem and interpret the Poynting vector as energy flux.",
+        "Derive the Maxwell stress tensor, the EM momentum density, and radiation pressure.",
+        "Apply them to radiation pressure on dust grains and energy flow into a charging capacitor."
+      ],
+      "prerequisites": [
+        "L4-15b"
+      ],
+      "estimatedMinutes": 50,
+      "practiceHours": 2.5,
+      "interactive": "**Quiz**: Poynting-Flux & Radiation-Pressure Problem Set (step-checked)"
+    },
+    {
+      "id": "L4-16",
+      "level": 4,
+      "module": "4.4",
+      "title": "Electromagnetic Waves, Polarization & Plasma Dispersion",
+      "outcomes": [
+        "Derive plane-wave solutions, Fresnel reflection/refraction, and Stokes parameters ($I, Q, U, V$) for polarization.",
+        "Derive the cold-plasma dispersion relation, plasma frequency ($\\omega_p$), and group velocity.",
+        "Compute pulsar dispersion measure (DM) and Faraday rotation measure (RM) in magnetized astrophysical plasmas."
+      ],
+      "prerequisites": [
+        "L4-05",
+        "L4-15b"
+      ],
+      "estimatedMinutes": 85,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: Pulsar Signal Dispersion & Faraday Rotation Lab"
+    },
+    {
+      "id": "L4-16a",
+      "level": 4,
+      "module": "4.4",
+      "title": "Plasma Physics Basics: Debye Shielding, Gyration & Collisions",
+      "outcomes": [
+        "Derive the Debye length and plasma parameter and state the conditions for a plasma.",
+        "Describe single-particle motion in magnetized plasma (gyration, $E\\times B$ and grad-$B$ drifts, magnetic mirrors).",
+        "Estimate collision frequencies and mean free paths in astrophysical plasmas and define collisionless shocks."
+      ],
+      "prerequisites": [
+        "L1-28",
+        "L4-16"
+      ],
+      "estimatedMinutes": 70,
+      "practiceHours": 3.5,
+      "interactive": "**Simulation**: Magnetized-Plasma Particle-Drift & Mirror-Trap Lab"
+    },
+    {
+      "id": "L4-16b",
+      "level": 4,
+      "module": "4.4",
+      "title": "Aperture Synthesis & Radio Interferometry",
+      "outcomes": [
+        "Derive the van Cittert–Zernike relation between visibilities and sky brightness as a Fourier pair.",
+        "Describe uv-plane coverage, the dirty beam, and the CLEAN deconvolution algorithm.",
+        "Estimate sensitivity, field of view, and resolution for an array such as ALMA, VLA, or the EHT."
+      ],
+      "prerequisites": [
+        "L2-11",
+        "L3-30",
+        "L4-05",
+        "L4-16"
+      ],
+      "estimatedMinutes": 70,
+      "practiceHours": 3.5,
+      "interactive": "**Simulation**: uv-Coverage, Dirty-Beam & CLEAN Imaging Lab"
+    },
+    {
+      "id": "L4-17",
+      "level": 4,
+      "module": "4.4",
+      "title": "Covariant Electrodynamics & Dipole/Larmor Radiation",
+      "outcomes": [
+        "Express Maxwell's equations and the Lorentz force using the electromagnetic field tensor $F^{\\mu\\nu}$.",
+        "Derive the Larmor formula for power radiated by an accelerated non-relativistic charge and electric-dipole radiation patterns.",
+        "Derive the Thomson scattering cross section and relate classical dipole radiation to Rayleigh scattering."
+      ],
+      "prerequisites": [
+        "L4-13",
+        "L4-13a",
+        "L4-15c"
+      ],
+      "estimatedMinutes": 85,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: Dipole Radiation Pattern & Thomson Scattering Explorer"
+    },
+    {
+      "id": "L4-18",
+      "level": 4,
+      "module": "4.4",
+      "title": "Relativistic Beaming, Synchrotron, Bremsstrahlung & Compton Scattering",
+      "outcomes": [
+        "Derive the relativistic Liénard power formula and synchrotron characteristic frequency, cooling time, and power-law spectrum from relativistic electrons.",
+        "Derive the thermal bremsstrahlung emissivity/spectrum (flat up to $h\\nu \\sim kT$) and cooling rate of hot cluster gas.",
+        "Derive Compton wavelength shift and inverse-Compton power/spectrum (including the Sunyaev–Zel'dovich effect)."
+      ],
+      "prerequisites": [
+        "L3-02",
+        "L3-16",
+        "L4-17"
+      ],
+      "estimatedMinutes": 90,
+      "practiceHours": 4.5,
+      "interactive": "**Simulation**: Multi-Mechanism SED Builder (Blackbody + Bremsstrahlung + Synchrotron + IC)"
+    },
+    {
+      "id": "L4-19",
+      "level": 4,
+      "module": "4.5",
+      "title": "Laws of Thermodynamics, Potentials & Maxwell Relations",
+      "outcomes": [
+        "Apply the First and Second Laws to compute work, heat, and entropy changes across thermodynamic cycles.",
+        "Derive internal energy ($U$), Helmholtz ($F$), Gibbs ($G$), and enthalpy ($H$) potentials and Maxwell's relations.",
+        "Compute heat capacities ($C_P, C_V$), adiabatic index ($\\gamma$), and thermodynamic stability conditions."
+      ],
+      "prerequisites": [
+        "L1-28",
+        "L4-01"
+      ],
+      "estimatedMinutes": 80,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: Interactive PV/TS Thermodynamic Cycle & Entropy Explorer"
+    },
+    {
+      "id": "L4-20",
+      "level": 4,
+      "module": "4.5",
+      "title": "Kinetic Theory, Transport Coefficients & Phase Transitions",
+      "outcomes": [
+        "Derive the Maxwell–Boltzmann speed distribution, mean free path, and collision rate.",
+        "Estimate viscosity, thermal conductivity, and diffusion coefficients from kinetic theory.",
+        "Derive the Clausius–Clapeyron equation and classify first- and second-order phase transitions."
+      ],
+      "prerequisites": [
+        "L4-19"
+      ],
+      "estimatedMinutes": 80,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: 2D Hard-Sphere Gas Kinetic Theory & Speed-Histogram Sim"
+    },
+    {
+      "id": "L4-21",
+      "level": 4,
+      "module": "4.5",
+      "title": "Microcanonical, Canonical & Grand Canonical Ensembles",
+      "outcomes": [
+        "Compute multiplicity, Boltzmann entropy ($S = k \\ln \\Omega$), and resolve the Gibbs paradox via indistinguishability.",
+        "Derive the canonical partition function $Z$, equipartition theorem, and extract $U, F, S, P$, and energy fluctuations.",
+        "Formulate the grand canonical partition function $\\Xi$ and chemical potential $\\mu$ for open systems."
+      ],
+      "prerequisites": [
+        "L4-10",
+        "L4-19"
+      ],
+      "estimatedMinutes": 85,
+      "practiceHours": 4.0,
+      "interactive": "**Quiz**: Partition Function & Ensemble Derivation Drill — symbolic step-checking (SymPy/Pyodide)"
+    },
+    {
+      "id": "L4-25",
+      "level": 4,
+      "module": "4.6",
+      "title": "Wave Mechanics, Operators & 1D Bound States",
+      "outcomes": [
+        "Apply the postulates of quantum mechanics, commutators, and the generalized Heisenberg uncertainty principle.",
+        "Solve the 1D time-independent Schrödinger equation for infinite/finite wells, the harmonic oscillator (ladder operators), and delta potentials.",
+        "Describe free-particle wave packets, probability current, and matching conditions on $\\psi$ and $\\psi'$ at potential discontinuities."
+      ],
+      "prerequisites": [
+        "L2-30",
+        "L4-03",
+        "L4-06b"
+      ],
+      "estimatedMinutes": 70,
+      "practiceHours": 3.5,
+      "interactive": "**Simulation**: Interactive 1D Quantum Well & Barrier Tunneling Solver"
+    },
+    {
+      "id": "L4-26",
+      "level": 4,
+      "module": "4.6",
+      "title": "Angular Momentum Algebra & Spin",
+      "outcomes": [
+        "Derive eigenvalues of $L^2$ and $L_z$ using ladder operators and connect $Y_l^m$ to orbital angular momentum.",
+        "Apply spin-1/2 Pauli matrices and Stern–Gerlach measurements.",
+        "Describe magnetic moments, spin precession, and spin in a magnetic field."
+      ],
+      "prerequisites": [
+        "L4-08",
+        "L4-25"
+      ],
+      "estimatedMinutes": 55,
+      "practiceHours": 3.0,
+      "interactive": "**Simulation**: Spin-1/2 Bloch-Sphere & Stern–Gerlach Lab"
+    },
+    {
+      "id": "L4-26b",
+      "level": 4,
+      "module": "4.6",
+      "title": "Hydrogen Atom, Angular-Momentum Addition & Identical Particles",
+      "outcomes": [
+        "Solve the radial Schrödinger equation for the Coulomb potential to obtain hydrogen energy levels and orbitals.",
+        "Add orbital and spin angular momenta using Clebsch–Gordan rules.",
+        "Construct symmetric/antisymmetric multi-particle states and state the spin–statistics theorem."
+      ],
+      "prerequisites": [
+        "L4-26"
+      ],
+      "estimatedMinutes": 70,
+      "practiceHours": 3.5,
+      "interactive": "**Simulation**: 3D Hydrogen Orbital Probability-Density Visualizer"
+    },
+    {
+      "id": "L4-27",
+      "level": 4,
+      "module": "4.6",
+      "title": "Time-Independent Perturbation Theory & Variational Method",
+      "outcomes": [
+        "Compute first- and second-order energy shifts and first-order state corrections for non-degenerate systems.",
+        "Diagonalize perturbation sub-matrices for degenerate states (e.g., linear Stark effect).",
+        "Apply the Rayleigh–Ritz variational principle to estimate ground-state energies (e.g., helium atom)."
+      ],
+      "prerequisites": [
+        "L4-26b"
+      ],
+      "estimatedMinutes": 85,
+      "practiceHours": 4.0,
+      "interactive": "**Quiz**: Perturbation & Variational Calculation Problem Set — symbolic step-checking (SymPy/Pyodide)"
+    },
+    {
+      "id": "L4-25b",
+      "level": 4,
+      "module": "4.6",
+      "title": "Tunneling, Scattering & the WKB Approximation",
+      "outcomes": [
+        "Compute reflection and transmission coefficients for step and barrier potentials.",
+        "Derive the WKB approximation and connection formulas at turning points.",
+        "Apply WKB to alpha decay and to the Gamow factor for stellar nuclear reactions."
+      ],
+      "prerequisites": [
+        "L4-25",
+        "L4-27"
+      ],
+      "estimatedMinutes": 60,
+      "practiceHours": 3.0,
+      "interactive": "**Simulation**: Barrier Tunneling & WKB Transmission Calculator"
+    },
+    {
+      "id": "L4-28",
+      "level": 4,
+      "module": "4.6",
+      "title": "Time-Dependent Perturbation Theory & Radiative Selection Rules",
+      "outcomes": [
+        "Derive Fermi's Golden Rule for transition rates under harmonic perturbations.",
+        "Derive electric-dipole selection rules ($\\Delta l = \\pm 1, \\Delta m = 0, \\pm 1$) and connect them to Einstein $A$ and $B$ coefficients.",
+        "Distinguish permitted, semi-forbidden, and forbidden astrophysical transitions (M1, E2, 21 cm)."
+      ],
+      "prerequisites": [
+        "L4-27"
+      ],
+      "estimatedMinutes": 85,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: Atomic Transition Rate & Selection-Rule Checker"
+    },
+    {
+      "id": "L4-29",
+      "level": 4,
+      "module": "4.6",
+      "title": "Atomic Structure: Fine Structure, Hyperfine (21 cm) & Zeeman Effect",
+      "outcomes": [
+        "Compute fine structure (spin–orbit + relativistic) and hyperfine splitting, including the 21 cm line.",
+        "Compute Zeeman and Paschen–Back splitting and apply them to magnetic-field measurements in the Sun and stars.",
+        "Use the 21 cm Einstein $A$ coefficient and the spin-temperature concept to relate line strength to H I column density."
+      ],
+      "prerequisites": [
+        "L4-26b",
+        "L4-27",
+        "L4-28"
+      ],
+      "estimatedMinutes": 70,
+      "practiceHours": 3.5,
+      "interactive": "**Simulation**: Zeeman-Splitting Magnetograph & 21 cm Spin-Temperature Explorer"
+    },
+    {
+      "id": "L4-29a",
+      "level": 4,
+      "module": "4.6",
+      "title": "Particle Physics Essentials: Standard Model, Conservation Laws & Neutrinos",
+      "outcomes": [
+        "Classify quarks, leptons, and gauge bosons and apply conservation laws (charge, baryon number, lepton number) to reactions.",
+        "Describe the weak interaction, beta decay, and neutrino flavor oscillations (the solar neutrino problem).",
+        "Estimate reaction rates and cross sections by dimensional analysis and Fermi's golden rule (preview of freeze-out)."
+      ],
+      "prerequisites": [
+        "L4-13a",
+        "L4-26b",
+        "L4-28"
+      ],
+      "estimatedMinutes": 70,
+      "practiceHours": 3.5,
+      "interactive": "**Simulation**: Particle-Reaction Conservation-Law Checker & Neutrino-Oscillation Lab"
+    },
+    {
+      "id": "L4-29b",
+      "level": 4,
+      "module": "4.6",
+      "title": "Nuclear Physics & Nuclear Astrophysics",
+      "outcomes": [
+        "Apply the semi-empirical mass formula and $Q$-values to binding energy, fusion, and neutron drip.",
+        "Describe beta decay and electron capture in stellar and supernova environments.",
+        "Apply the Gamow factor (`L4-25b`) to nuclear cross sections, astrophysical $S$-factors, and thermonuclear reaction rates (link to `L3-09`)."
+      ],
+      "prerequisites": [
+        "L3-09",
+        "L4-25b",
+        "L4-26b",
+        "L4-29a"
+      ],
+      "estimatedMinutes": 75,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: Nuclear Binding-Energy Curve & Thermonuclear Reaction-Rate Explorer"
+    },
+    {
+      "id": "L4-22",
+      "level": 4,
+      "module": "4.6b",
+      "title": "Quantum Statistics: Fermi–Dirac & Bose–Einstein Gases",
+      "outcomes": [
+        "Derive the Fermi–Dirac and Bose–Einstein occupation numbers from the grand canonical ensemble.",
+        "Compute Fermi energy, degeneracy pressure, and low-temperature heat capacity of a Fermi gas.",
+        "Derive the critical temperature for Bose–Einstein condensation and compare classical vs. quantum limits."
+      ],
+      "prerequisites": [
+        "L4-21",
+        "L4-26b"
+      ],
+      "estimatedMinutes": 85,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: Occupation-Number Plotter (MB vs. FD vs. BE with $T$ & $\\mu$ Sliders)"
+    },
+    {
+      "id": "L4-23",
+      "level": 4,
+      "module": "4.6b",
+      "title": "Degenerate Matter, Photon Gas & Saha–Boltzmann Derivation",
+      "outcomes": [
+        "Derive Planck's blackbody distribution and Stefan–Boltzmann constant from a $\\mu = 0$ boson photon gas.",
+        "Derive equations of state for non-relativistic and ultra-relativistic degenerate electron and neutron gases (`L3-12`).",
+        "Derive the Saha ionization equation (`L3-04`) from chemical potential equilibrium ($\\mu_p + \\mu_e = \\mu_H$)."
+      ],
+      "prerequisites": [
+        "L3-04",
+        "L3-12",
+        "L4-22",
+        "L4-26b"
+      ],
+      "estimatedMinutes": 85,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: Astrophysical Equation-of-State (Ideal / Radiation / Degenerate) Phase Map"
+    },
+    {
+      "id": "L4-24",
+      "level": 4,
+      "module": "4.6b",
+      "title": "Solid-State Physics & Detector Readout Electronics Basics",
+      "outcomes": [
+        "Apply Fermi–Dirac statistics and Bloch's theorem conceptually to band gaps, conductors, semiconductors, and insulators.",
+        "Explain p–n junctions, photoelectric absorption, and charge transfer in silicon CCDs and infrared HgCdTe detectors.",
+        "Analyze RC filtering, Nyquist sampling, thermal (Johnson) noise, and amplifier gain in astronomical instrumentation."
+      ],
+      "prerequisites": [
+        "L2-12",
+        "L2-29",
+        "L4-05",
+        "L4-15b",
+        "L4-22",
+        "L4-25"
+      ],
+      "estimatedMinutes": 75,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: Semiconductor Band-Gap & Detector Readout Signal-Chain Lab"
+    },
+    {
+      "id": "L4-30",
+      "level": 4,
+      "module": "4.7",
+      "title": "Continuity, Euler Equations & Ideal-Fluid Dynamics",
+      "outcomes": [
+        "Derive mass conservation, Euler's momentum equation, and the energy equation in Eulerian and Lagrangian forms.",
+        "Define vorticity and apply Kelvin's circulation theorem and Bernoulli's theorem for steady flows.",
+        "Apply hydrostatic equilibrium and isentropic-flow conservation laws to stellar and disk structure."
+      ],
+      "prerequisites": [
+        "L4-02",
+        "L4-07",
+        "L4-19"
+      ],
+      "estimatedMinutes": 55,
+      "practiceHours": 3.0,
+      "interactive": "**Simulation**: 2D Incompressible Fluid Flow & Vorticity Sandbox"
+    },
+    {
+      "id": "L4-30b",
+      "level": 4,
+      "module": "4.7",
+      "title": "Viscous Flow: Stress Tensor, Navier–Stokes & Reynolds Number",
+      "outcomes": [
+        "Introduce the viscous stress tensor and derive the Navier–Stokes equation.",
+        "Define the Reynolds number and distinguish laminar and turbulent regimes.",
+        "Estimate viscosity, diffusion times, and Reynolds numbers in stellar interiors, disks, and the ISM."
+      ],
+      "prerequisites": [
+        "L4-20",
+        "L4-30"
+      ],
+      "estimatedMinutes": 45,
+      "practiceHours": 2.0,
+      "interactive": "**Simulation**: 2D Viscous Flow Past a Cylinder & Reynolds-Number Explorer"
+    },
+    {
+      "id": "L4-31",
+      "level": 4,
+      "module": "4.7",
+      "title": "Acoustic Waves, Jeans Instability & Shock Waves",
+      "outcomes": [
+        "Linearize the fluid equations to derive sound waves and the full Jeans dispersion relation with self-gravity (`L3-20`).",
+        "Derive the Rankine–Hugoniot jump conditions across an adiabatic astrophysical shock.",
+        "Compute the strong-shock compression ratio ($\\rho_2/\\rho_1 = 4$ for $\\gamma = 5/3$) and post-shock temperature."
+      ],
+      "prerequisites": [
+        "L3-20",
+        "L3-21",
+        "L4-05",
+        "L4-30"
+      ],
+      "estimatedMinutes": 90,
+      "practiceHours": 4.5,
+      "interactive": "**Simulation**: 1D Shock-Tube (Riemann) & Rankine–Hugoniot Calculator"
+    },
+    {
+      "id": "L4-31a",
+      "level": 4,
+      "module": "4.7",
+      "title": "Hydrodynamic Instabilities & Turbulence",
+      "outcomes": [
+        "Derive growth rates for the Rayleigh–Taylor and Kelvin–Helmholtz instabilities.",
+        "Explain thermal and convective instabilities and cooling flows in the ISM and galaxy clusters.",
+        "Describe Kolmogorov turbulence, the energy cascade, and supersonic turbulence in molecular clouds."
+      ],
+      "prerequisites": [
+        "L4-30b",
+        "L4-31"
+      ],
+      "estimatedMinutes": 75,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: Kelvin–Helmholtz & Rayleigh–Taylor Instability Lab with Turbulence Spectrum"
+    },
+    {
+      "id": "L4-32",
+      "level": 4,
+      "module": "4.7",
+      "title": "Accretion Disks, Bondi Flow & Parker Solar Wind",
+      "outcomes": [
+        "Solve spherically symmetric transonic Bondi accretion and the Parker isothermal solar wind equation.",
+        "Derive the thin viscous accretion disk equations and the Shakura–Sunyaev $\\alpha$-viscosity prescription.",
+        "Derive the $T(R) \\propto R^{-3/4}$ temperature profile and multi-color disk blackbody spectrum."
+      ],
+      "prerequisites": [
+        "L3-15",
+        "L4-30",
+        "L4-30b",
+        "L4-31"
+      ],
+      "estimatedMinutes": 90,
+      "practiceHours": 4.5,
+      "interactive": "**Simulation**: Parker Wind Transonic Critical-Point & Thin-Disk SED Lab"
+    },
+    {
+      "id": "L4-33",
+      "level": 4,
+      "module": "4.7",
+      "title": "Ideal MHD, Flux Freezing & Magnetic Instabilities",
+      "outcomes": [
+        "Derive the induction equation and magnetic Reynolds number from Maxwell's equations and Ohm's law.",
+        "Explain Alfvén's flux-freezing theorem and decompose the Lorentz force into magnetic pressure and tension.",
+        "Derive Alfvén and magnetosonic wave speeds and introduce the magnetorotational instability (MRI)."
+      ],
+      "prerequisites": [
+        "L4-15b",
+        "L4-16a",
+        "L4-30",
+        "L4-32"
+      ],
+      "estimatedMinutes": 90,
+      "practiceHours": 4.5,
+      "interactive": "**Simulation**: Magnetic Field-Line Tension & Alfvén Wave Simulator"
+    },
+    {
+      "id": "L4-34",
+      "level": 4,
+      "module": "4.8",
+      "title": "Tensors, Metrics & Curvilinear Geometry",
+      "outcomes": [
+        "Manipulate covariant/contravariant tensors, index contraction, and coordinate transformation laws in flat and curved spaces.",
+        "Compute line elements, metric tensors $g_{\\mu\\nu}$, and inverse metrics for curvilinear and spacetime metrics (2-sphere, FLRW, Schwarzschild).",
+        "Describe manifolds, tangent vectors, one-forms, and local flatness."
+      ],
+      "prerequisites": [
+        "L4-02",
+        "L4-13a"
+      ],
+      "estimatedMinutes": 60,
+      "practiceHours": 3.0,
+      "interactive": "**Simulation**: Metric & Line-Element Explorer (Polar, 2-Sphere, FLRW)"
+    },
+    {
+      "id": "L4-34b",
+      "level": 4,
+      "module": "4.8",
+      "title": "Covariant Derivatives, Parallel Transport & Riemann Curvature",
+      "outcomes": [
+        "Compute Christoffel symbols from the metric and define the covariant derivative.",
+        "Define parallel transport and compute it on a sphere.",
+        "Define the Riemann, Ricci, and scalar curvature tensors and their symmetries."
+      ],
+      "prerequisites": [
+        "L4-34"
+      ],
+      "estimatedMinutes": 60,
+      "practiceHours": 3.0,
+      "interactive": "**Simulation**: Coordinate-Transform & Parallel-Transport Sphere Visualizer"
+    },
+    {
+      "id": "L4-35",
+      "level": 4,
+      "module": "4.8",
+      "title": "Equivalence Principle, Geodesics & Killing Vectors",
+      "outcomes": [
+        "State the Weak and Einstein Equivalence Principles and derive gravitational redshift and light deflection estimates.",
+        "Derive the geodesic equation from extremal proper time and solve simple trajectories in weak fields.",
+        "Identify conserved energy and angular momentum along geodesics using Killing vectors."
+      ],
+      "prerequisites": [
+        "L4-09",
+        "L4-34b"
+      ],
+      "estimatedMinutes": 85,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: Curved-Surface Geodesic Tracer (2-Sphere & Flamm Paraboloid)"
+    },
+    {
+      "id": "L4-36",
+      "level": 4,
+      "module": "4.8",
+      "title": "Einstein Field Equations & the Newtonian Limit",
+      "outcomes": [
+        "Interpret the Ricci tensor, Einstein tensor, and stress–energy tensor and state $G_{\\mu\\nu} = (8\\pi G/c^4)\\,T_{\\mu\\nu}$.",
+        "Recover the weak-field Newtonian limit and identify the metric potential $\\Phi$.",
+        "Write the perfect-fluid stress–energy tensor and explain energy–momentum conservation via the Bianchi identity."
+      ],
+      "prerequisites": [
+        "L4-13a",
+        "L4-35"
+      ],
+      "estimatedMinutes": 60,
+      "practiceHours": 3.0,
+      "interactive": "**Simulation**: Weak-Field Metric & Newtonian-Limit Explorer"
+    },
+    {
+      "id": "L4-36b",
+      "level": 4,
+      "module": "4.8",
+      "title": "Schwarzschild Metric, Orbits & the Photon Sphere",
+      "outcomes": [
+        "State the Schwarzschild solution and Birkhoff's theorem and distinguish coordinate from proper distances and times.",
+        "Analyze particle orbits via the effective potential: perihelion precession and the ISCO at $6GM/c^2$.",
+        "Analyze photon orbits, the photon sphere, gravitational redshift, and Shapiro delay."
+      ],
+      "prerequisites": [
+        "L3-15",
+        "L4-11",
+        "L4-36"
+      ],
+      "estimatedMinutes": 70,
+      "practiceHours": 3.5,
+      "interactive": "**Simulation**: Schwarzschild Black-Hole Orbit & Photon-Sphere Simulator"
+    },
+    {
+      "id": "L4-36c",
+      "level": 4,
+      "module": "4.8",
+      "title": "Gravitational Lensing in General Relativity",
+      "outcomes": [
+        "Derive the light-deflection angle $\\alpha = 4GM/bc^2$.",
+        "Derive the lens equation, Einstein radius, and image magnification.",
+        "Apply weak and strong lensing, microlensing light curves, and time delays to mass estimates (link to `L2-26`)."
+      ],
+      "prerequisites": [
+        "L2-26",
+        "L4-36b"
+      ],
+      "estimatedMinutes": 50,
+      "practiceHours": 2.5,
+      "interactive": "**Simulation**: Point-Lens Microlensing & Einstein-Ring Calculator"
+    },
+    {
+      "id": "L4-36a",
+      "level": 4,
+      "module": "4.8",
+      "title": "Relativistic Stars: The TOV Equation",
+      "outcomes": [
+        "Derive the Tolman–Oppenheimer–Volkoff equation from the Einstein equations for a static spherical perfect fluid.",
+        "Solve TOV with simple equations of state and explain the maximum neutron-star mass.",
+        "Relate neutron-star mass–radius relations to equation-of-state constraints."
+      ],
+      "prerequisites": [
+        "L3-14",
+        "L4-23",
+        "L4-36b"
+      ],
+      "estimatedMinutes": 70,
+      "practiceHours": 3.5,
+      "interactive": "**Simulation**: TOV Mass–Radius Solver for Candidate Equations of State"
+    },
+    {
+      "id": "L4-37",
+      "level": 4,
+      "module": "4.8",
+      "title": "Linearized Gravity, Gravitational Waves & Kerr Black Holes",
+      "outcomes": [
+        "Linearize Einstein's equations in Lorenz gauge to derive the gravitational wave equation and $(+, \\times)$ polarizations.",
+        "Apply the quadrupole formula to compute GW strain, luminosity, and inspiral chirp mass of a binary.",
+        "Describe Kerr metric frame-dragging, ergosphere, and Penrose energy extraction qualitatively."
+      ],
+      "prerequisites": [
+        "L3-17",
+        "L4-36b"
+      ],
+      "estimatedMinutes": 90,
+      "practiceHours": 4.5,
+      "interactive": "**Simulation**: Binary Inspiral Chirp Waveform & GW Strain Lab"
+    },
+    {
+      "id": "L4-38",
+      "level": 4,
+      "module": "4.8",
+      "title": "FLRW Metric, Friedmann Equations & Cosmic Inventory",
+      "outcomes": [
+        "Derive the Friedmann and fluid equations from the FLRW metric and energy–momentum conservation (`L2-28`).",
+        "Solve $a(t)$ analytically in radiation-, matter-, and dark-energy-dominated eras and compute density parameters $\\Omega_m, \\Omega_r, \\Omega_\\Lambda, \\Omega_k$.",
+        "Compute comoving, luminosity ($d_L$), and angular-diameter ($d_A$) distances as integrals over $z$."
+      ],
+      "prerequisites": [
+        "L2-28",
+        "L4-36"
+      ],
+      "estimatedMinutes": 90,
+      "practiceHours": 4.5,
+      "interactive": "**Simulation**: Interactive $\\Lambda\\text{CDM}$ Cosmology Calculator & Distance-Redshift Plotter"
+    },
+    {
+      "id": "L4-39",
+      "level": 4,
+      "module": "4.8",
+      "title": "Thermal History, Neutrino Freeze-Out & Big Bang Nucleosynthesis",
+      "outcomes": [
+        "Trace thermal freeze-out (neutrinos, neutron-to-proton ratio) and Big Bang Nucleosynthesis ($Y_p \\approx 0.25$).",
+        "Use particle-physics reaction rates and relic-density arguments to compute freeze-out temperatures and light-element abundances.",
+        "Compare predicted and observed primordial abundances (D, $^3$He, $^4$He, $^7$Li) and constrain the baryon density."
+      ],
+      "prerequisites": [
+        "L4-23",
+        "L4-29a",
+        "L4-29b",
+        "L4-38"
+      ],
+      "estimatedMinutes": 70,
+      "practiceHours": 3.5,
+      "interactive": "**Simulation**: Early-Universe Thermal Freeze-Out & BBN Yield Explorer"
+    },
+    {
+      "id": "L4-39b",
+      "level": 4,
+      "module": "4.8",
+      "title": "Horizon & Flatness Problems, Slow-Roll Inflation & Primordial Perturbations",
+      "outcomes": [
+        "Formulate the horizon, flatness, and monopole problems of the standard hot Big Bang model.",
+        "Explain how slow-roll scalar-field inflation resolves these problems.",
+        "Describe how quantum fluctuations seed a nearly scale-invariant spectrum of curvature perturbations and relate $n_s$ to the slow-roll parameters."
+      ],
+      "prerequisites": [
+        "L4-09",
+        "L4-39"
+      ],
+      "estimatedMinutes": 70,
+      "practiceHours": 3.5,
+      "interactive": "**Simulation**: Slow-Roll Inflation Potential & Perturbation-Spectrum Explorer"
+    },
+    {
+      "id": "L4-40",
+      "level": 4,
+      "module": "4.8",
+      "title": "CMB Anisotropies & Acoustic Peaks",
+      "outcomes": [
+        "Connect recombination, photon decoupling, and Sachs–Wolfe/Doppler effects to temperature anisotropies $\\Delta T/T$ expanded in spherical harmonics (`L4-08`).",
+        "Interpret the CMB angular power spectrum $C_l$ (acoustic peaks, damping tail) and parameter degeneracies ($\\Omega_b, \\Omega_m, H_0, n_s$).",
+        "Describe CMB polarization (E and B modes) and the reionization optical depth qualitatively."
+      ],
+      "prerequisites": [
+        "L1-33",
+        "L4-05",
+        "L4-08",
+        "L4-31",
+        "L4-39b"
+      ],
+      "estimatedMinutes": 70,
+      "practiceHours": 3.5,
+      "interactive": "**Simulation**: CMB Acoustic-Peak Parameter Explorer ($\\Omega_b, \\Omega_m, H_0, n_s$)"
+    },
+    {
+      "id": "L4-40a",
+      "level": 4,
+      "module": "4.8",
+      "title": "Linear Growth, Nonlinear Structure Formation & Halos",
+      "outcomes": [
+        "Derive linear growth of matter density perturbations ($\\delta \\propto a$ in matter domination) and the transfer function.",
+        "Apply the spherical-collapse model and Press–Schechter theory to obtain the halo mass function.",
+        "Describe baryon acoustic oscillations, weak lensing, and the galaxy two-point correlation function as probes of structure."
+      ],
+      "prerequisites": [
+        "L4-31",
+        "L4-40"
+      ],
+      "estimatedMinutes": 80,
+      "practiceHours": 4.0,
+      "interactive": "**Simulation**: Halo Mass Function & Linear-Growth Explorer"
+    },
+    {
+      "id": "L4-40b",
+      "level": 4,
+      "module": "4.8",
+      "title": "Reionization, First Galaxies, Dark Matter & Dark Energy Probes",
+      "outcomes": [
+        "Describe cosmic dawn, the first stars, and reionization and relate them to high-redshift galaxy and 21 cm observations.",
+        "Compare dark-matter candidates (WIMPs, axions, sterile neutrinos) and the relic-abundance argument.",
+        "Compare dark-energy probes (SN Ia, BAO, lensing, clusters) and discuss the Hubble tension."
+      ],
+      "prerequisites": [
+        "L4-39",
+        "L4-40a"
+      ],
+      "estimatedMinutes": 70,
+      "practiceHours": 3.5,
+      "interactive": "**Simulation**: Reionization History & Dark-Energy-Probe Constraint Explorer"
+    },
+    {
+      "id": "L4-41",
+      "level": 4,
+      "module": "4.9",
+      "title": "Bayesian Inference & Posterior Estimation",
+      "outcomes": [
+        "Apply Bayes' theorem to construct priors, likelihoods, and posterior distributions for astrophysical models.",
+        "Compute maximum a posteriori estimates, credible intervals, and marginalized posteriors on a grid.",
+        "Choose and justify priors (uniform, Jeffreys, informative) and assess prior sensitivity."
+      ],
+      "prerequisites": [
+        "L1-32",
+        "L1-33",
+        "L3-29",
+        "L4-03"
+      ],
+      "estimatedMinutes": 55,
+      "practiceHours": 3.0,
+      "interactive": "**Simulation**: Grid-Posterior & Prior-Sensitivity Explorer"
+    },
+    {
+      "id": "L4-42",
+      "level": 4,
+      "module": "4.9",
+      "title": "Numerical Methods & Computational Astrophysics",
+      "outcomes": [
+        "Compare Euler, RK4, and symplectic (leapfrog/Verlet) integrators on long-term N-body orbital energy conservation.",
+        "Solve astrophysical boundary-value problems (e.g., Lane–Emden, TOV) via shooting and relaxation methods.",
+        "Apply FFTs and finite-difference schemes while controlling numerical stability (CFL condition)."
+      ],
+      "prerequisites": [
+        "L1-32",
+        "L3-08",
+        "L4-06b",
+        "L4-07",
+        "L4-36a"
+      ],
+      "estimatedMinutes": 90,
+      "practiceHours": 4.5,
+      "interactive": "**Simulation**: Symplectic vs. RK4 N-Body Energy-Drift Lab (Pyodide/JS)"
+    },
+    {
+      "id": "L4-41b",
+      "level": 4,
+      "module": "4.9",
+      "title": "MCMC Sampling, Convergence & Bayesian Model Comparison",
+      "outcomes": [
+        "Implement a Metropolis–Hastings MCMC sampler to estimate parameter credible intervals and covariances.",
+        "Diagnose convergence (trace plots, autocorrelation time, Gelman–Rubin $\\hat{R}$).",
+        "Perform Bayesian model comparison using Bayes factors and information criteria."
+      ],
+      "prerequisites": [
+        "L4-41",
+        "L4-42"
+      ],
+      "estimatedMinutes": 55,
+      "practiceHours": 3.0,
+      "interactive": "**Simulation**: Interactive Browser MCMC Corner-Plot & Posterior Sampler"
+    },
+    {
+      "id": "L4-43",
+      "level": 4,
+      "module": "4.9",
+      "title": "Worked-Problem Checkpoint I: Classical, E&M & Math Methods",
+      "outcomes": [
+        "Solve multi-step screening-exam problems combining vector calculus, ODEs/PDEs, and special functions.",
+        "Synthesize Lagrangian/Hamiltonian mechanics, central forces, and relativistic kinematics under timed conditions.",
+        "Solve electrostatics boundary-value, Maxwell stress-tensor, and plasma/radiation problems."
+      ],
+      "prerequisites": [
+        "L4-08",
+        "L4-10",
+        "L4-11",
+        "L4-12",
+        "L4-13",
+        "L4-16",
+        "L4-18"
+      ],
+      "estimatedMinutes": 90,
+      "practiceHours": 4.5,
+      "interactive": "**Quiz**: Interactive Multi-Step Derivation & Problem-Solving Clinic I — symbolic step-checking (SymPy/Pyodide)"
+    },
+    {
+      "id": "L4-44",
+      "level": 4,
+      "module": "4.9",
+      "title": "Worked-Problem Checkpoint II: Quantum, Stat Mech & Fluids/GR",
+      "outcomes": [
+        "Solve perturbation, angular momentum, and atomic/nuclear selection-rule problems at graduate-entrance depth.",
+        "Derive thermodynamic potentials, quantum-gas equations of state, and Saha/degeneracy limits under timed conditions.",
+        "Solve fluid shock/accretion, Schwarzschild geodesic, and Friedmann distance-redshift problems."
+      ],
+      "prerequisites": [
+        "L4-24",
+        "L4-29b",
+        "L4-33",
+        "L4-36b",
+        "L4-40a"
+      ],
+      "estimatedMinutes": 90,
+      "practiceHours": 4.5,
+      "interactive": "**Quiz**: Interactive Multi-Step Derivation & Problem-Solving Clinic II — symbolic step-checking (SymPy/Pyodide)"
+    },
+    {
+      "id": "L4-45",
+      "level": 4,
+      "module": "4.9",
+      "title": "Graduate Entrance-Exam Mock Diagnostic (GRE / JEST / JAM / TIFR)",
+      "outcomes": [
+        "Solve timed multi-topic problems spanning Classical Mechanics, E&M, Quantum, Stat Mech, Math Methods, and Relativity.",
+        "Apply dimensional analysis, limiting cases, and symmetry shortcuts under exam time pressure.",
+        "Diagnose personal topic gaps against official Physics GRE, JEST, IIT JAM, and TIFR weightings."
+      ],
+      "prerequisites": [
+        "L4-43",
+        "L4-44"
+      ],
+      "estimatedMinutes": 120,
+      "practiceHours": 3.0,
+      "interactive": "**Quiz**: Timed Adaptive Mock Exam with Domain-Score Heatmap linked to remedial lessons (Section 4) — symbolic step-checking (SymPy/Pyodide)"
+    },
+    {
+      "id": "L4-46",
+      "level": 4,
+      "module": "4.9",
+      "title": "Reading Research Papers & MSc Project Proposal Capstone",
+      "outcomes": [
+        "Dissect a recent arXiv astrophysics paper (abstract, methodology, figures, error budget, caveats).",
+        "Reproduce one published figure or calculation from public survey data (Gaia/TESS/SDSS/Planck).",
+        "Draft a concise 2-page MSc-ready research statement or project proposal with grounded citations."
+      ],
+      "prerequisites": [
+        "L3-30b",
+        "L4-33",
+        "L4-40b",
+        "L4-41b",
+        "L4-42"
+      ],
+      "estimatedMinutes": 120,
+      "practiceHours": 30.0,
+      "interactive": "**Project**: Multi-Week Paper Reproduction & Research Proposal (self-review rubric; optional community review)"
+    }
+  ]
+}

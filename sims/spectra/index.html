@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blackbody &amp; Spectral Line Lab · Akashpath</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a1128; --surface: #111a38; --surface-2: #1a2548;
+      --border: #2c3a68; --text: #eaeefb; --muted: #a9b4d6;
+      --accent: #ffb347; --success: #6fdcaa; --danger: #ff9a9a;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 12px; background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; font-size: 14px; }
+    .wrap { max-width: 880px; margin: 0 auto; display: grid; gap: 10px; }
+    .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    canvas { width: 100%; height: auto; display: block; background: #060a18; border: 1px solid var(--border); border-radius: 10px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: grid; gap: 8px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    input[type="range"] { flex: 1; min-width: 140px; accent-color: var(--accent); }
+    button { min-height: 34px; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+    button.primary { background: var(--accent); color: #1c1200; border-color: var(--accent); }
+    .challenge-box { border: 1px solid var(--accent); background: rgba(255,179,71,0.08); border-radius: 10px; padding: 10px; display: none; gap: 8px; }
+    .challenge-box.active { display: grid; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <h1 style="font-size:16px;margin:0;">Planck Blackbody, Absorption Lines &amp; Doppler Shift</h1>
+      <button id="ch-btn" class="primary" type="button">Mystery Star Game</button>
+    </div>
+
+    <canvas id="spec" width="840" height="290" aria-label="Planck blackbody curve with stellar absorption lines"></canvas>
+
+    <div class="panel">
+      <div class="row">
+        <label for="temp"><strong>Temperature (T):</strong></label>
+        <input id="temp" type="range" min="2800" max="32000" step="100" value="5800">
+        <span id="temp-val" style="min-width:110px;text-align:right;font-variant-numeric:tabular-nums;">5,800 K (G)</span>
+      </div>
+      <div class="row">
+        <label for="doppler"><strong>Radial Velocity (v):</strong></label>
+        <input id="doppler" type="range" min="-3000" max="3000" step="50" value="0">
+        <span id="dop-val" style="min-width:110px;text-align:right;font-variant-numeric:tabular-nums;">0 km/s</span>
+      </div>
+      <div id="wien-out" style="color:var(--accent);font-size:13px;">Wien Peak: 500 nm · Strongest lines: Ca II, Na I, Fe I, moderate H Balmer</div>
+    </div>
+
+    <div id="ch-box" class="challenge-box" aria-live="polite">
+      <strong id="ch-prompt">Mystery Star 1/2: Inspect the spectrum above (H Balmer lines at maximum!) — which spectral class is it?</strong>
+      <div class="row" id="ch-opts">
+        <button type="button" data-cls="O">O</button><button type="button" data-cls="B">B</button>
+        <button type="button" data-cls="A">A</button><button type="button" data-cls="F">F</button>
+        <button type="button" data-cls="G">G</button><button type="button" data-cls="K">K</button>
+        <button type="button" data-cls="M">M</button>
+      </div>
+      <span id="ch-msg"></span>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('spec');
+    const ctx = canvas.getContext('2d');
+    const tSlider = document.getElementById('temp');
+    const vSlider = document.getElementById('doppler');
+
+    const LINES = [
+      { name: 'He II', wl: 468.6, peakT: 32000, w: 6000 },
+      { name: 'He I',  wl: 447.1, peakT: 18000, w: 7000 },
+      { name: 'Hδ',    wl: 410.2, peakT: 9500,  w: 3500 },
+      { name: 'Hγ',    wl: 434.0, peakT: 9500,  w: 3500 },
+      { name: 'Hβ',    wl: 486.1, peakT: 9500,  w: 3500 },
+      { name: 'Hα',    wl: 656.3, peakT: 9500,  w: 3500 },
+      { name: 'Ca II', wl: 393.4, peakT: 5500,  w: 2200 },
+      { name: 'Na I',  wl: 589.0, peakT: 4200,  w: 1800 },
+      { name: 'TiO',   wl: 705.0, peakT: 3200,  w: 900 }
+    ];
+
+    function spectralClass(T) {
+      if (T >= 30000) return 'O';
+      if (T >= 10000) return 'B';
+      if (T >= 7500) return 'A';
+      if (T >= 6000) return 'F';
+      if (T >= 5200) return 'G';
+      if (T >= 3700) return 'K';
+      return 'M';
+    }
+
+    function planckRel(wlNm, T) {
+      const wl = wlNm * 1e-9;
+      const c1 = 1.438777e-2; // h*c/k_B in m*K
+      return (1 / Math.pow(wl, 5)) / (Math.exp(c1 / (wl * T)) - 1);
+    }
+
+    let mysteryT = null, chStep = 0;
+
+    function render() {
+      const T = mysteryT !== null ? mysteryT : Number(tSlider.value);
+      const v = Number(vSlider.value);
+      const z = v / 299792.458;
+      const wienNm = 2.89777e6 / T;
+
+      if (mysteryT === null) {
+        document.getElementById('temp-val').textContent = `${T.toLocaleString()} K (${spectralClass(T)})`;
+      } else {
+        document.getElementById('temp-val').textContent = 'Mystery Star';
+      }
+      document.getElementById('dop-val').textContent = `${v} km/s`;
+      document.getElementById('wien-out').textContent = `Wien Peak λ_max = ${Math.round(wienNm)} nm · Doppler shift Δλ/λ = ${(z * 100).toFixed(2)}%`;
+
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // Visible rainbow strip at bottom
+      const minWl = 350, maxWl = 800;
+      const xOf = (wl) => 40 + ((wl - minWl) / (maxWl - minWl)) * (w - 70);
+
+      for (let wl = 380; wl <= 750; wl += 4) {
+        const hue = Math.max(0, Math.min(270, 270 - ((wl - 380) / 370) * 270));
+        ctx.fillStyle = `hsla(${hue}, 85%, 55%, 0.25)`;
+        ctx.fillRect(xOf(wl), h - 38, (w - 70) / 92, 16);
+      }
+
+      // Compute normalized Planck curve
+      let maxB = 0;
+      const pts = [];
+      for (let wl = minWl; wl <= maxWl; wl += 2) {
+        let B = planckRel(wl, T);
+        if (B > maxB) maxB = B;
+        pts.push([wl, B]);
+      }
+
+      ctx.strokeStyle = '#ffb347'; ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      pts.forEach(([wl, B], i) => {
+        let depth = 0;
+        LINES.forEach(ln => {
+          const shifted = ln.wl * (1 + z);
+          const strength = Math.exp(-Math.pow((T - ln.peakT) / ln.w, 2)) * 0.65;
+          depth += strength * Math.exp(-Math.pow((wl - shifted) / 3.5, 2));
+        });
+        const val = (B / maxB) * Math.max(0.1, 1 - depth);
+        const px = xOf(wl), py = h - 46 - val * (h - 75);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+
+      // Label wavelengths
+      ctx.fillStyle = '#a9b4d6'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
+      [400, 500, 600, 700, 800].forEach(wl => ctx.fillText(`${wl} nm`, xOf(wl), h - 8));
+    }
+
+    tSlider.addEventListener('input', () => { mysteryT = null; render(); });
+    vSlider.addEventListener('input', render);
+
+    const MYSTERY = [
+      { T: 9500, ans: 'A', prompt: 'Mystery Star 1/2: Peak near 305 nm and maximum H Balmer lines — which class?' },
+      { T: 3200, ans: 'M', prompt: 'Mystery Star 2/2: Peak in the infrared (~905 nm) with TiO molecular bands — which class?' }
+    ];
+    document.getElementById('ch-btn').addEventListener('click', () => {
+      const box = document.getElementById('ch-box');
+      const open = box.classList.toggle('active');
+      if (open) {
+        chStep = 0;
+        mysteryT = MYSTERY[0].T;
+        document.getElementById('ch-prompt').textContent = MYSTERY[0].prompt;
+        document.getElementById('ch-msg').textContent = '';
+        render();
+      } else {
+        mysteryT = null;
+        render();
+      }
+    });
+
+    document.querySelectorAll('#ch-opts button').forEach(b => {
+      b.addEventListener('click', () => {
+        if (mysteryT === null) return;
+        const msg = document.getElementById('ch-msg');
+        if (b.dataset.cls === MYSTERY[chStep].ans) {
+          chStep++;
+          if (chStep >= MYSTERY.length) {
+            mysteryT = null;
+            document.getElementById('ch-prompt').textContent = 'Spectral Detective Complete!';
+            msg.textContent = '✓ Both mystery stars classified!'; msg.style.color = 'var(--success)';
+            window.parent.postMessage({ type: 'sim-complete', simId: 'spectra' }, '*');
+            render();
+          } else {
+            mysteryT = MYSTERY[chStep].T;
+            document.getElementById('ch-prompt').textContent = MYSTERY[chStep].prompt;
+            msg.textContent = '✓ Correct!'; msg.style.color = 'var(--success)';
+            render();
+          }
+        } else {
+          msg.textContent = `✗ Not ${b.dataset.cls} — check the Wien peak and absorption lines.`;
+          msg.style.color = 'var(--danger)';
+        }
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>

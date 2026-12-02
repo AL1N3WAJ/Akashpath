@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Master's Application &amp; Scholarship Guide · Akashpath (আকাশপথ)</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/design.css">
+  <script>
+    try {
+      var raw = localStorage.getItem('akashpath_v1');
+      if (raw) {
+        var st = JSON.parse(raw);
+        if (st?.preferences?.theme && st.preferences.theme !== 'auto') document.documentElement.dataset.theme = st.preferences.theme;
+        if (st?.preferences?.lang) document.documentElement.lang = st.preferences.lang;
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main" class="container measure stack" style="--stack: var(--space-6);">
+    <header class="stack" style="--stack: var(--space-2);">
+      <span class="badge badge--accent" style="align-self: flex-start;">Level 4 Resource</span>
+      <h1>Master's Application &amp; Scholarship Guide</h1>
+      <p class="text-muted">A practical roadmap for turning your Akashpath (আকাশপথ) preparation—and portfolio projects—into competitive MSc/MS astrophysics applications worldwide.</p>
+    </header>
+
+    <section class="card stack" aria-labelledby="h-programs">
+      <h2 id="h-programs" class="fs-lg">1. Target MSc/MS Pathways &amp; Prerequisites</h2>
+      <ul class="stack" style="--stack: var(--space-2);">
+        <li><strong>European Bologna MSc (Bonn, Leiden, LMU Munich, ETH Zurich, AstroMundus, MASS):</strong> Typically expect ~45–50 ECTS of BSc physics &amp; math (Classical, E&amp;M, Quantum, Stat Mech, Math Methods, plus lab/computational work). Pair Akashpath Level 4 with formal university credit or documented research projects.</li>
+        <li><strong>UK Part III / MSc (Cambridge MASt, Oxford, UCL, Manchester):</strong> Emphasizes first-principles derivations, fluid dynamics, GR, and computational projects (CATAM-style).</li>
+        <li><strong>South Asia (JEST, IIT JAM, TIFR GS, Dhaka University / BUET / SUST Physics):</strong> Heavy focus on timed problem-solving across Classical Mechanics, E&amp;M, Quantum, Stat Mech, Math Methods, and Special Relativity—use <code>L4-43</code>, <code>L4-44</code>, and the <a href="capstone.html">60-Question Capstone Exam</a>.</li>
+        <li><strong>North America (US/Canada MS &amp; PhD):</strong> Research experience (REUs, Gaia/TESS archival papers, GitHub portfolios from <code>L3-30b</code> &amp; <code>L4-46</code>), strong letters of recommendation, and Statement of Purpose matter most; Physics GRE is optional at many departments.</li>
+      </ul>
+    </section>
+
+    <section class="card stack" aria-labelledby="h-scholarships">
+      <h2 id="h-scholarships" class="fs-lg">2. Major Fully-Funded Scholarships</h2>
+      <div class="grid">
+        <article class="card">
+          <h3 class="card__title">Erasmus Mundus (AstroMundus / MASS)</h3>
+          <p class="card__meta">Full tuition + monthly stipend across 2–4 European universities (Austria, Italy, Germany, Serbia, France).</p>
+        </article>
+        <article class="card">
+          <h3 class="card__title">DAAD (Germany)</h3>
+          <p class="card__meta">Covers German MSc programs in English (Bonn, Heidelberg, Potsdam, Munich) with living stipend and travel.</p>
+        </article>
+        <article class="card">
+          <h3 class="card__title">Commonwealth &amp; Chevening (UK)</h3>
+          <p class="card__meta">Full UK MSc funding for citizens of Commonwealth / partner nations including Bangladesh.</p>
+        </article>
+        <article class="card">
+          <h3 class="card__title">Fulbright &amp; MEXT (USA / Japan)</h3>
+          <p class="card__meta">Full graduate funding for international students; MEXT supports Tokyo, Kyoto, Tohoku, and NAOJ.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card stack" aria-labelledby="h-checklist">
+      <h2 id="h-checklist" class="fs-lg">3. 6-Month Application Checklist</h2>
+      <ol class="stack" style="--stack: var(--space-2);">
+        <li>Complete <a href="lesson.html?id=L3-30b">L3-30b (Public-Data Analysis)</a> and <a href="lesson.html?id=L4-46">L4-46 (Paper Reproduction &amp; Proposal)</a> and publish clean GitHub repositories.</li>
+        <li>Score $\ge 75\%$ on the <a href="capstone.html">Akashpath Capstone Exam</a> and remediate any weak domains.</li>
+        <li>Draft a 1–2 page Statement of Purpose connecting your projects to 2–3 faculty advisors at each target department.</li>
+        <li>Request 2–3 academic/research recommendation letters at least 6 weeks before deadlines (typically Nov–Jan for Fall intake).</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module">
+    import { initNav } from './js/nav.js';
+    initNav('masters');
+  </script>
+</body>
+</html>

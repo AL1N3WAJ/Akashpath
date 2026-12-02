@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Capstone Readiness Exam · Akashpath (আকাশপথ)</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/design.css">
+  <script>
+    try {
+      var raw = localStorage.getItem('akashpath_v1');
+      if (raw) {
+        var st = JSON.parse(raw);
+        if (st?.preferences?.theme && st.preferences.theme !== 'auto') document.documentElement.dataset.theme = st.preferences.theme;
+        if (st?.preferences?.lang) document.documentElement.lang = st.preferences.lang;
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+
+  <main id="main" class="container measure stack" style="--stack: var(--space-6);">
+    <section class="stack" style="--stack: var(--space-2);">
+      <div class="cluster" style="justify-content: space-between;">
+        <h1>Capstone Readiness Exam (60 Questions)</h1>
+        <span id="cap-progress" class="badge badge--accent">0 / 60 answered</span>
+      </div>
+      <p class="text-muted">Comprehensive assessment across all 4 levels (Foundations, Intermediate, Advanced, Masters-prep). Score $\ge 75\%$ to earn your downloadable <strong>Akashpath (আকাশপথ)</strong> PDF Certificate.</p>
+    </section>
+
+    <section id="capstone-root" class="stack" aria-live="polite">
+      <div class="card stack">
+        <label class="stack" style="--stack: var(--space-1);">
+          <span><strong>Learner Name (for Certificate):</strong></span>
+          <input id="learner-name" class="input-field" type="text" placeholder="Enter your full name" value="Astrophysics Scholar">
+        </label>
+        <div class="cluster">
+          <button id="start-exam-btn" type="button" class="btn btn--primary">Start 60-Question Exam</button>
+          <a href="masters-guide.html" class="btn btn--secondary">Read MSc Guide</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="js/capstone.js"></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Telescope Ray-Tracing Lab · Akashpath</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a1128; --surface: #111a38; --surface-2: #1a2548;
+      --border: #2c3a68; --text: #eaeefb; --muted: #a9b4d6;
+      --accent: #ffb347; --success: #6fdcaa; --danger: #ff9a9a;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 12px; background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; font-size: 14px; }
+    .wrap { max-width: 880px; margin: 0 auto; display: grid; gap: 10px; }
+    .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    canvas { width: 100%; height: auto; display: block; background: #060a18; border: 1px solid var(--border); border-radius: 10px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: grid; gap: 8px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    input[type="range"] { flex: 1; min-width: 120px; accent-color: var(--accent); }
+    button { min-height: 34px; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+    button.primary { background: var(--accent); color: #1c1200; border-color: var(--accent); }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 6px; }
+    .stat { background: var(--surface-2); border-radius: 8px; padding: 6px 8px; }
+    .stat span { font-size: 11px; color: var(--muted); display: block; }
+    .stat strong { color: var(--accent); font-size: 14px; }
+    .challenge-box { border: 1px solid var(--accent); background: rgba(255,179,71,0.08); border-radius: 10px; padding: 10px; display: none; gap: 8px; }
+    .challenge-box.active { display: grid; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <h1 style="font-size:16px;margin:0;">Refractor vs. Reflector Optical Ray-Tracer</h1>
+      <div class="row">
+        <button id="type-btn" type="button">Design: Refractor</button>
+        <button id="ch-btn" class="primary" type="button">Budget Challenge</button>
+      </div>
+    </div>
+
+    <canvas id="opt" width="840" height="250" aria-label="Telescope ray-tracing diagram"></canvas>
+
+    <div class="panel">
+      <div class="row">
+        <label for="ap">Aperture $D$ (mm):</label>
+        <input id="ap" type="range" min="60" max="400" step="10" value="150">
+        <span id="ap-val" style="min-width:65px;text-align:right;">150 mm</span>
+      </div>
+      <div class="row">
+        <label for="fl">Focal Length $f_{\text{obj}}$ (mm):</label>
+        <input id="fl" type="range" min="400" max="2400" step="50" value="1200">
+        <span id="fl-val" style="min-width:65px;text-align:right;">1200 mm</span>
+      </div>
+      <div class="row">
+        <label for="eye">Eyepiece $f_{\text{eye}}$ (mm):</label>
+        <input id="eye" type="range" min="5" max="40" step="1" value="20">
+        <span id="eye-val" style="min-width:65px;text-align:right;">20 mm</span>
+      </div>
+      <div class="stats" aria-live="polite">
+        <div class="stat"><span>Magnification ($M$)</span><strong id="out-mag">60×</strong></div>
+        <div class="stat"><span>Rayleigh Limit ($\theta$)</span><strong id="out-res">0.92″</strong></div>
+        <div class="stat"><span>Light Gather vs. Eye</span><strong id="out-lgp">459×</strong></div>
+        <div class="stat"><span>Est. Cost / Aberration</span><strong id="out-cost">$650 · Chromatic</strong></div>
+      </div>
+    </div>
+
+    <div id="ch-box" class="challenge-box" aria-live="polite">
+      <strong>Challenge: Design a telescope under $1,000 that resolves a 0.60″ binary star (θ ≤ 0.60″) with zero chromatic aberration!</strong>
+      <div class="row" style="justify-content:space-between;">
+        <button id="ch-check" class="primary" type="button">Verify Design</button>
+        <span id="ch-msg"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('opt'), ctx = canvas.getContext('2d');
+    const apIn = document.getElementById('ap'), flIn = document.getElementById('fl'), eyeIn = document.getElementById('eye');
+    let isReflector = false;
+
+    function calc() {
+      const D = Number(apIn.value), fObj = Number(flIn.value), fEye = Number(eyeIn.value);
+      const mag = fObj / fEye;
+      // Rayleigh at 550 nm in arcsec: 1.22 * 550e-9 / (D*1e-3) * 206265
+      const theta = (1.22 * 550e-9 / (D * 1e-3)) * 206265;
+      const lgp = Math.pow(D / 7, 2);
+      const cost = isReflector ? Math.round(180 + Math.pow(D / 10, 1.55) * 6) : Math.round(250 + Math.pow(D / 10, 2.05) * 9);
+      return { D, fObj, fEye, mag, theta, lgp, cost };
+    }
+
+    function draw() {
+      const m = calc();
+      document.getElementById('ap-val').textContent = `${m.D} mm`;
+      document.getElementById('fl-val').textContent = `${m.fObj} mm`;
+      document.getElementById('eye-val').textContent = `${m.fEye} mm`;
+      document.getElementById('out-mag').textContent = `${Math.round(m.mag)}×`;
+      document.getElementById('out-res').textContent = `${m.theta.toFixed(2)}″`;
+      document.getElementById('out-lgp').textContent = `${Math.round(m.lgp)}×`;
+      document.getElementById('out-cost').textContent = `$${m.cost} · ${isReflector ? 'Achromatic' : 'Chromatic'}`;
+
+      const w = canvas.width, h = canvas.height, cy = h / 2;
+      ctx.clearRect(0, 0, w, h);
+
+      const apHalf = (m.D / 400) * 85;
+      const fLenPx = (m.fObj / 2400) * 420 + 120;
+
+      // Optical axis
+      ctx.strokeStyle = 'rgba(169, 180, 214, 0.25)';
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath(); ctx.moveTo(20, cy); ctx.lineTo(w - 20, cy); ctx.stroke();
+      ctx.setLineDash([]);
+
+      if (!isReflector) {
+        const lensX = 160;
+        const focusX = lensX + fLenPx;
+        // Lens
+        ctx.strokeStyle = '#8ab8ff'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.ellipse(lensX, cy, 8, apHalf, 0, 0, Math.PI * 2); ctx.stroke();
+
+        // Chromatic rays (blue focuses slightly closer than red)
+        for (const [col, shift] of [['#ff7b7b', 14], ['#6fdcaa', 0], ['#8ab8ff', -14]]) {
+          ctx.strokeStyle = col; ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(20, cy - apHalf * 0.8); ctx.lineTo(lensX, cy - apHalf * 0.8);
+          ctx.lineTo(focusX + shift, cy);
+          ctx.moveTo(20, cy + apHalf * 0.8); ctx.lineTo(lensX, cy + apHalf * 0.8);
+          ctx.lineTo(focusX + shift, cy);
+          ctx.stroke();
+        }
+        ctx.fillStyle = '#eaeefb'; ctx.font = '12px sans-serif';
+        ctx.fillText('Objective Lens (Chromatic dispersion)', lensX - 60, 24);
+      } else {
+        const mirX = 160 + fLenPx;
+        const focusX = 160;
+        // Parabolic primary mirror on right
+        ctx.strokeStyle = '#c3a5ff'; ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.arc(mirX - 30, cy, apHalf + 30, -0.7, 0.7);
+        ctx.stroke();
+
+        // Incoming parallel rays -> reflect to focus (zero chromatic aberration!)
+        ctx.strokeStyle = '#ffb347'; ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(20, cy - apHalf * 0.8); ctx.lineTo(mirX, cy - apHalf * 0.8); ctx.lineTo(focusX, cy);
+        ctx.moveTo(20, cy + apHalf * 0.8); ctx.lineTo(mirX, cy + apHalf * 0.8); ctx.lineTo(focusX, cy);
+        ctx.stroke();
+        ctx.fillStyle = '#eaeefb'; ctx.font = '12px sans-serif';
+        ctx.fillText('Primary Mirror (Zero chromatic aberration)', mirX - 180, 24);
+      }
+    }
+
+    [apIn, flIn, eyeIn].forEach(el => el.addEventListener('input', draw));
+    document.getElementById('type-btn').addEventListener('click', (e) => {
+      isReflector = !isReflector;
+      e.target.textContent = `Design: ${isReflector ? 'Reflector' : 'Refractor'}`;
+      draw();
+    });
+    document.getElementById('ch-btn').addEventListener('click', () => {
+      document.getElementById('ch-box').classList.toggle('active');
+      document.getElementById('ch-msg').textContent = '';
+    });
+    document.getElementById('ch-check').addEventListener('click', () => {
+      const m = calc();
+      const msg = document.getElementById('ch-msg');
+      if (isReflector && m.theta <= 0.60 && m.cost <= 1000) {
+        msg.textContent = `✓ Passed! θ = ${m.theta.toFixed(2)}″, Cost = $${m.cost}`;
+        msg.style.color = 'var(--success)';
+        window.parent.postMessage({ type: 'sim-complete', simId: 'telescope' }, '*');
+      } else {
+        msg.textContent = `✗ Need Reflector, θ ≤ 0.60″, Cost ≤ $1000.`;
+        msg.style.color = 'var(--danger)';
+      }
+    });
+
+    draw();
+  </script>
+</body>
+</html>

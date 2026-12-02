@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build-a-Star · Akashpath</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a1128; --surface: #111a38; --surface-2: #1a2548;
+      --border: #2c3a68; --text: #eaeefb; --muted: #a9b4d6;
+      --accent: #ffb347; --success: #6fdcaa; --danger: #ff9a9a;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 12px; background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; font-size: 14px; }
+    .wrap { max-width: 880px; margin: 0 auto; display: grid; gap: 10px; }
+    .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 10px; align-items: start; }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+    canvas { width: 100%; height: auto; display: block; background: #060a18; border: 1px solid var(--border); border-radius: 10px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: grid; gap: 8px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    input[type="range"] { flex: 1; min-width: 120px; accent-color: var(--accent); }
+    button, select { min-height: 34px; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+    button.primary { background: var(--accent); color: #1c1200; border-color: var(--accent); }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .stat { background: var(--surface-2); border-radius: 8px; padding: 6px 8px; }
+    .stat span { font-size: 11px; color: var(--muted); display: block; }
+    .stat strong { color: var(--accent); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <h1 style="font-size:16px;margin:0;">Build-a-Star: Hydrostatic Balance &amp; Stellar Remnants</h1>
+      <span id="round-badge" style="color:var(--accent);font-weight:700;">Mission 1 / 4</span>
+    </div>
+
+    <div class="grid">
+      <canvas id="star" width="340" height="320" aria-label="Star hydrostatic balance visualization"></canvas>
+
+      <div class="panel">
+        <div id="mission-prompt" style="font-weight:700;color:var(--accent);">Target 1: Build a Solar-type G2V star ($T \approx 5{,}800\text{ K}$) and choose its final remnant.</div>
+
+        <div class="row">
+          <label for="mass">Mass ($M/M_\odot$):</label>
+          <input id="mass" type="range" min="0.2" max="25" step="0.2" value="1.0">
+          <span id="mass-val" style="min-width:58px;text-align:right;">1.0 M☉</span>
+        </div>
+        <div class="row">
+          <label for="press">Core Thermal Pressure:</label>
+          <input id="press" type="range" min="0.2" max="3.0" step="0.05" value="1.0">
+          <span id="press-val" style="min-width:58px;text-align:right;">1.00×</span>
+        </div>
+
+        <div class="stats" aria-live="polite">
+          <div class="stat"><span>Spectral Class</span><strong id="out-cls">G (5,772 K)</strong></div>
+          <div class="stat"><span>Luminosity</span><strong id="out-lum">1.0 L☉</strong></div>
+          <div class="stat"><span>MS Lifetime</span><strong id="out-life">10.0 Gyr</strong></div>
+          <div class="stat"><span>Balance State</span><strong id="out-bal">Hydrostatic Equilibrium</strong></div>
+        </div>
+
+        <label>Select End-of-Life Remnant:
+          <select id="remnant">
+            <option value="wd">White Dwarf (electron degeneracy)</option>
+            <option value="ns">Neutron Star (core-collapse SN)</option>
+            <option value="bh">Black Hole (extreme core collapse)</option>
+          </select>
+        </label>
+
+        <div class="row">
+          <button id="check-btn" class="primary" type="button">Ignite &amp; Verify Star</button>
+          <span id="msg" style="font-weight:600;"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MISSIONS = [
+      { prompt: 'Target 1: Build a G-type Solar star (0.8–1.2 M☉) in equilibrium and select its remnant.', minM: 0.8, maxM: 1.2, rem: 'wd' },
+      { prompt: 'Target 2: Build a red M-dwarf (0.2–0.5 M☉) in equilibrium and select its remnant.', minM: 0.2, maxM: 0.5, rem: 'wd' },
+      { prompt: 'Target 3: Build a B/O-type star (10–16 M☉) that ends as a Neutron Star.', minM: 10, maxM: 16, rem: 'ns' },
+      { prompt: 'Target 4: Build a massive O-star (22–25 M☉) that collapses into a Black Hole.', minM: 22, maxM: 25, rem: 'bh' }
+    ];
+
+    const canvas = document.getElementById('star'), ctx = canvas.getContext('2d');
+    const massIn = document.getElementById('mass'), pressIn = document.getElementById('press'), remIn = document.getElementById('remnant');
+    let mIdx = 0, done = false;
+
+    function starProps(M, pRatio) {
+      const L = Math.pow(M, 3.5);
+      const R = Math.pow(M, 0.75) * Math.pow(pRatio, 0.35);
+      const T = 5772 * Math.pow(L / (R * R), 0.25);
+      const lifeGyr = 10 * Math.pow(M, -2.5);
+      let cls = 'M', col = '#ff8c61';
+      if (T >= 30000) { cls = 'O'; col = '#9bb8ff'; }
+      else if (T >= 10000) { cls = 'B'; col = '#b5cdff'; }
+      else if (T >= 7500) { cls = 'A'; col = '#dce6ff'; }
+      else if (T >= 6000) { cls = 'F'; col = '#fff4e8'; }
+      else if (T >= 5200) { cls = 'G'; col = '#ffe599'; }
+      else if (T >= 3700) { cls = 'K'; col = '#ffb36b'; }
+
+      const eqDiff = pRatio - 1.0;
+      const bal = Math.abs(eqDiff) <= 0.15 ? 'Hydrostatic Equilibrium' : (eqDiff > 0 ? 'Expanding (P > g)' : 'Collapsing (g > P)');
+      return { L, R, T, lifeGyr, cls, col, bal, inEq: Math.abs(eqDiff) <= 0.15 };
+    }
+
+    function draw() {
+      const M = Number(massIn.value), p = Number(pressIn.value);
+      const st = starProps(M, p);
+      document.getElementById('mass-val').textContent = `${M.toFixed(1)} M☉`;
+      document.getElementById('press-val').textContent = `${p.toFixed(2)}×`;
+      document.getElementById('out-cls').textContent = `${st.cls} (${Math.round(st.T).toLocaleString()} K)`;
+      document.getElementById('out-lum').textContent = st.L >= 100 ? `${Math.round(st.L).toLocaleString()} L☉` : `${st.L.toFixed(2)} L☉`;
+      document.getElementById('out-life').textContent = st.lifeGyr < 0.1 ? `${(st.lifeGyr * 1000).toFixed(1)} Myr` : `${st.lifeGyr.toFixed(1)} Gyr`;
+      document.getElementById('out-bal').textContent = st.bal;
+
+      const w = canvas.width, h = canvas.height, cx = w / 2, cy = h / 2;
+      ctx.clearRect(0, 0, w, h);
+
+      const drawR = Math.min(115, Math.max(20, 26 + Math.pow(st.R, 0.45) * 28));
+      const g = ctx.createRadialGradient(cx, cy, drawR * 0.15, cx, cy, drawR * 1.4);
+      g.addColorStop(0, '#ffffff');
+      g.addColorStop(0.55, st.col);
+      g.addColorStop(1, 'rgba(6, 10, 24, 0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(cx, cy, drawR * 1.4, 0, Math.PI * 2); ctx.fill();
+
+      // Pressure (outward) vs Gravity (inward) arrows
+      ctx.strokeStyle = '#6fdcaa'; ctx.lineWidth = 2;
+      for (let a = 0; a < 4; a++) {
+        const ang = (a * Math.PI) / 2 + Math.PI / 4;
+        const r1 = drawR * 0.45, r2 = r1 + 20 * p;
+        ctx.beginPath(); ctx.moveTo(cx + r1 * Math.cos(ang), cy + r1 * Math.sin(ang));
+        ctx.lineTo(cx + r2 * Math.cos(ang), cy + r2 * Math.sin(ang)); ctx.stroke();
+      }
+      ctx.strokeStyle = '#ff9a9a';
+      for (let a = 0; a < 4; a++) {
+        const ang = (a * Math.PI) / 2;
+        const r1 = drawR + 26, r2 = drawR + 6;
+        ctx.beginPath(); ctx.moveTo(cx + r1 * Math.cos(ang), cy + r1 * Math.sin(ang));
+        ctx.lineTo(cx + r2 * Math.cos(ang), cy + r2 * Math.sin(ang)); ctx.stroke();
+      }
+      ctx.fillStyle = '#a9b4d6'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('Green: Thermal Pressure (out) · Red: Gravity (in)', cx, h - 12);
+    }
+
+    [massIn, pressIn].forEach(el => el.addEventListener('input', draw));
+
+    document.getElementById('check-btn').addEventListener('click', () => {
+      if (done) return;
+      const M = Number(massIn.value), p = Number(pressIn.value), rem = remIn.value;
+      const st = starProps(M, p);
+      const cur = MISSIONS[mIdx];
+      const msg = document.getElementById('msg');
+
+      if (!st.inEq) {
+        msg.textContent = '✗ Adjust Core Pressure near 1.00× for Hydrostatic Equilibrium!';
+        msg.style.color = 'var(--danger)'; return;
+      }
+      if (M < cur.minM || M > cur.maxM) {
+        msg.textContent = `✗ Mass ${M.toFixed(1)} M☉ is outside ${cur.minM}–${cur.maxM} M☉.`;
+        msg.style.color = 'var(--danger)'; return;
+      }
+      if (rem !== cur.rem) {
+        msg.textContent = '✗ Wrong end-of-life remnant for this stellar mass!';
+        msg.style.color = 'var(--danger)'; return;
+      }
+
+      mIdx++;
+      if (mIdx >= MISSIONS.length) {
+        done = true;
+        document.getElementById('round-badge').textContent = 'Complete!';
+        document.getElementById('mission-prompt').textContent = 'All 4 Stellar Evolution Missions Mastered!';
+        msg.textContent = '✓ All stars built!'; msg.style.color = 'var(--success)';
+        window.parent.postMessage({ type: 'sim-complete', simId: 'build-a-star' }, '*');
+      } else {
+        document.getElementById('round-badge').textContent = `Mission ${mIdx + 1} / ${MISSIONS.length}`;
+        document.getElementById('mission-prompt').textContent = MISSIONS[mIdx].prompt;
+        msg.textContent = '✓ Star verified! Next target ready.'; msg.style.color = 'var(--success)';
+      }
+    });
+
+    draw();
+  </script>
+</body>
+</html>

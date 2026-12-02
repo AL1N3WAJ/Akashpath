@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" role="img" aria-label="Sun-Earth-Moon top-down phase geometry">
+  <rect width="900" height="500" fill="#0a1128"/>
+  <!-- Sun rays from left -->
+  <g stroke="#ffb347" stroke-width="2" stroke-dasharray="6 6" opacity="0.7">
+    <line x1="20" y1="80" x2="220" y2="80"/>
+    <line x1="20" y1="165" x2="220" y2="165"/>
+    <line x1="20" y1="250" x2="220" y2="250"/>
+    <line x1="20" y1="335" x2="220" y2="335"/>
+    <line x1="20" y1="420" x2="220" y2="420"/>
+  </g>
+  <text x="30" y="50" fill="#ffb347" font-family="sans-serif" font-size="18" font-weight="bold">Sunlight →</text>
+
+  <!-- Orbit circle -->
+  <circle cx="520" cy="250" r="165" fill="none" stroke="#7384bd" stroke-width="2" stroke-dasharray="5 5"/>
+
+  <!-- Earth -->
+  <circle cx="520" cy="250" r="26" fill="#1b4fb5"/>
+  <path d="M520,224 A26,26 0 0,1 520,276 Z" fill="#0d1530" opacity="0.7"/>
+  <text x="520" y="296" fill="#eaeefb" font-family="sans-serif" font-size="15" text-anchor="middle">Earth</text>
+
+  <!-- 4 cardinal Moon positions (left half always sunlit!) -->
+  <!-- New Moon (left, between Sun and Earth) -->
+  <g transform="translate(355,250)">
+    <circle r="16" fill="#1a2548" stroke="#a9b4d6" stroke-width="1.5"/>
+    <path d="M0,-16 A16,16 0 0,0 0,16 Z" fill="#eaeefb"/>
+    <text x="0" y="34" fill="#eaeefb" font-family="sans-serif" font-size="13" text-anchor="middle">New Moon (ψ=0°)</text>
+  </g>
+  <!-- First Quarter (bottom, CCW from top-down North) -->
+  <g transform="translate(520,415)">
+    <circle r="16" fill="#1a2548" stroke="#a9b4d6" stroke-width="1.5"/>
+    <path d="M0,-16 A16,16 0 0,0 0,16 Z" fill="#eaeefb"/>
+    <text x="0" y="34" fill="#eaeefb" font-family="sans-serif" font-size="13" text-anchor="middle">First Quarter (ψ=90°)</text>
+  </g>
+  <!-- Full Moon (right) -->
+  <g transform="translate(685,250)">
+    <circle r="16" fill="#1a2548" stroke="#a9b4d6" stroke-width="1.5"/>
+    <path d="M0,-16 A16,16 0 0,0 0,16 Z" fill="#eaeefb"/>
+    <text x="0" y="34" fill="#eaeefb" font-family="sans-serif" font-size="13" text-anchor="middle">Full Moon (ψ=180°)</text>
+  </g>
+  <!-- Third Quarter (top) -->
+  <g transform="translate(520,85)">
+    <circle r="16" fill="#1a2548" stroke="#a9b4d6" stroke-width="1.5"/>
+    <path d="M0,-16 A16,16 0 0,0 0,16 Z" fill="#eaeefb"/>
+    <text x="0" y="-24" fill="#eaeefb" font-family="sans-serif" font-size="13" text-anchor="middle">Third Quarter (ψ=90°)</text>
+  </g>
+</svg>

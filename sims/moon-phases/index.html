@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moon Phase Geometry Explorer · Akashpath</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a1128;
+      --surface: #111a38;
+      --surface-2: #1a2548;
+      --border: #2c3a68;
+      --text: #eaeefb;
+      --muted: #a9b4d6;
+      --accent: #ffb347;
+      --success: #6fdcaa;
+      --danger: #ff9a9a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 12px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      display: grid;
+      gap: 10px;
+    }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .title { font-size: 16px; font-weight: 700; margin: 0; }
+    .canvas-row {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 600px) {
+      .canvas-row { grid-template-columns: 1fr; }
+    }
+    canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #070d1f;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      touch-action: none;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: grid;
+      gap: 8px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    input[type="range"] {
+      flex: 1;
+      min-width: 140px;
+      accent-color: var(--accent);
+      height: 28px;
+    }
+    button {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary {
+      background: var(--accent);
+      color: #1c1200;
+      border-color: var(--accent);
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 6px;
+    }
+    .stat {
+      background: var(--surface-2);
+      border-radius: 8px;
+      padding: 6px 8px;
+    }
+    .stat strong { display: block; color: var(--accent); font-size: 15px; }
+    .stat span { color: var(--muted); font-size: 12px; }
+    .challenge-box {
+      border: 1px solid var(--accent);
+      background: rgba(255, 179, 71, 0.08);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: none;
+      gap: 8px;
+    }
+    .challenge-box.active { display: grid; }
+    .msg { font-weight: 600; }
+    .msg.ok { color: var(--success); }
+    .msg.err { color: var(--danger); }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <h1 class="title">Moon Phase Geometry Explorer</h1>
+      <div class="controls">
+        <button id="play-btn" type="button">▶ Orbit</button>
+        <button id="challenge-btn" type="button" class="primary">Challenge Mode</button>
+      </div>
+    </div>
+
+    <div class="canvas-row">
+      <canvas id="topdown" width="460" height="300" aria-label="Top-down Sun-Earth-Moon diagram. Drag the Moon around Earth."></canvas>
+      <canvas id="earthview" width="320" height="300" aria-label="Moon phase as seen from Earth"></canvas>
+    </div>
+
+    <div class="panel">
+      <div class="controls">
+        <label for="angle-slider"><strong>Elongation / Orbit Angle:</strong></label>
+        <input id="angle-slider" type="range" min="0" max="359" value="90" aria-label="Lunar elongation angle in degrees">
+        <span id="angle-readout" style="min-width: 48px; text-align: right; font-variant-numeric: tabular-nums;">90°</span>
+      </div>
+      <div class="stats" aria-live="polite">
+        <div class="stat"><span>Phase Name</span><strong id="phase-name">First Quarter</strong></div>
+        <div class="stat"><span>Lit Fraction (k)</span><strong id="lit-frac">50%</strong></div>
+        <div class="stat"><span>Approx. Rise</span><strong id="rise-time">~12:00 PM</strong></div>
+        <div class="stat"><span>Approx. Set</span><strong id="set-time">~12:00 AM</strong></div>
+      </div>
+    </div>
+
+    <div id="challenge-box" class="challenge-box" aria-live="polite">
+      <div class="top-bar">
+        <strong id="ch-prompt">Challenge 1/4: Position the Moon for a Full Moon (ψ ≈ 180°).</strong>
+        <span id="ch-score" style="color: var(--muted);">0 / 4</span>
+      </div>
+      <div class="controls">
+        <button id="ch-check" type="button" class="primary">Check Position</button>
+        <span id="ch-msg" class="msg"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const topCanvas = document.getElementById('topdown');
+    const topCtx = topCanvas.getContext('2d');
+    const viewCanvas = document.getElementById('earthview');
+    const viewCtx = viewCanvas.getContext('2d');
+    const slider = document.getElementById('angle-slider');
+    const playBtn = document.getElementById('play-btn');
+    const chBtn = document.getElementById('challenge-btn');
+    const chBox = document.getElementById('challenge-box');
+    const chPrompt = document.getElementById('ch-prompt');
+    const chScore = document.getElementById('ch-score');
+    const chCheck = document.getElementById('ch-check');
+    const chMsg = document.getElementById('ch-msg');
+
+    let angleDeg = 90; // 0 = New Moon (towards Sun on left), 90 = First Quarter (bottom, CCW), 180 = Full, 270 = Third Quarter
+    let playing = false;
+    let rafId = null;
+    let lastTs = 0;
+
+    const CHALLENGES = [
+      { name: 'New Moon (between Earth & Sun)', target: 0, tol: 18 },
+      { name: 'First Quarter (50% lit, waxing)', target: 90, tol: 18 },
+      { name: 'Full Moon (100% lit)', target: 180, tol: 18 },
+      { name: 'Waning Crescent (~25% lit)', target: 300, tol: 22 }
+    ];
+    let chIdx = 0;
+    let chDone = false;
+
+    function phaseInfo(deg) {
+      const d = ((deg % 360) + 360) % 360;
+      const rad = (d * Math.PI) / 180;
+      const k = (1 - Math.cos(rad)) / 2;
+      let name = 'New Moon';
+      if (d >= 15 && d < 75) name = 'Waxing Crescent';
+      else if (d >= 75 && d < 105) name = 'First Quarter';
+      else if (d >= 105 && d < 165) name = 'Waxing Gibbous';
+      else if (d >= 165 && d < 195) name = 'Full Moon';
+      else if (d >= 195 && d < 255) name = 'Waning Gibbous';
+      else if (d >= 255 && d < 285) name = 'Third Quarter';
+      else if (d >= 285 && d < 345) name = 'Waning Crescent';
+
+      // Rise time: New ~6am, First Quarter ~12pm, Full ~6pm, Third Quarter ~12am
+      const riseH = (6 + (d / 360) * 24) % 24;
+      const setH = (riseH + 12) % 24;
+      const fmt = (h) => {
+        const hh = Math.floor(h) % 24;
+        const ap = hh >= 12 ? 'PM' : 'AM';
+        const h12 = hh % 12 === 0 ? 12 : hh % 12;
+        return `~${h12}:00 ${ap}`;
+      };
+      return { d, k, name, rise: fmt(riseH), set: fmt(setH) };
+    }
+
+    function drawTopDown() {
+      const w = topCanvas.width, h = topCanvas.height;
+      topCtx.clearRect(0, 0, w, h);
+
+      // Sunlight rays from left
+      topCtx.strokeStyle = 'rgba(255, 179, 71, 0.35)';
+      topCtx.lineWidth = 1.5;
+      topCtx.setLineDash([5, 5]);
+      for (let y = 40; y <= h - 40; y += 44) {
+        topCtx.beginPath();
+        topCtx.moveTo(10, y);
+        topCtx.lineTo(130, y);
+        topCtx.stroke();
+      }
+      topCtx.setLineDash([]);
+      topCtx.fillStyle = '#ffb347';
+      topCtx.font = 'bold 12px sans-serif';
+      topCtx.fillText('SUNLIGHT →', 14, 24);
+
+      const cx = 275, cy = h / 2, rOrbit = 105;
+
+      // Orbit ring
+      topCtx.strokeStyle = '#3a4b82';
+      topCtx.lineWidth = 1.5;
+      topCtx.beginPath();
+      topCtx.arc(cx, cy, rOrbit, 0, Math.PI * 2);
+      topCtx.stroke();
+
+      // Earth (left half sunlit)
+      topCtx.fillStyle = '#1b4fb5';
+      topCtx.beginPath();
+      topCtx.arc(cx, cy, 22, 0, Math.PI * 2);
+      topCtx.fill();
+      topCtx.fillStyle = 'rgba(7, 13, 31, 0.72)';
+      topCtx.beginPath();
+      topCtx.arc(cx, cy, 22, -Math.PI / 2, Math.PI / 2);
+      topCtx.fill();
+      topCtx.fillStyle = '#eaeefb';
+      topCtx.font = '12px sans-serif';
+      topCtx.textAlign = 'center';
+      topCtx.fillText('Earth', cx, cy + 38);
+
+      // Moon position (0 deg = left, CCW = down -> right -> up)
+      const rad = (angleDeg * Math.PI) / 180;
+      const mx = cx - rOrbit * Math.cos(rad);
+      const my = cy + rOrbit * Math.sin(rad);
+
+      // Line of sight
+      topCtx.strokeStyle = 'rgba(169, 180, 214, 0.4)';
+      topCtx.beginPath();
+      topCtx.moveTo(cx, cy);
+      topCtx.lineTo(mx, my);
+      topCtx.stroke();
+
+      // Moon body (dark) + sunlit left half
+      topCtx.fillStyle = '#1e294f';
+      topCtx.beginPath();
+      topCtx.arc(mx, my, 15, 0, Math.PI * 2);
+      topCtx.fill();
+      topCtx.fillStyle = '#f5f2e8';
+      topCtx.beginPath();
+      topCtx.arc(mx, my, 15, Math.PI / 2, (3 * Math.PI) / 2);
+      topCtx.fill();
+      topCtx.strokeStyle = '#ffb347';
+      topCtx.lineWidth = 1.5;
+      topCtx.beginPath();
+      topCtx.arc(mx, my, 15, 0, Math.PI * 2);
+      topCtx.stroke();
+      topCtx.textAlign = 'left';
+    }
+
+    function drawEarthView() {
+      const w = viewCanvas.width, h = viewCanvas.height;
+      viewCtx.clearRect(0, 0, w, h);
+
+      const cx = w / 2, cy = h / 2 - 8, R = 82;
+      const d = ((angleDeg % 360) + 360) % 360;
+      const rad = (d * Math.PI) / 180;
+
+      viewCtx.fillStyle = '#a9b4d6';
+      viewCtx.font = '12px sans-serif';
+      viewCtx.textAlign = 'center';
+      viewCtx.fillText('VIEW FROM EARTH', cx, 24);
+
+      // Dark side base
+      viewCtx.fillStyle = '#162040';
+      viewCtx.beginPath();
+      viewCtx.arc(cx, cy, R, 0, Math.PI * 2);
+      viewCtx.fill();
+
+      // Render lit disc pixel-column / terminator ellipse
+      viewCtx.save();
+      viewCtx.beginPath();
+      viewCtx.arc(cx, cy, R, 0, Math.PI * 2);
+      viewCtx.clip();
+
+      const waxing = d <= 180;
+      const cosA = Math.cos(rad);
+      viewCtx.fillStyle = '#f5f2e8';
+      viewCtx.beginPath();
+      if (waxing) {
+        // Right limb lit
+        viewCtx.arc(cx, cy, R, -Math.PI / 2, Math.PI / 2, false);
+        viewCtx.ellipse(cx, cy, Math.abs(cosA) * R, R, 0, Math.PI / 2, -Math.PI / 2, cosA > 0);
+      } else {
+        // Left limb lit
+        viewCtx.arc(cx, cy, R, Math.PI / 2, -Math.PI / 2, false);
+        viewCtx.ellipse(cx, cy, Math.abs(cosA) * R, R, 0, -Math.PI / 2, Math.PI / 2, cosA > 0);
+      }
+      viewCtx.closePath();
+      viewCtx.fill();
+      viewCtx.restore();
+
+      viewCtx.strokeStyle = '#3a4b82';
+      viewCtx.lineWidth = 1.5;
+      viewCtx.beginPath();
+      viewCtx.arc(cx, cy, R, 0, Math.PI * 2);
+      viewCtx.stroke();
+
+      const info = phaseInfo(d);
+      viewCtx.fillStyle = '#eaeefb';
+      viewCtx.font = 'bold 14px sans-serif';
+      viewCtx.fillText(info.name, cx, h - 22);
+    }
+
+    function updateUI() {
+      const info = phaseInfo(angleDeg);
+      slider.value = Math.round(info.d);
+      document.getElementById('angle-readout').textContent = `${Math.round(info.d)}°`;
+      document.getElementById('phase-name').textContent = info.name;
+      document.getElementById('lit-frac').textContent = `${Math.round(info.k * 100)}%`;
+      document.getElementById('rise-time').textContent = info.rise;
+      document.getElementById('set-time').textContent = info.set;
+      drawTopDown();
+      drawEarthView();
+    }
+
+    slider.addEventListener('input', () => {
+      angleDeg = Number(slider.value);
+      updateUI();
+    });
+
+    // Pointer drag on top-down canvas
+    let dragging = false;
+    function setAngleFromPointer(e) {
+      const rect = topCanvas.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * topCanvas.width;
+      const y = ((e.clientY - rect.top) / rect.height) * topCanvas.height;
+      const cx = 275, cy = topCanvas.height / 2;
+      const rad = Math.atan2(y - cy, cx - x);
+      angleDeg = ((rad * 180) / Math.PI + 360) % 360;
+      updateUI();
+    }
+    topCanvas.addEventListener('pointerdown', (e) => { dragging = true; topCanvas.setPointerCapture(e.pointerId); setAngleFromPointer(e); });
+    topCanvas.addEventListener('pointermove', (e) => { if (dragging) setAngleFromPointer(e); });
+    topCanvas.addEventListener('pointerup', () => { dragging = false; });
+
+    function tick(ts) {
+      if (!playing) return;
+      if (document.hidden) { lastTs = 0; rafId = requestAnimationFrame(tick); return; }
+      if (lastTs) {
+        const dt = (ts - lastTs) / 1000;
+        angleDeg = (angleDeg + dt * 28) % 360;
+        updateUI();
+      }
+      lastTs = ts;
+      rafId = requestAnimationFrame(tick);
+    }
+
+    playBtn.addEventListener('click', () => {
+      playing = !playing;
+      playBtn.textContent = playing ? '⏸ Pause' : '▶ Orbit';
+      lastTs = 0;
+      if (playing) rafId = requestAnimationFrame(tick);
+      else if (rafId) cancelAnimationFrame(rafId);
+    });
+
+    chBtn.addEventListener('click', () => {
+      chBox.classList.toggle('active');
+      chIdx = 0;
+      chDone = false;
+      chMsg.textContent = '';
+      chMsg.className = 'msg';
+      chScore.textContent = `0 / ${CHALLENGES.length}`;
+      chPrompt.textContent = `Challenge 1/${CHALLENGES.length}: Position the Moon for ${CHALLENGES[0].name}.`;
+    });
+
+    chCheck.addEventListener('click', () => {
+      if (chDone) return;
+      const cur = CHALLENGES[chIdx];
+      const diff = Math.min(
+        Math.abs(angleDeg - cur.target),
+        360 - Math.abs(angleDeg - cur.target)
+      );
+      if (diff <= cur.tol) {
+        chIdx++;
+        chScore.textContent = `${chIdx} / ${CHALLENGES.length}`;
+        if (chIdx >= CHALLENGES.length) {
+          chDone = true;
+          chMsg.textContent = '✓ All challenges complete!';
+          chMsg.className = 'msg ok';
+          chPrompt.textContent = 'Moon Phase Challenge Mastered!';
+          window.parent.postMessage({ type: 'sim-complete', simId: 'phase-explorer' }, '*');
+        } else {
+          chMsg.textContent = '✓ Spot on! Next target ready.';
+          chMsg.className = 'msg ok';
+          chPrompt.textContent = `Challenge ${chIdx + 1}/${CHALLENGES.length}: Position the Moon for ${CHALLENGES[chIdx].name}.`;
+        }
+      } else {
+        chMsg.textContent = `✗ Off by ${Math.round(diff)}° — try adjusting the Moon around Earth.`;
+        chMsg.className = 'msg err';
+      }
+    });
+
+    updateUI();
+  </script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Electromagnetic Spectrum Explorer · Akashpath</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a1128; --surface: #111a38; --surface-2: #1a2548;
+      --border: #2c3a68; --text: #eaeefb; --muted: #a9b4d6;
+      --accent: #ffb347; --success: #6fdcaa; --danger: #ff9a9a;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 12px; background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; font-size: 14px; }
+    .wrap { max-width: 880px; margin: 0 auto; display: grid; gap: 10px; }
+    .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    canvas { width: 100%; height: auto; display: block; background: #070d1f; border: 1px solid var(--border); border-radius: 10px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: grid; gap: 8px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    input[type="range"] { flex: 1; min-width: 160px; accent-color: var(--accent); height: 28px; }
+    button { min-height: 34px; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+    button.primary { background: var(--accent); color: #1c1200; border-color: var(--accent); }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 6px; }
+    .stat { background: var(--surface-2); border-radius: 8px; padding: 6px 8px; }
+    .stat span { font-size: 12px; color: var(--muted); display: block; }
+    .stat strong { color: var(--accent); font-size: 14px; }
+    .challenge-box { border: 1px solid var(--accent); background: rgba(255,179,71,0.08); border-radius: 10px; padding: 10px; display: none; gap: 8px; }
+    .challenge-box.active { display: grid; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <h1 style="font-size:16px;margin:0;">Electromagnetic Spectrum &amp; Atmospheric Windows</h1>
+      <button id="ch-btn" class="primary" type="button">Challenge Mode</button>
+    </div>
+
+    <canvas id="spec" width="840" height="220" aria-label="Electromagnetic spectrum from radio to gamma rays with atmospheric opacity"></canvas>
+
+    <div class="panel">
+      <div class="controls">
+        <label for="wl-slider"><strong>$\log_{10}(\lambda / \text{m})$:</strong></label>
+        <input id="wl-slider" type="range" min="-13" max="2" step="0.1" value="-6.3">
+        <span id="band-badge" style="color:var(--accent);font-weight:700;">Visible</span>
+      </div>
+      <div class="stats" aria-live="polite">
+        <div class="stat"><span>Wavelength (λ)</span><strong id="out-wl">501 nm</strong></div>
+        <div class="stat"><span>Frequency (ν)</span><strong id="out-freq">5.98 × 10¹⁴ Hz</strong></div>
+        <div class="stat"><span>Photon Energy (E)</span><strong id="out-en">2.47 eV</strong></div>
+        <div class="stat"><span>Atmosphere</span><strong id="out-atm">Transparent</strong></div>
+      </div>
+      <div id="band-details" style="color:var(--muted);">Telescopes: Ground-based optical, Hubble · Sources: Stars like the Sun, reflection nebulae.</div>
+    </div>
+
+    <div id="ch-box" class="challenge-box" aria-live="polite">
+      <div class="top-bar">
+        <strong id="ch-prompt">Challenge 1/4: Move the slider to the band used by ALMA to image cold molecular dust (Radio / mm).</strong>
+        <span id="ch-score" style="color:var(--muted);">0 / 4</span>
+      </div>
+      <div class="controls">
+        <button id="ch-check" class="primary" type="button">Check Band</button>
+        <span id="ch-msg"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BANDS = [
+      { name: 'Gamma-Ray', min: -14, max: -11, atm: 'Opaque (Space only)', tel: 'Fermi, Swift', src: 'Gamma-ray bursts, pulsar magnetospheres' },
+      { name: 'X-Ray', min: -11, max: -8, atm: 'Opaque (Space only)', tel: 'Chandra, XMM-Newton', src: 'Black hole accretion disks, galaxy cluster hot gas' },
+      { name: 'Ultraviolet', min: -8, max: -6.4, atm: 'Mostly Opaque (Ozone)', tel: 'Hubble UV, GALEX', src: 'Hot O/B stars, active galactic nuclei' },
+      { name: 'Visible', min: -6.4, max: -6.15, atm: 'Transparent Window', tel: 'VLT, Keck, Hubble', src: 'Main-sequence stars, planetary surfaces' },
+      { name: 'Infrared', min: -6.15, max: -3, atm: 'Partial (H₂O absorbs; Space/High)', tel: 'JWST, Spitzer, SOFIA', src: 'Cool stars, exoplanet atmospheres, dusty starbursts' },
+      { name: 'Radio / Microwave', min: -3, max: 3, atm: 'Transparent Window', tel: 'ALMA, VLA, GMRT, EHT', src: '21 cm neutral hydrogen, CMB, pulsars, cold dust' }
+    ];
+
+    const canvas = document.getElementById('spec');
+    const ctx = canvas.getContext('2d');
+    const slider = document.getElementById('wl-slider');
+
+    const CHALLENGES = [
+      { prompt: 'Move to the band where ALMA observes cold molecular dust & 21 cm H I.', band: 'Radio / Microwave' },
+      { prompt: 'Move to the band where Chandra observes black hole accretion disks.', band: 'X-Ray' },
+      { prompt: 'Move to the band where JWST peers through dust to see early galaxies.', band: 'Infrared' },
+      { prompt: 'Move to the optical window visible to human eyes.', band: 'Visible' }
+    ];
+    let chActive = false, chIdx = 0, chDone = false;
+
+    function fmtWl(m) {
+      if (m >= 1e-2) return `${m.toFixed(2)} m`;
+      if (m >= 1e-6) return `${(m * 1e6).toFixed(1)} μm`;
+      if (m >= 1e-9) return `${(m * 1e9).toFixed(1)} nm`;
+      return `${m.toExponential(2)} m`;
+    }
+
+    function getBand(logWl) {
+      return BANDS.find(b => logWl >= b.min && logWl < b.max) || BANDS[BANDS.length - 1];
+    }
+
+    function render() {
+      const logWl = Number(slider.value);
+      const wl = Math.pow(10, logWl);
+      const c = 2.99792458e8;
+      const h = 4.135667696e-15; // eV·s
+      const freq = c / wl;
+      const energy = h * freq;
+      const band = getBand(logWl);
+
+      document.getElementById('band-badge').textContent = band.name;
+      document.getElementById('out-wl').textContent = fmtWl(wl);
+      document.getElementById('out-freq').textContent = `${freq.toExponential(2)} Hz`;
+      document.getElementById('out-en').textContent = energy >= 1e3 ? `${(energy / 1e3).toExponential(2)} keV` : `${energy.toExponential(2)} eV`;
+      document.getElementById('out-atm').textContent = band.atm;
+      document.getElementById('band-details').textContent = `Telescopes: ${band.tel} · Cosmic Sources: ${band.src}.`;
+
+      const w = canvas.width, hCan = canvas.height;
+      ctx.clearRect(0, 0, w, hCan);
+
+      const xFromLog = (lv) => ((lv - (-13)) / 15) * (w - 40) + 20;
+
+      // Draw bands
+      BANDS.forEach(b => {
+        const x1 = xFromLog(Math.max(-13, b.min));
+        const x2 = xFromLog(Math.min(2, b.max));
+        ctx.fillStyle = b.atm.includes('Transparent') ? 'rgba(111, 220, 170, 0.18)' : 'rgba(255, 154, 154, 0.14)';
+        ctx.fillRect(x1, 30, x2 - x1, 130);
+        ctx.strokeStyle = '#2c3a68';
+        ctx.strokeRect(x1, 30, x2 - x1, 130);
+        ctx.fillStyle = '#eaeefb'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+        if (x2 - x1 > 42) ctx.fillText(b.name, (x1 + x2) / 2, 95);
+      });
+
+      // Marker
+      const mx = xFromLog(logWl);
+      ctx.strokeStyle = '#ffb347'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(mx, 18); ctx.lineTo(mx, 175); ctx.stroke();
+      ctx.fillStyle = '#ffb347'; ctx.font = '12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('▲', mx, 192);
+      ctx.fillStyle = '#a9b4d6'; ctx.textAlign = 'left';
+      ctx.fillText('Short λ / High Energy (Gamma)', 20, 20);
+      ctx.textAlign = 'right';
+      ctx.fillText('Long λ / Low Energy (Radio)', w - 20, 20);
+    }
+
+    slider.addEventListener('input', render);
+    document.getElementById('ch-btn').addEventListener('click', () => {
+      chActive = !chActive;
+      document.getElementById('ch-box').classList.toggle('active', chActive);
+      chIdx = 0; chDone = false;
+      document.getElementById('ch-score').textContent = `0 / ${CHALLENGES.length}`;
+      document.getElementById('ch-prompt').textContent = `Challenge 1/${CHALLENGES.length}: ${CHALLENGES[0].prompt}`;
+      document.getElementById('ch-msg').textContent = '';
+    });
+
+    document.getElementById('ch-check').addEventListener('click', () => {
+      if (chDone) return;
+      const curBand = getBand(Number(slider.value)).name;
+      const msg = document.getElementById('ch-msg');
+      if (curBand === CHALLENGES[chIdx].band) {
+        chIdx++;
+        document.getElementById('ch-score').textContent = `${chIdx} / ${CHALLENGES.length}`;
+        if (chIdx >= CHALLENGES.length) {
+          chDone = true;
+          document.getElementById('ch-prompt').textContent = 'EM Spectrum Mastered!';
+          msg.textContent = '✓ All 4 bands matched!';
+          msg.style.color = 'var(--success)';
+          window.parent.postMessage({ type: 'sim-complete', simId: 'em-spectrum' }, '*');
+        } else {
+          msg.textContent = '✓ Correct!';
+          msg.style.color = 'var(--success)';
+          document.getElementById('ch-prompt').textContent = `Challenge ${chIdx + 1}/${CHALLENGES.length}: ${CHALLENGES[chIdx].prompt}`;
+        }
+      } else {
+        msg.textContent = `Currently in ${curBand}. Try ${CHALLENGES[chIdx].band}!`;
+        msg.style.color = 'var(--danger)';
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
